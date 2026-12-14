@@ -26,10 +26,10 @@ leads with the public marketplace install commands.
 
 ## Install
 
-    claude plugin marketplace add winsvpn/winthos-harness
+    claude plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/claude-plugins
     claude plugin install winthos-core@winthos-oss --scope user
 
-    codex plugin marketplace add winsvpn/winthos-harness
+    codex plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/codex-plugins
     codex plugin add winthos-core@winthos-oss
 
 Any plugin listed in the root marketplace manifests installs the same way.

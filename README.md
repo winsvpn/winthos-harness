@@ -8,14 +8,14 @@ merged conduct core. Version 0.2.120, build `26a71927a17c1d06`.
 Claude Code:
 
 ```
-claude plugin marketplace add winsvpn/winthos-harness
+claude plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/claude-plugins
 claude plugin install winthos-core@winthos-oss --scope user
 ```
 
 Codex:
 
 ```
-codex plugin marketplace add winsvpn/winthos-harness
+codex plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/codex-plugins
 codex plugin add winthos-core@winthos-oss
 ```
 

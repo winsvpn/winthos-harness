@@ -23,7 +23,7 @@ deployment approval; publication required separate owner authorization.
 - `README.md` now leads with the public marketplace install commands and
   carries the production readme content.
 - Added `PUBLIC_RELEASE_NOTES.md` (sanitized release summary).
-- Regenerated `checksums.sha256` over the published allowlist including the
+- Regenerated `checksums/part-*.sha256` over the published allowlist including the
   new root manifests and notes; verified with `shasum -a 256 -c`.
 - Publication receipt: `receipts/publication.json` (build-workspace-only).
 
@@ -117,7 +117,7 @@ marketplace). Final: **11 LOADED / 2 NOT_RUN**.
 - `SECURITY.md` (gating model, immutable sensitive-path guards, opt-in owner
   hardening, paid-gated exclusion, vulnerability channel).
 - `CHANGELOG.md` (this file).
-- `checksums.sha256` (sha256 of every distributed-allowlist file).
+- `checksums/part-*.sha256` (sha256 of every distributed-allowlist file).
 - `receipts/production-readiness.json` (scan results, manifest consistency,
   publish-preparation checklist; build-workspace-only).
 

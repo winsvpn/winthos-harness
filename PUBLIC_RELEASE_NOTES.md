@@ -12,7 +12,7 @@ Exactly the distributed allowlist of the locked build: `CONDUCT_CORE.md`,
 skill directories), `trees/oss/` (9 emitted host trees), the three public
 catalog files (`registry.public.json`, `copy-list.public.json`,
 `paid-excluded.json`), `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
-capability license directories), and `checksums.sha256`. Internal-only
+capability license directories), and `checksums/part-*.sha256`. Internal-only
 artifacts (receipts, originals, vendored sources, internal catalogs, build
 scripts) are not published.
 
@@ -102,10 +102,16 @@ separate trial and is NOT_RUN.
 
 ## Integrity and privacy
 
-- `checksums.sha256` covers every published file (except itself); verified
+- `checksums/part-*.sha256` covers every published file (except itself); verified
   with `shasum -a 256 -c` (exit 0).
 - The published allowlist was scanned for owner-private identifiers (owner
   paths, owner name, workspace identifiers, session identifiers) with zero
   hits. No credentials, no session UUIDs, and no owner-private paths ship.
 - The only contact address published is the public support contact
   winthosai@gmail.com.
+
+## Public packaging limits
+
+Claude directory validation rejects files over 5 MiB. The public catalog is therefore slim
+(per-capability metadata, skills, licenses; full payload file lists remain in the internal build),
+and checksums are split into checksums/part-*.sha256 (concatenate in numeric order to reconstruct).

@@ -55,7 +55,7 @@ Shipped components (distributed allowlist):
 - `install/INSTALL_MATRIX.md`, `commands/`, `.claude-plugin/`, `.qoder-plugin/`,
   `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party capabilities).
 - Production docs and metadata: `README.md`, `PRODUCTION_README.md`,
-  `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `checksums.sha256`.
+  `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `checksums/part-*.sha256`.
 
 Internal-only artifacts (never shipped): `INTERNAL_REFERENCES.md`,
 `AUTHORING_CONTRACT.md`, `catalog/registry.json`, `catalog/final-copy-list.json`,

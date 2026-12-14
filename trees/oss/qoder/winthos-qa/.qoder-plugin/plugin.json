@@ -1,0 +1,13 @@
+{
+  "name": "winthos-qa",
+  "version": "0.2.120",
+  "description": "Winthos winthos-qa capabilities for qoder.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "qoder-plugin",
+    "winthos",
+    "winthos-qa"
+  ]
+}

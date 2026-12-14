@@ -1,0 +1,25 @@
+<Project>
+  <!--
+    Keep every build artifact (bin/, obj/, NuGet restore metadata) out of the skill
+    directory. Plugin hosts install the skill read-only and treat any change to the
+    installed files as package corruption, so builds go to a per-user cache instead.
+
+    The cache is keyed by the plugin manifest (it carries the version, and a published
+    version never changes content), so two installed plugin versions never share stale
+    outputs and /tmp vs /private/tmp style path aliases still resolve to one cache.
+    Outside a plugin package the key falls back to this directory's path.
+    Override the cache root with MINIMAX_DOCX_BUILD_DIR.
+  -->
+  <PropertyGroup>
+    <MiniMaxDocxBuildRoot Condition="'$(MINIMAX_DOCX_BUILD_DIR)' != ''">$(MINIMAX_DOCX_BUILD_DIR)</MiniMaxDocxBuildRoot>
+    <MiniMaxDocxBuildRoot Condition="'$(MiniMaxDocxBuildRoot)' == '' and '$(XDG_CACHE_HOME)' != ''">$(XDG_CACHE_HOME)/minimax-docx/build</MiniMaxDocxBuildRoot>
+    <MiniMaxDocxBuildRoot Condition="'$(MiniMaxDocxBuildRoot)' == '' and $([MSBuild]::IsOSPlatform('Windows')) and '$(LOCALAPPDATA)' != ''">$(LOCALAPPDATA)/minimax-docx/build</MiniMaxDocxBuildRoot>
+    <MiniMaxDocxBuildRoot Condition="'$(MiniMaxDocxBuildRoot)' == '' and '$(HOME)' != ''">$(HOME)/.cache/minimax-docx/build</MiniMaxDocxBuildRoot>
+    <MiniMaxDocxBuildRoot Condition="'$(MiniMaxDocxBuildRoot)' == ''">$([System.IO.Path]::GetTempPath())minimax-docx/build</MiniMaxDocxBuildRoot>
+    <MiniMaxDocxPluginManifest>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../../.minimax-plugin/plugin.json'))</MiniMaxDocxPluginManifest>
+    <MiniMaxDocxSourceKey Condition="Exists('$(MiniMaxDocxPluginManifest)')">p$([MSBuild]::StableStringHash($([System.IO.File]::ReadAllText('$(MiniMaxDocxPluginManifest)'))))</MiniMaxDocxSourceKey>
+    <MiniMaxDocxSourceKey Condition="'$(MiniMaxDocxSourceKey)' == ''">d$([MSBuild]::StableStringHash('$(MSBuildThisFileDirectory)'))</MiniMaxDocxSourceKey>
+    <BaseIntermediateOutputPath>$(MiniMaxDocxBuildRoot)/$(MiniMaxDocxSourceKey)/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MiniMaxDocxBuildRoot)/$(MiniMaxDocxSourceKey)/bin/$(MSBuildProjectName)/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

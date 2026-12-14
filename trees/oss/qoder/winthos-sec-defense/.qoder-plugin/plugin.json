@@ -1,0 +1,13 @@
+{
+  "name": "winthos-sec-defense",
+  "version": "0.2.120",
+  "description": "Winthos winthos-sec-defense capabilities for qoder.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "qoder-plugin",
+    "winthos",
+    "winthos-sec-defense"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "name": "winthos-oss",
+  "description": "Winthos Skill family, OSS marketplace generated from one registry",
+  "owner": {
+    "name": "Winthos"
+  },
+  "plugins": [
+    {
+      "name": "winthos-accounting",
+      "description": "Winthos winthos-accounting capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-accounting"
+    },
+    {
+      "name": "winthos-bizops",
+      "description": "Winthos winthos-bizops capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-bizops"
+    },
+    {
+      "name": "winthos-core",
+      "description": "Winthos winthos-core capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-core"
+    },
+    {
+      "name": "winthos-games",
+      "description": "Winthos winthos-games capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-games"
+    },
+    {
+      "name": "winthos-legal",
+      "description": "Winthos winthos-legal capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-legal"
+    },
+    {
+      "name": "winthos-office",
+      "description": "Winthos winthos-office capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-office"
+    },
+    {
+      "name": "winthos-qa",
+      "description": "Winthos winthos-qa capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-qa"
+    },
+    {
+      "name": "winthos-sec-defense",
+      "description": "Winthos winthos-sec-defense capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-sec-defense"
+    },
+    {
+      "name": "winthos-seo",
+      "description": "Winthos winthos-seo capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-seo"
+    },
+    {
+      "name": "winthos-trading",
+      "description": "Winthos winthos-trading capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-trading"
+    }
+  ]
+}

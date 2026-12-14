@@ -1,0 +1,14 @@
+{
+  "name": "winthos-bizops",
+  "version": "0.2.120",
+  "description": "Winthos winthos-bizops capabilities for antigravity.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-bizops"
+  ],
+  "$schema": "https://antigravity.google/schemas/agent-plugins-1.0.0.json",
+  "disabled": true
+}

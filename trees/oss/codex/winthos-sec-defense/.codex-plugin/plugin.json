@@ -1,0 +1,12 @@
+{
+  "name": "winthos-sec-defense",
+  "version": "0.2.120",
+  "description": "Winthos winthos-sec-defense capabilities for codex.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-sec-defense"
+  ]
+}

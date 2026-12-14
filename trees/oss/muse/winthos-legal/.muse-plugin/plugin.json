@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-legal",
+  "displayName": "Winthos Legal",
+  "version": "0.2.120",
+  "description": "Winthos winthos-legal capabilities for muse.",
+  "compat": {
+    "manifestDir": ".muse-plugin",
+    "muse": ">=1.4.0"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "legalcode-mcp-guide",
+        "path": "skills/legalcode-mcp-guide/SKILL.md"
+      },
+      {
+        "id": "winthos-eyecite",
+        "path": "skills/winthos-eyecite/SKILL.md"
+      },
+      {
+        "id": "winthos-legal-router",
+        "path": "skills/winthos-legal-router/SKILL.md"
+      }
+    ],
+    "hooks": [],
+    "commands": [],
+    "agents": [],
+    "mcpServers": []
+  }
+}

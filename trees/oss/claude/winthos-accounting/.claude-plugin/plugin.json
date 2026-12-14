@@ -1,0 +1,12 @@
+{
+  "name": "winthos-accounting",
+  "version": "0.2.120",
+  "description": "Winthos winthos-accounting capabilities for claude.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-accounting"
+  ]
+}

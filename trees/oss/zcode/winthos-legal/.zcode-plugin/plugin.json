@@ -1,0 +1,12 @@
+{
+  "name": "winthos-legal",
+  "version": "0.2.120",
+  "description": "Winthos winthos-legal capabilities for zcode.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-legal"
+  ]
+}

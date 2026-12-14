@@ -1,0 +1,13 @@
+{
+  "name": "winthos-bizops",
+  "version": "0.2.120",
+  "description": "Winthos winthos-bizops capabilities for qoder.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "qoder-plugin",
+    "winthos",
+    "winthos-bizops"
+  ]
+}

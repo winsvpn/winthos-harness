@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-trading",
+  "displayName": "Winthos Trading",
+  "version": "0.2.120",
+  "description": "Winthos winthos-trading capabilities for muse.",
+  "compat": {
+    "manifestDir": ".muse-plugin",
+    "muse": ">=1.4.0"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "winthos-openbb",
+        "path": "skills/winthos-openbb/SKILL.md"
+      },
+      {
+        "id": "winthos-qlib",
+        "path": "skills/winthos-qlib/SKILL.md"
+      },
+      {
+        "id": "winthos-trading-router",
+        "path": "skills/winthos-trading-router/SKILL.md"
+      },
+      {
+        "id": "winthos-yfinance",
+        "path": "skills/winthos-yfinance/SKILL.md"
+      }
+    ],
+    "hooks": [],
+    "commands": [],
+    "agents": [],
+    "mcpServers": []
+  }
+}

@@ -1,0 +1,855 @@
+{
+  "borderline_kept": [
+    {
+      "capability_id": "antigravity-scientific-literature",
+      "reason": "OpenAlex/Crossref free keys, works keyless; no metered backend."
+    },
+    {
+      "capability_id": "claude-agentmart-site-check",
+      "reason": "Shipped text states it needs no account and no sign-in."
+    },
+    {
+      "capability_id": "claude-bestprice-shopping",
+      "reason": "Read-only BestPrice MCP; no account or payment instructed."
+    },
+    {
+      "capability_id": "claude-data",
+      "reason": "Connector-agnostic analysis guidance; acts only on MCP servers the user already connected."
+    },
+    {
+      "capability_id": "claude-dep-upgrade",
+      "reason": "Public api.github.com release lookup; no credential instructed."
+    },
+    {
+      "capability_id": "claude-design-superpowers",
+      "reason": "FIGMA_TOKEN=xxx is an optional L3 library-build path, not the primary workflow."
+    },
+    {
+      "capability_id": "claude-enterprise-search",
+      "reason": "Connector-agnostic search guidance over user-connected MCP sources."
+    },
+    {
+      "capability_id": "claude-github-portfolio-builder",
+      "reason": "Shipped text states public pages or APIs work without a GitHub token."
+    },
+    {
+      "capability_id": "claude-image-generation",
+      "reason": "Model-agnostic prompting guide; calls no backend."
+    },
+    {
+      "capability_id": "claude-legalcode",
+      "reason": "Hosted Legalcode MCP tools; no account, key or payment gating stated in shipped text."
+    },
+    {
+      "capability_id": "claude-security-guidance",
+      "reason": "Pattern layer needs no credential; LLM reviews reuse the host's existing sign-in."
+    },
+    {
+      "capability_id": "claude-synced-bio-research",
+      "reason": "Local research workflows; .mcp.json is an optional connector catalog, not an instruction."
+    },
+    {
+      "capability_id": "claude-synced-cowork-plugin-management",
+      "reason": "api.githubcopilot.com appears in an example customized plugin config, not an instruction."
+    },
+    {
+      "capability_id": "claude-synced-customer-support",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "claude-synced-finance",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "claude-synced-legal",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "claude-synced-marketing",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "claude-synced-product-management",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "claude-synced-productivity",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "claude-synced-sales",
+      "reason": "Role guidance over user-connected connectors; no specific paid backend instructed."
+    },
+    {
+      "capability_id": "codex-system-skill-skill-installer",
+      "reason": "GITHUB_TOKEN/GH_TOKEN optional, only for private repos; public installs need none."
+    },
+    {
+      "capability_id": "copilot-accessibility-agents",
+      "reason": "One sub-skill (kb-github-a11y-scanner) needs a GitHub PAT; the other 112 are local."
+    },
+    {
+      "capability_id": "cursor-context7",
+      "reason": "Context7 MCP works keyless; no sign-in or key instructed in SKILL.md."
+    },
+    {
+      "capability_id": "cursor-cursor-team-kit",
+      "reason": "Local PR-review canvas; uses an already-authenticated gh CLI, no vendor signup instructed."
+    },
+    {
+      "capability_id": "cursor-meta-vr",
+      "reason": "Meta SDK guidance; --app-secret is a placeholder on the optional store-submit path."
+    },
+    {
+      "capability_id": "cursor-pstack",
+      "reason": "Optional BENNY_SLACK_BOT_TOKEN and a Tailscale personal login; no metered or paid tier instructed."
+    },
+    {
+      "capability_id": "mcode-minimax-bot",
+      "reason": "Local 127.0.0.1 MCP inside the MiniMax Code host; no remote metered backend."
+    },
+    {
+      "capability_id": "mcode-text-to-cad",
+      "reason": "Local CAD/slicer tooling; step.parts search and SendCutSend preflight only, no order placement."
+    },
+    {
+      "capability_id": "qoder-agent-browser",
+      "reason": "Local browser automation; VERCEL_TOKEN appears only in optional Vercel Sandbox examples."
+    },
+    {
+      "capability_id": "zcode-obsidian",
+      "reason": "Local vault operations and Defuddle CLI; no gated backend."
+    }
+  ],
+  "bundle_version": "0.2.120",
+  "count": 71,
+  "decision_rule": {
+    "R1": "backend named in the owner's known paid set",
+    "R2": "shipped text instructs metered usage (credits, pay-per-use, metered billing)",
+    "R3": "shipped text requires a paid plan, premium tier, license key or trial limit",
+    "R4": "shipped text instructs vendor sign-in, OAuth, API key or token provisioning for a hosted commercial backend",
+    "R4_materiality": "R4 applies when the credential or account is required for the capability's primary workflow; optional sub-skills, examples and placeholders are listed in borderline_kept",
+    "kept": "local/open-source tooling, keyless free public APIs, docs retrieval, guidance with no gated backend"
+  },
+  "entries": [
+    {
+      "backend": "hosted Boltz API",
+      "canonical_name": "chemistry",
+      "capability_id": "antigravity-chemistry",
+      "domain": "winthos-core",
+      "evidence": "keys (`sk_bc_*_live_*`) run GPU inference and return real structures",
+      "evidence_file": "sources/345-antigravity-chemistry/skills/cheminformatics_cofolding/SKILL.md",
+      "evidence_line": 44,
+      "rule": "R2"
+    },
+    {
+      "backend": "coderabbit",
+      "canonical_name": "coderabbit",
+      "capability_id": "antigravity-coderabbit",
+      "domain": "winthos-sec-defense",
+      "evidence": "from Antigravity. Connect your account for remote tools, including connection,",
+      "evidence_file": "sources/004-antigravity-coderabbit/README.md",
+      "evidence_line": 4,
+      "rule": "R1"
+    },
+    {
+      "backend": "DeepMind AlphaGenome API",
+      "canonical_name": "genomics",
+      "capability_id": "antigravity-genomics",
+      "domain": "winthos-core",
+      "evidence": "4. **`ALPHAGENOME_API_KEY`**: This skill requires an API key to function.",
+      "evidence_file": "sources/347-antigravity-genomics/skills/alphagenome_single_variant_analysis/SKILL.md",
+      "evidence_line": 29,
+      "rule": "R4"
+    },
+    {
+      "backend": "Harness.io CI/CD platform",
+      "canonical_name": "harness-antigravity",
+      "capability_id": "antigravity-harness-antigravity",
+      "domain": "winthos-core",
+      "evidence": "- Generate an API key for the service account via the Harness UI",
+      "evidence_file": "sources/350-antigravity-harness-antigravity/skills/access-control/manage-users/SKILL.md",
+      "evidence_line": 190,
+      "rule": "R4"
+    },
+    {
+      "backend": "mongodb-atlas",
+      "canonical_name": "mongodb-atlas",
+      "capability_id": "antigravity-mongodb-atlas",
+      "domain": "winthos-core",
+      "evidence": "description: \"Manages MongoDB Atlas Stream Processing (ASP) workflows. Handles workspace provisioning, data source/sink connections, processor lifecycle operations, debugging diagnostics, and tier sizing. Supports Kafka, Atlas clusters, S3, HTTPS, and Lambda integrations for streaming data workloads",
+      "evidence_file": "sources/351-antigravity-mongodb-atlas/skills/mongodb-atlas-stream-processing/SKILL.md",
+      "evidence_line": 3,
+      "rule": "R1"
+    },
+    {
+      "backend": "sentinelone-purple-mcp",
+      "canonical_name": "sentinelone-purple-mcp",
+      "capability_id": "antigravity-sentinelone-purple-mcp",
+      "domain": "winthos-sec-defense",
+      "evidence": "\"PURPLEMCP_CONSOLE_TOKEN\": \"${PURPLEMCP_CONSOLE_TOKEN}\",",
+      "evidence_file": "sources/354-antigravity-sentinelone-purple-mcp/mcp_config.json",
+      "evidence_line": 13,
+      "rule": "R1"
+    },
+    {
+      "backend": "Exabeam New-Scale MCP",
+      "canonical_name": "soc",
+      "capability_id": "antigravity-soc",
+      "domain": "winthos-sec-defense",
+      "evidence": "> EXABEAM_API_SECRET=<your secret>",
+      "evidence_file": "sources/355-antigravity-soc/skills/soc-investigate/SKILL.md",
+      "evidence_line": 46,
+      "rule": "R4"
+    },
+    {
+      "backend": "Buildkite",
+      "canonical_name": "buildkite",
+      "capability_id": "claude-buildkite",
+      "domain": "winthos-core",
+      "evidence": "bk auth login",
+      "evidence_file": "sources/244-claude-buildkite/skills/buildkite-cli/SKILL.md",
+      "evidence_line": 32,
+      "rule": "R4"
+    },
+    {
+      "backend": "Cloudflare cf CLI / MCP",
+      "canonical_name": "cloudflare",
+      "capability_id": "claude-cloudflare",
+      "domain": "winthos-core",
+      "evidence": "## FIRST: check installation and sign in",
+      "evidence_file": "sources/362-claude-cloudflare/skills/cf-cli/SKILL.md",
+      "evidence_line": 31,
+      "rule": "R4"
+    },
+    {
+      "backend": "img.ly CoDesign MCP",
+      "canonical_name": "codesign",
+      "capability_id": "claude-codesign",
+      "domain": "winthos-core",
+      "evidence": "- `cost.credits` \u2014 what the call cost (1 credit = $0.001); `provisional: true` on provider models",
+      "evidence_file": "sources/248-claude-codesign/skills/models/SKILL.md",
+      "evidence_line": 42,
+      "rule": "R2"
+    },
+    {
+      "backend": "Contenta video enhancer",
+      "canonical_name": "contentasoft-ai-video-enhancer",
+      "capability_id": "claude-contentasoft-ai-video-enhancer",
+      "domain": "winthos-games",
+      "evidence": "- `--clip <start>` (seconds or `m:ss`): one 10-second segment of ONE video, clean and full resolution, named `<name>-clip`. On the trial it does not use a free export (max 30 s of one video per day)",
+      "evidence_file": "sources/251-claude-contentasoft-ai-video-enhancer/skills/contenta-video-enhancer/SKILL.md",
+      "evidence_line": 36,
+      "rule": "R3"
+    },
+    {
+      "backend": "Contenta CAD converter",
+      "canonical_name": "contentasoft-cad-converter",
+      "capability_id": "claude-contentasoft-cad-converter",
+      "domain": "winthos-games",
+      "evidence": "0 success \u00b7 1 error (also a rejected license key), also a cancelled `convert` or `batch` \u00b7 2 invalid arguments (also a `-f` that contradicts the output extension, an unknown extension, a file that is not a 3D format) \u00b7 3 file not found \u00b7 4 conversion failed (also `info` on a file with no readable ge",
+      "evidence_file": "sources/252-claude-contentasoft-cad-converter/skills/contenta-cad/SKILL.md",
+      "evidence_line": 94,
+      "rule": "R3"
+    },
+    {
+      "backend": "UXKin MCP",
+      "canonical_name": "mobile-app-design",
+      "capability_id": "claude-mobile-app-design",
+      "domain": "winthos-core",
+      "evidence": "The skills and commands work on their own, with no account. The UXKIN connection is optional: sign in with a UXKIN account when your app asks; searching the library needs a UXKIN plan.",
+      "evidence_file": "sources/286-claude-mobile-app-design/README.md",
+      "evidence_line": 25,
+      "rule": "R4"
+    },
+    {
+      "backend": "StoreRocket SaaS",
+      "canonical_name": "storerocket",
+      "capability_id": "claude-storerocket",
+      "domain": "winthos-bizops",
+      "evidence": "The person just connected StoreRocket. Help them reach a working store locator on their website in as few steps as possible.",
+      "evidence_file": "sources/316-claude-storerocket/skills/get-started/SKILL.md",
+      "evidence_line": 8,
+      "rule": "R4"
+    },
+    {
+      "backend": "Superdesign CLI",
+      "canonical_name": "superdesign",
+      "capability_id": "claude-superdesign",
+      "domain": "winthos-games",
+      "evidence": "npx --yes @superdesign/cli@latest login",
+      "evidence_file": "sources/317-claude-superdesign/skills/superdesign/SKILL.md",
+      "evidence_line": 107,
+      "rule": "R4"
+    },
+    {
+      "backend": "UXKin MCP",
+      "canonical_name": "swiftui-app-design",
+      "capability_id": "claude-swiftui-app-design",
+      "domain": "winthos-core",
+      "evidence": "The skills and commands work on their own, with no account. The UXKIN connection is optional: sign in with a UXKIN account when your app asks; searching the library needs a UXKIN plan.",
+      "evidence_file": "sources/319-claude-swiftui-app-design/README.md",
+      "evidence_line": 25,
+      "rule": "R4"
+    },
+    {
+      "backend": "metered Anthropic API (mcp-builder evaluation harness)",
+      "canonical_name": "mcp-builder",
+      "capability_id": "claude-synced-skill-mcp-builder",
+      "domain": "winthos-core",
+      "evidence": "scripts/evaluation.py calls Anthropic.messages.create billed to ANTHROPIC_API_KEY; reference/evaluation.md Phase 4 instructs pip install anthropic and export ANTHROPIC_API_KEY",
+      "evidence_file": "sources/394-claude-synced-skill-mcp-builder/reference/evaluation.md",
+      "evidence_line": 398,
+      "rule": "R2"
+    },
+    {
+      "backend": "TaskBeacon",
+      "canonical_name": "taskbeacon",
+      "capability_id": "claude-taskbeacon",
+      "domain": "winthos-bizops",
+      "evidence": "The job's address is a secret for that job: don't post it anywhere other than the user's own script. If `create_job` answers that it needs the Pro plan or a connection that may set up jobs, explain that and offer `get_setup_code` for a job the user creates on taskbeacon.io.",
+      "evidence_file": "sources/321-claude-taskbeacon/skills/add-monitoring/SKILL.md",
+      "evidence_line": 16,
+      "rule": "R3"
+    },
+    {
+      "backend": "UXKin MCP",
+      "canonical_name": "ui-design-review",
+      "capability_id": "claude-ui-design-review",
+      "domain": "winthos-core",
+      "evidence": "The skills and commands work on their own, with no account. The UXKIN connection is optional: sign in with a UXKIN account when your app asks; searching the library needs a UXKIN plan.",
+      "evidence_file": "sources/327-claude-ui-design-review/README.md",
+      "evidence_line": 25,
+      "rule": "R4"
+    },
+    {
+      "backend": "Version Info connector",
+      "canonical_name": "version-info",
+      "capability_id": "claude-version-info",
+      "domain": "winthos-core",
+      "evidence": "4. Have the user start server setup on the Version Info website. A free account is created after email-code verification; returning users should use the same verified email. WordPress requires the administrator to choose and install the separate optional integration and approve sharing. Linux requir",
+      "evidence_file": "sources/337-claude-version-info/skills/setup/SKILL.md",
+      "evidence_line": 11,
+      "rule": "R4"
+    },
+    {
+      "backend": "UXKin MCP",
+      "canonical_name": "website-design",
+      "capability_id": "claude-website-design",
+      "domain": "winthos-core",
+      "evidence": "The skills and commands work on their own, with no account. The UXKIN connection is optional: sign in with a UXKIN account when your app asks; searching the library needs a UXKIN plan.",
+      "evidence_file": "sources/339-claude-website-design/README.md",
+      "evidence_line": 25,
+      "rule": "R4"
+    },
+    {
+      "backend": "Recraft MCP",
+      "canonical_name": "zizi-skills",
+      "capability_id": "claude-zizi-skills",
+      "domain": "winthos-core",
+      "evidence": "description: \"Visual assets: logos, icons, illustrations, hero and OG images, empty-state art, favicons, raster-to-vector conversion. Use whenever a task needs one. Recraft is called first and hand-authoring is the fallback; covers the art-direction brief and integration. Visual judgment is design-g",
+      "evidence_file": "sources/342-claude-zizi-skills/skills/design-assets/SKILL.md",
+      "evidence_line": 4,
+      "rule": "R2"
+    },
+    {
+      "backend": "Zoom MCP",
+      "canonical_name": "zoom-plugin",
+      "capability_id": "claude-zoom-plugin",
+      "domain": "winthos-bizops",
+      "evidence": "export ZOOM_MCP_ACCESS_TOKEN=\"your_zoom_user_oauth_access_token\"",
+      "evidence_file": "sources/343-claude-zoom-plugin/README.md",
+      "evidence_line": 12,
+      "rule": "R4"
+    },
+    {
+      "backend": "Zoom ZoomMate",
+      "canonical_name": "zoom",
+      "capability_id": "codex-remote-zoom",
+      "domain": "winthos-bizops",
+      "evidence": "All four are ZoomMate and list 10 credits per run. Someone whose meetings run on in-meeting chat wants #2;",
+      "evidence_file": "sources/474-codex-remote-zoom/Workflow/skills/workflow-demo/SKILL.md",
+      "evidence_line": 99,
+      "rule": "R4"
+    },
+    {
+      "backend": "OpenAI images API",
+      "canonical_name": "imagegen",
+      "capability_id": "codex-system-skill-imagegen",
+      "domain": "winthos-games",
+      "evidence": "1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys",
+      "evidence_file": "sources/405-codex-system-skill-imagegen/SKILL.md",
+      "evidence_line": 298,
+      "rule": "R2"
+    },
+    {
+      "backend": "Adaption Labs MCP",
+      "canonical_name": "adaption",
+      "capability_id": "cursor-adaption",
+      "domain": "winthos-core",
+      "evidence": "| `generate_dataset` | Estimate or launch generation of a new invented dataset (launches consume credits) |",
+      "evidence_file": "sources/521-cursor-adaption/skills/adaption-invent/SKILL.md",
+      "evidence_line": 25,
+      "rule": "R2"
+    },
+    {
+      "backend": "Chainguard",
+      "canonical_name": "chainguard",
+      "capability_id": "cursor-chainguard",
+      "domain": "winthos-sec-defense",
+      "evidence": "> Checks for `chainctl`, runs `chainctl auth login` if needed, and confirms access with `chainctl iam organizations list`.",
+      "evidence_file": "sources/475-cursor-chainguard/README.md",
+      "evidence_line": 166,
+      "rule": "R4"
+    },
+    {
+      "backend": "Cursor cloud agents SDK",
+      "canonical_name": "cursor-sdk",
+      "capability_id": "cursor-cursor-sdk",
+      "domain": "winthos-core",
+      "evidence": "export CURSOR_API_KEY=\"cursor_...\" # user API key or team service-account key",
+      "evidence_file": "sources/532-cursor-cursor-sdk/skills/cursor-sdk/SKILL.md",
+      "evidence_line": 180,
+      "rule": "R4"
+    },
+    {
+      "backend": "Grok Finance / Plaid",
+      "canonical_name": "finance",
+      "capability_id": "cursor-finance",
+      "domain": "winthos-accounting",
+      "evidence": "Link your bank, card, and investment accounts through Plaid so Grok can answer questions about balances, spending, subscriptions, and investments. You'll share contact details, account and balance info, transactions, credit and loans, and investments. Grok syncs and stores your linked account data s",
+      "evidence_file": "sources/536-cursor-finance/README.md",
+      "evidence_line": 5,
+      "rule": "R4"
+    },
+    {
+      "backend": "firecrawl",
+      "canonical_name": "firecrawl",
+      "capability_id": "cursor-firecrawl",
+      "domain": "winthos-core",
+      "evidence": "Install the plugin, then sign in to Firecrawl when Cursor asks (or open **Customize**, find the `firecrawl` MCP server and choose **Authenticate**). There is no API key to paste and nothing to install locally.",
+      "evidence_file": "sources/484-cursor-firecrawl/README.md",
+      "evidence_line": 17,
+      "rule": "R1"
+    },
+    {
+      "backend": "GitHub remote MCP",
+      "canonical_name": "github",
+      "capability_id": "cursor-github",
+      "domain": "winthos-core",
+      "evidence": "\"Authorization\": \"Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}\"",
+      "evidence_file": "sources/537-cursor-github/README.md",
+      "evidence_line": 24,
+      "rule": "R4"
+    },
+    {
+      "backend": "Gmail MCP",
+      "canonical_name": "gmail",
+      "capability_id": "cursor-gmail",
+      "domain": "winthos-core",
+      "evidence": "3. Click **Install**, then complete the Google sign-in prompt.",
+      "evidence_file": "sources/485-cursor-gmail/README.md",
+      "evidence_line": 11,
+      "rule": "R4"
+    },
+    {
+      "backend": "Google Calendar MCP",
+      "canonical_name": "google-calendar",
+      "capability_id": "cursor-google-calendar",
+      "domain": "winthos-core",
+      "evidence": "3. Click **Install**, then complete the Google sign-in prompt.",
+      "evidence_file": "sources/538-cursor-google-calendar/README.md",
+      "evidence_line": 11,
+      "rule": "R4"
+    },
+    {
+      "backend": "Google Drive MCP",
+      "canonical_name": "google-drive",
+      "capability_id": "cursor-google-drive",
+      "domain": "winthos-core",
+      "evidence": "Auth is OAuth 2.0 against Google. Cursor prompts for Google sign-in when the plugin connects.",
+      "evidence_file": "sources/539-cursor-google-drive/README.md",
+      "evidence_line": 28,
+      "rule": "R4"
+    },
+    {
+      "backend": "xAI Grok voice API",
+      "canonical_name": "grok-voice",
+      "capability_id": "cursor-grok-voice",
+      "domain": "winthos-core",
+      "evidence": "- Browser/mobile: backend `POST https://api.x.ai/v1/realtime/client_secrets`, client uses ephemeral token (Bearer or browser `sec-websocket-protocol`: `xai-client-secret.<token>`).",
+      "evidence_file": "sources/540-cursor-grok-voice/skills/add-voice/SKILL.md",
+      "evidence_line": 38,
+      "rule": "R4"
+    },
+    {
+      "backend": "Cursor cloud agents",
+      "canonical_name": "orchestrate",
+      "capability_id": "cursor-orchestrate",
+      "domain": "winthos-core",
+      "evidence": "- `CURSOR_API_KEY` must be a personal/user key. Create it from [Cursor Dashboard > Integrations](https://cursor.com/dashboard/integrations), then read `cursor-sdk` Auth before using it.",
+      "evidence_file": "sources/486-cursor-orchestrate/skills/orchestrate/SKILL.md",
+      "evidence_line": 15,
+      "rule": "R4"
+    },
+    {
+      "backend": "Outlook MCP",
+      "canonical_name": "outlook",
+      "capability_id": "cursor-outlook",
+      "domain": "winthos-core",
+      "evidence": "3. Click **Install**, then complete the Microsoft sign-in prompt.",
+      "evidence_file": "sources/546-cursor-outlook/README.md",
+      "evidence_line": 11,
+      "rule": "R4"
+    },
+    {
+      "backend": "paypal",
+      "canonical_name": "paypal",
+      "capability_id": "cursor-paypal",
+      "domain": "winthos-bizops",
+      "evidence": "3. Click **Install**, then complete the PayPal sign-in prompt.",
+      "evidence_file": "sources/547-cursor-paypal/README.md",
+      "evidence_line": 11,
+      "rule": "R1"
+    },
+    {
+      "backend": "Robinhood trading MCP",
+      "canonical_name": "robinhood",
+      "capability_id": "cursor-robinhood",
+      "domain": "winthos-trading",
+      "evidence": "3. Click **Install**, then complete the Robinhood sign-in prompt.",
+      "evidence_file": "sources/550-cursor-robinhood/README.md",
+      "evidence_line": 11,
+      "rule": "R4"
+    },
+    {
+      "backend": "Roboflow",
+      "canonical_name": "roboflow",
+      "capability_id": "cursor-roboflow",
+      "domain": "winthos-games",
+      "evidence": "The bundled Codex connection also uses OAuth. Setting `ROBOFLOW_API_KEY` alone",
+      "evidence_file": "sources/096-cursor-roboflow/README.md",
+      "evidence_line": 121,
+      "rule": "R2"
+    },
+    {
+      "backend": "ShopBack MCP",
+      "canonical_name": "shopback",
+      "capability_id": "cursor-shopback",
+      "domain": "winthos-bizops",
+      "evidence": "Search participating online merchants and in-store brands, read current offers, terms, and indicative cashback for the signed-in member, find products across stores by name or from a photo, search hotels and flights through ShopBack travel partners, claim ShopBack Pay promos, and create tracked shop",
+      "evidence_file": "sources/552-cursor-shopback/README.md",
+      "evidence_line": 5,
+      "rule": "R4"
+    },
+    {
+      "backend": "Superdesign CLI",
+      "canonical_name": "superdesign",
+      "capability_id": "cursor-superdesign",
+      "domain": "winthos-games",
+      "evidence": "npx --yes @superdesign/cli@latest login",
+      "evidence_file": "sources/491-cursor-superdesign/skills/superdesign/SKILL.md",
+      "evidence_line": 107,
+      "rule": "R4"
+    },
+    {
+      "backend": "tiktok",
+      "canonical_name": "tiktok-for-business",
+      "capability_id": "cursor-tiktok-for-business",
+      "domain": "winthos-bizops",
+      "evidence": "3. Click **Install**, then complete the TikTok for Business sign-in prompt.",
+      "evidence_file": "sources/553-cursor-tiktok-for-business/README.md",
+      "evidence_line": 11,
+      "rule": "R1"
+    },
+    {
+      "backend": "Vibecode",
+      "canonical_name": "vibecode",
+      "capability_id": "cursor-vibecode",
+      "domain": "winthos-core",
+      "evidence": "- Builds and changes use Vibecode credits. When a tool says the account needs a plan or more credits, pass on its link: plans and credits are managed on vibecodeapp.com, and nothing is sold in the chat.",
+      "evidence_file": "sources/554-cursor-vibecode/skills/vibecode/SKILL.md",
+      "evidence_line": 38,
+      "rule": "R2"
+    },
+    {
+      "backend": "VideoGen",
+      "canonical_name": "videogen",
+      "capability_id": "cursor-videogen",
+      "domain": "winthos-games",
+      "evidence": "Full video generation commonly takes several minutes and uses account credits;",
+      "evidence_file": "sources/555-cursor-videogen/skills/videogen/SKILL.md",
+      "evidence_line": 24,
+      "rule": "R2"
+    },
+    {
+      "backend": "X hosted MCP",
+      "canonical_name": "x",
+      "capability_id": "cursor-x",
+      "domain": "winthos-bizops",
+      "evidence": "The X plugin connects to X's hosted MCP server. The user signs in with X through the plugin's Connect card; that OAuth connection is the only way in.",
+      "evidence_file": "sources/556-cursor-x/skills/x-api-mcp-guide/SKILL.md",
+      "evidence_line": 12,
+      "rule": "R4"
+    },
+    {
+      "backend": "X Ads API",
+      "canonical_name": "x-ads",
+      "capability_id": "cursor-x-ads",
+      "domain": "winthos-bizops",
+      "evidence": "This plugin signs you in with OAuth as your own X account and works with the ads accounts you can access. Agents can manage campaigns, create ads, set up pixels and conversion tracking, and pull performance stats.",
+      "evidence_file": "sources/557-cursor-x-ads/README.md",
+      "evidence_line": 5,
+      "rule": "R4"
+    },
+    {
+      "backend": "X Money",
+      "canonical_name": "x-money",
+      "capability_id": "cursor-x-money",
+      "domain": "winthos-core",
+      "evidence": "Auth is OAuth. There is no client ID, API key, or token to paste. Cursor completes the sign-in on your behalf.",
+      "evidence_file": "sources/562-cursor-x-money/README.md",
+      "evidence_line": 37,
+      "rule": "R4"
+    },
+    {
+      "backend": "Cloudflare MCP",
+      "canonical_name": "cloudflare",
+      "capability_id": "qoder-cloudflare",
+      "domain": "winthos-core",
+      "evidence": "\"cloudflare-api\": \"https://mcp.cloudflare.com/mcp\",",
+      "evidence_file": "sources/420-qoder-cloudflare/README.md",
+      "evidence_line": 46,
+      "rule": "R4"
+    },
+    {
+      "backend": "coderabbit",
+      "canonical_name": "coderabbit",
+      "capability_id": "qoder-coderabbit",
+      "domain": "winthos-sec-defense",
+      "evidence": "# CodeRabbit Skills and Plugins",
+      "evidence_file": "sources/421-qoder-coderabbit/README.md",
+      "evidence_line": 1,
+      "rule": "R1"
+    },
+    {
+      "backend": "Azure subscription",
+      "canonical_name": "azure",
+      "capability_id": "zcode-azure",
+      "domain": "winthos-core",
+      "evidence": "1. Bind the subscription, cluster, resource group, and kube context.",
+      "evidence_file": "sources/148-zcode-azure/.github/plugins/aks-skills/skills/aks-cost-optimization/SKILL.md",
+      "evidence_line": 26,
+      "rule": "R3"
+    },
+    {
+      "backend": "Bright Data",
+      "canonical_name": "brightdata-plugin",
+      "capability_id": "zcode-brightdata-plugin",
+      "domain": "winthos-seo",
+      "evidence": "bdata login",
+      "evidence_file": "sources/150-zcode-brightdata-plugin/README.md",
+      "evidence_line": 108,
+      "rule": "R2"
+    },
+    {
+      "backend": "Cloudflare cf CLI / MCP",
+      "canonical_name": "cloudflare",
+      "capability_id": "zcode-cloudflare",
+      "domain": "winthos-core",
+      "evidence": "## FIRST: check installation and sign in",
+      "evidence_file": "sources/157-zcode-cloudflare/skills/cf-cli/SKILL.md",
+      "evidence_line": 31,
+      "rule": "R4"
+    },
+    {
+      "backend": "coderabbit",
+      "canonical_name": "coderabbit",
+      "capability_id": "zcode-coderabbit",
+      "domain": "winthos-sec-defense",
+      "evidence": "where you're signed in with the same claude.ai account. If you install from",
+      "evidence_file": "sources/161-zcode-coderabbit/README.md",
+      "evidence_line": 81,
+      "rule": "R1"
+    },
+    {
+      "backend": "CrowdSec Console SAPI",
+      "canonical_name": "crowdsec",
+      "capability_id": "zcode-crowdsec",
+      "domain": "winthos-sec-defense",
+      "evidence": "description: Use when the user wants to drive the CrowdSec Console **Service API (SAPI)** \u2014 the premium cloud REST API at admin.api.crowdsec.net \u2014 to programmatically manage blocklists (add/remove/bulk IPs, share, subscribe engines), allowlists, firewall/appliance integrations (Palo Alto, Fortinet, ",
+      "evidence_file": "sources/445-zcode-crowdsec/skills/crowdsec-service-api/SKILL.md",
+      "evidence_line": 3,
+      "rule": "R3"
+    },
+    {
+      "backend": "CrowdStrike Falcon Foundry",
+      "canonical_name": "crowdstrike-falcon-foundry",
+      "capability_id": "zcode-crowdstrike-falcon-foundry",
+      "domain": "winthos-sec-defense",
+      "evidence": "- **`credit_cents_limit` has an undocumented floor of `100`.** Lower values are rejected with a `400`, so budget in whole credits.",
+      "evidence_file": "sources/163-zcode-crowdstrike-falcon-foundry/skills/ai-agents-development/SKILL.md",
+      "evidence_line": 184,
+      "rule": "R3"
+    },
+    {
+      "backend": "CrowdStrike Falcon Fusion",
+      "canonical_name": "crowdstrike-falcon-fusion",
+      "capability_id": "zcode-crowdstrike-falcon-fusion",
+      "domain": "winthos-sec-defense",
+      "evidence": "\"None\". Tell the user to attach the API key in the console before the action will succeed: open the",
+      "evidence_file": "sources/446-zcode-crowdstrike-falcon-fusion/skills/deployment/SKILL.md",
+      "evidence_line": 140,
+      "rule": "R3"
+    },
+    {
+      "backend": "Exa",
+      "canonical_name": "exa",
+      "capability_id": "zcode-exa",
+      "domain": "winthos-seo",
+      "evidence": "<a href=\"https://dashboard.exa.ai/api-keys\"><b>Get your API key</b></a>",
+      "evidence_file": "sources/168-zcode-exa/README.md",
+      "evidence_line": 21,
+      "rule": "R2"
+    },
+    {
+      "backend": "Expo EAS Observe metered service",
+      "canonical_name": "expo",
+      "capability_id": "zcode-expo",
+      "domain": "winthos-core",
+      "evidence": "> **EAS service - costs apply.** Cloud builds use EAS plan resources, and EAS services have free-tier and paid-plan limits. Apple Developer and Google Play memberships are separate. Check https://expo.dev/pricing for the requested service.",
+      "evidence_file": "sources/170-zcode-expo/skills/eas-app-stores/SKILL.md",
+      "evidence_line": 10,
+      "rule": "R3"
+    },
+    {
+      "backend": "firecrawl",
+      "canonical_name": "firecrawl",
+      "capability_id": "zcode-firecrawl",
+      "domain": "winthos-core",
+      "evidence": "# Firecrawl for Claude Code",
+      "evidence_file": "sources/173-zcode-firecrawl/README.md",
+      "evidence_line": 1,
+      "rule": "R1"
+    },
+    {
+      "backend": "GitLab CLI",
+      "canonical_name": "gitlab",
+      "capability_id": "zcode-gitlab",
+      "domain": "winthos-core",
+      "evidence": "description: Install-check and authenticate GitLab CLI for the GitLab plugin",
+      "evidence_file": "sources/431-zcode-gitlab/skills/setup/SKILL.md",
+      "evidence_line": 3,
+      "rule": "R4"
+    },
+    {
+      "backend": "Hyper3D Rodin",
+      "canonical_name": "hyper3d-rodin",
+      "capability_id": "zcode-hyper3d-rodin",
+      "domain": "winthos-games",
+      "evidence": "the workspace selected during OAuth. Generation and BANG consume credits:",
+      "evidence_file": "sources/178-zcode-hyper3d-rodin/skills/hyper3d-rodin/SKILL.md",
+      "evidence_line": 16,
+      "rule": "R2"
+    },
+    {
+      "backend": "Anthropic MCP tunnel + API",
+      "canonical_name": "mcp-tunnels",
+      "capability_id": "zcode-mcp-tunnels",
+      "domain": "winthos-core",
+      "evidence": "-H \"x-api-key: $ANTHROPIC_API_KEY\" \\",
+      "evidence_file": "sources/188-zcode-mcp-tunnels/commands/create-docker-mcp-tunnel.md",
+      "evidence_line": 311,
+      "rule": "R4"
+    },
+    {
+      "backend": "paypal",
+      "canonical_name": "paypal",
+      "capability_id": "zcode-paypal",
+      "domain": "winthos-bizops",
+      "evidence": "- **MCP Server integration** \u2014 connects your agent to PayPal's sandbox MCP servers for direct API operations via natural language",
+      "evidence_file": "sources/194-zcode-paypal/README.md",
+      "evidence_line": 10,
+      "rule": "R1"
+    },
+    {
+      "backend": "Render hosting",
+      "canonical_name": "render",
+      "capability_id": "zcode-render",
+      "domain": "winthos-core",
+      "evidence": "- **Pricing**: Running cron jobs incurs an additional cost. Confirm current details at [Render pricing](https://render.com/pricing).",
+      "evidence_file": "sources/455-zcode-render/skills/render-cron-jobs/SKILL.md",
+      "evidence_line": 49,
+      "rule": "R3"
+    },
+    {
+      "backend": "Salesforce orgs",
+      "canonical_name": "salesforce-development",
+      "capability_id": "zcode-salesforce-development",
+      "domain": "winthos-bizops",
+      "evidence": "- **Zero** printed \u2192 no hub is authenticated. **Do NOT run `sf org create` at all** \u2014 there is nothing to pass to `--target-dev-hub`, and any create attempt will fail. Instead, STOP here: advise `sf org login web --set-default-dev-hub`, and if an output directory is available write that advisory as ",
+      "evidence_file": "sources/204-zcode-salesforce-development/skills/dx-org-manage/SKILL.md",
+      "evidence_line": 57,
+      "rule": "R3"
+    },
+    {
+      "backend": "Confluent Cloud",
+      "canonical_name": "streaming-skills-plugin",
+      "capability_id": "zcode-streaming-skills-plugin",
+      "domain": "winthos-core",
+      "evidence": "**REST API Fallback:** If neither MCP nor CLI is available, use the Confluent Cloud REST APIs directly. All calls use HTTP Basic Auth with a **Cloud API Key** (not a Kafka API key). See `references/rest-api.md` for endpoint patterns and examples.",
+      "evidence_file": "sources/208-zcode-streaming-skills-plugin/skills/confluent-cloud-cdc-tableflow/SKILL.md",
+      "evidence_line": 111,
+      "rule": "R3"
+    },
+    {
+      "backend": "Superdesign CLI",
+      "canonical_name": "superdesign",
+      "capability_id": "zcode-superdesign",
+      "domain": "winthos-games",
+      "evidence": "npx --yes @superdesign/cli@latest login",
+      "evidence_file": "sources/209-zcode-superdesign/skills/superdesign/SKILL.md",
+      "evidence_line": 107,
+      "rule": "R4"
+    },
+    {
+      "backend": "Tavily",
+      "canonical_name": "tavily",
+      "capability_id": "zcode-tavily",
+      "domain": "winthos-seo",
+      "evidence": "or `tvly login` when you only need to authenticate.",
+      "evidence_file": "sources/212-zcode-tavily/README.md",
+      "evidence_line": 56,
+      "rule": "R2"
+    },
+    {
+      "backend": "Zoom MCP",
+      "canonical_name": "zoom-plugin",
+      "capability_id": "zcode-zoom-plugin",
+      "domain": "winthos-bizops",
+      "evidence": "export ZOOM_MCP_ACCESS_TOKEN=\"your_zoom_user_oauth_access_token\"",
+      "evidence_file": "sources/226-zcode-zoom-plugin/README.md",
+      "evidence_line": 17,
+      "rule": "R4"
+    },
+    {
+      "backend": "Zscaler",
+      "canonical_name": "zscaler",
+      "capability_id": "zcode-zscaler",
+      "domain": "winthos-sec-defense",
+      "evidence": "- **`ISOLATE` was requested without Browser Isolation entitlement.** ISOLATE requires a Browser Isolation subscription. If the admin asks for it on a tenant without entitlement, the API will reject the rule. Confirm the admin has the entitlement before proceeding; if unsure, suggest `CAUTION` as the",
+      "evidence_file": "sources/228-zcode-zscaler/skills/zia/create-url-filtering-rule/SKILL.md",
+      "evidence_line": 31,
+      "rule": "R3"
+    }
+  ],
+  "evidence_gaps": [],
+  "rule_counts": {
+    "R1": 10,
+    "R2": 13,
+    "R3": 12,
+    "R4": 36
+  },
+  "source_build_id": "249f2670b8a7ea7b",
+  "source_copy_count": 248
+}

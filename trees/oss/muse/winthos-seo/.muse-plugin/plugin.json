@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-seo",
+  "displayName": "Winthos Seo",
+  "version": "0.2.120",
+  "description": "Winthos winthos-seo capabilities for muse.",
+  "compat": {
+    "manifestDir": ".muse-plugin",
+    "muse": ">=1.4.0"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "check-website-setup",
+        "path": "skills/check-website-setup/SKILL.md"
+      },
+      {
+        "id": "winthos-seo-router",
+        "path": "skills/winthos-seo-router/SKILL.md"
+      }
+    ],
+    "hooks": [],
+    "commands": [],
+    "agents": [],
+    "mcpServers": []
+  }
+}

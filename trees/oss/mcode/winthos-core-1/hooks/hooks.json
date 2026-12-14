@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "edit|write|multiedit|notebookedit|apply_patch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$PLUGIN_ROOT/bin/winthos-hook\" mcode post-write",
+            "timeout": 9
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$PLUGIN_ROOT/bin/winthos-hook\" mcode stop",
+            "timeout": 9
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "winthos-sec-offense",
+  "version": "0.2.120",
+  "description": "Winthos winthos-sec-offense capabilities for claude.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-sec-offense"
+  ]
+}

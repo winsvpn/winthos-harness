@@ -1,0 +1,12 @@
+{
+  "name": "winthos-seo",
+  "version": "0.2.120",
+  "description": "Winthos winthos-seo capabilities for codex.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-seo"
+  ]
+}

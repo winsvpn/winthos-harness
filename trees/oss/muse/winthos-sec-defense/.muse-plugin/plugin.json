@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-sec-defense",
+  "displayName": "Winthos Sec Defense",
+  "version": "0.2.120",
+  "description": "Winthos winthos-sec-defense capabilities for muse.",
+  "compat": {
+    "manifestDir": ".muse-plugin",
+    "muse": ">=1.4.0"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "harness-review-ja",
+        "path": "skills/harness-review-ja/SKILL.md"
+      },
+      {
+        "id": "winthos-gitleaks",
+        "path": "skills/winthos-gitleaks/SKILL.md"
+      },
+      {
+        "id": "winthos-opengrep",
+        "path": "skills/winthos-opengrep/SKILL.md"
+      },
+      {
+        "id": "winthos-sec-defense-router",
+        "path": "skills/winthos-sec-defense-router/SKILL.md"
+      }
+    ],
+    "hooks": [],
+    "commands": [],
+    "agents": [],
+    "mcpServers": []
+  }
+}

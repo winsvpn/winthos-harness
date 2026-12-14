@@ -1,0 +1,13 @@
+{
+  "name": "winthos-legal",
+  "version": "0.2.120",
+  "description": "Winthos winthos-legal capabilities for qoder.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "qoder-plugin",
+    "winthos",
+    "winthos-legal"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-games",
+  "displayName": "Winthos Games",
+  "version": "0.2.120",
+  "description": "Winthos winthos-games capabilities for muse.",
+  "compat": {
+    "manifestDir": ".muse-plugin",
+    "muse": ">=1.4.0"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "winthos-blender-mcp",
+        "path": "skills/winthos-blender-mcp/SKILL.md"
+      },
+      {
+        "id": "winthos-games-router",
+        "path": "skills/winthos-games-router/SKILL.md"
+      },
+      {
+        "id": "winthos-godot-mcp",
+        "path": "skills/winthos-godot-mcp/SKILL.md"
+      },
+      {
+        "id": "winthos-unity-mcp",
+        "path": "skills/winthos-unity-mcp/SKILL.md"
+      }
+    ],
+    "hooks": [],
+    "commands": [],
+    "agents": [],
+    "mcpServers": []
+  }
+}

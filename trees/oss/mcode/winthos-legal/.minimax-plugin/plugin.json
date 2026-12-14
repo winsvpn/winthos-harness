@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-legal",
+  "displayName": "Winthos Legal",
+  "version": "0.2.120",
+  "description": "Winthos winthos-legal capabilities for mcode.",
+  "author": "Winthos",
+  "category": "Code",
+  "icon": "icon.png",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/legalcode-mcp-guide/SKILL.md",
+    "skills/winthos-eyecite/SKILL.md",
+    "skills/winthos-legal-router/SKILL.md"
+  ]
+}

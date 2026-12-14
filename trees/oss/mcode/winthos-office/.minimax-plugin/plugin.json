@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-office",
+  "displayName": "Winthos Office",
+  "version": "0.2.120",
+  "description": "Winthos winthos-office capabilities for mcode.",
+  "author": "Winthos",
+  "category": "Code",
+  "icon": "icon.png",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/defuddle/SKILL.md",
+    "skills/humanize-writing/SKILL.md",
+    "skills/winthos-office-router/SKILL.md"
+  ]
+}

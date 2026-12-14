@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/winthos-computer-use-mcp-launch",
+      "args": [
+        "playwright"
+      ]
+    },
+    "winthos-computer-use": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/winthos-computer-use-mcp-launch",
+      "args": [
+        "winthos-computer-use"
+      ]
+    }
+  }
+}

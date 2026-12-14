@@ -1,0 +1,12 @@
+{
+  "name": "winthos-games",
+  "version": "0.2.120",
+  "description": "Winthos winthos-games capabilities for claude.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-games"
+  ]
+}

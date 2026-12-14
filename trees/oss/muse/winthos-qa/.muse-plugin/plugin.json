@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-qa",
+  "displayName": "Winthos Qa",
+  "version": "0.2.120",
+  "description": "Winthos winthos-qa capabilities for muse.",
+  "compat": {
+    "manifestDir": ".muse-plugin",
+    "muse": ">=1.4.0"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "a11y-tool-builder",
+        "path": "skills/a11y-tool-builder/SKILL.md"
+      },
+      {
+        "id": "winthos-airtest",
+        "path": "skills/winthos-airtest/SKILL.md"
+      },
+      {
+        "id": "winthos-computer-use",
+        "path": "skills/winthos-computer-use/SKILL.md"
+      },
+      {
+        "id": "winthos-qa-router",
+        "path": "skills/winthos-qa-router/SKILL.md"
+      }
+    ],
+    "hooks": [],
+    "commands": [],
+    "agents": [],
+    "mcpServers": []
+  }
+}

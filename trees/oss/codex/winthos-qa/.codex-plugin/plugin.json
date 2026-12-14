@@ -1,0 +1,12 @@
+{
+  "name": "winthos-qa",
+  "version": "0.2.120",
+  "description": "Winthos winthos-qa capabilities for codex.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-qa"
+  ]
+}

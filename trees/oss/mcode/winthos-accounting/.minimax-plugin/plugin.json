@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-accounting",
+  "displayName": "Winthos Accounting",
+  "version": "0.2.120",
+  "description": "Winthos winthos-accounting capabilities for mcode.",
+  "author": "Winthos",
+  "category": "Code",
+  "icon": "icon.png",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/winthos-accounting-router/SKILL.md",
+    "skills/winthos-beancount/SKILL.md"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-core-2",
+  "displayName": "Winthos Core 2",
+  "version": "0.2.120",
+  "description": "Winthos winthos-core-2 capabilities for mcode.",
+  "author": "Winthos",
+  "category": "Code",
+  "icon": "icon.png",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/finecomb/SKILL.md",
+    "skills/winthos-core-2-router/SKILL.md"
+  ]
+}

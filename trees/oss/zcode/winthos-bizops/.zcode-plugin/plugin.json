@@ -1,0 +1,12 @@
+{
+  "name": "winthos-bizops",
+  "version": "0.2.120",
+  "description": "Winthos winthos-bizops capabilities for zcode.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-bizops"
+  ]
+}

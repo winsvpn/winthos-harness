@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${CODEX_PLUGIN_ROOT}/bin/winthos-gate\" codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|apply_patch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CODEX_PLUGIN_ROOT}/bin/winthos-hook\" codex post-write",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CODEX_PLUGIN_ROOT}/bin/winthos-hook\" codex stop",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

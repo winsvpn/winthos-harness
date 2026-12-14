@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-qa",
+  "displayName": "Winthos Qa",
+  "version": "0.2.120",
+  "description": "Winthos winthos-qa capabilities for mcode.",
+  "author": "Winthos",
+  "category": "Code",
+  "icon": "icon.png",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/a11y-tool-builder/SKILL.md",
+    "skills/winthos-airtest/SKILL.md",
+    "skills/winthos-computer-use/SKILL.md",
+    "skills/winthos-qa-router/SKILL.md"
+  ]
+}

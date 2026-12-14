@@ -1,0 +1,13 @@
+{
+  "name": "winthos-core",
+  "version": "0.2.120",
+  "description": "Winthos winthos-core capabilities for antigravity.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-core"
+  ],
+  "$schema": "https://antigravity.google/schemas/agent-plugins-1.0.0.json"
+}

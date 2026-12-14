@@ -1,0 +1,13 @@
+{
+  "name": "winthos-office",
+  "version": "0.2.120",
+  "description": "Winthos winthos-office capabilities for qoder.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "qoder-plugin",
+    "winthos",
+    "winthos-office"
+  ]
+}

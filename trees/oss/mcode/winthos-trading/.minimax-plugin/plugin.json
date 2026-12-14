@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "winthos-trading",
+  "displayName": "Winthos Trading",
+  "version": "0.2.120",
+  "description": "Winthos winthos-trading capabilities for mcode.",
+  "author": "Winthos",
+  "category": "Code",
+  "icon": "icon.png",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/winthos-openbb/SKILL.md",
+    "skills/winthos-qlib/SKILL.md",
+    "skills/winthos-trading-router/SKILL.md",
+    "skills/winthos-yfinance/SKILL.md"
+  ]
+}

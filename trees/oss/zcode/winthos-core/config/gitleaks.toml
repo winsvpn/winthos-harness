@@ -1,0 +1,3 @@
+title = "winthos-trusted"
+[extend]
+useDefault = true

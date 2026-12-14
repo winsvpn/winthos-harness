@@ -1,0 +1,23 @@
+{
+  "winthos-core": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./bin/winthos-hook antigravity post-tool",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./bin/winthos-hook antigravity stop",
+        "timeout": 60
+      }
+    ]
+  }
+}

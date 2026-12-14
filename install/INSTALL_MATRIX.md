@@ -6,6 +6,14 @@ engine `install.py` (not distributed) copies accepted trees to an immutable rele
 journals a pending native command; it never edits host config silently and never claims a CLI
 registration it did not observe. Rollback preserves pending native registrations explicitly.
 
+Public delivery surfaces: the GitHub repository `main` carries only the Claude
+Code and Codex marketplaces (`claude-plugins/`, `codex-plugins/`) plus shared
+metadata, to satisfy the Claude directory archive-size limit. The other seven
+host trees, root `skills/`, and portable manifests ship in the full-bundle
+release asset `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`).
+`Emitted tree` below refers to the full bundle; `<release>` in install commands
+is the extracted release-asset directory.
+
 `Emitted tree` records whether this edition actually ships a `trees/oss/<host>/` directory. Nine
 hosts are emitted (yes); five listed IDEs have no emitted tree (no) and are catalog/status-only.
 

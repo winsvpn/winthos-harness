@@ -6,23 +6,27 @@ Support contact: winthosai@gmail.com.
 
 ## What was published
 
-Exactly the distributed allowlist of the locked build: `CONDUCT_CORE.md`,
-`README.md`, `PRODUCTION_README.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`,
-`.claude-plugin/`, `.qoder-plugin/`, `install/`, `commands/`, `skills/` (38 root
-skill directories), `trees/oss/` (9 emitted host trees), the three public
-catalog files (`registry.public.json`, `copy-list.public.json`,
-`paid-excluded.json`), `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
-capability license directories), and `checksums/part-*.sha256`. Internal-only
-artifacts (receipts, originals, vendored sources, internal catalogs, build
-scripts) are not published.
+The locked build's distributed allowlist is published in two faces:
 
-Added for public consumption: root marketplace manifests
-`.claude-plugin/marketplace.json` (Claude Code) and
-`.agents/plugins/marketplace.json` (Codex), both named `winthos-oss` with
-plugin sources pointing at `./trees/oss/<host>/<name>`; root
-`gemini-extension.json` (name `winthos-harness`, version 0.2.120, root
-`skills/` as its skills directory); these release notes; and a README that
-leads with the public marketplace install commands.
+- **Repository `main`** (marketplace surface): `claude-plugins/` (Claude Code
+  marketplace `.claude-plugin/marketplace.json`, name `winthos-oss`, sources
+  `./<name>`) and `codex-plugins/` (Codex marketplace
+  `.agents/plugins/marketplace.json`, name `winthos-oss`, sources `./<name>`),
+  plus `CONDUCT_CORE.md`, `README.md`, `PRODUCTION_README.md`, `SECURITY.md`,
+  `CHANGELOG.md`, `PUBLIC_RELEASE_NOTES.md`, `LICENSE`, `install/INSTALL_MATRIX.md`,
+  the three public catalog files (`registry.public.json`, `copy-list.public.json`,
+  `paid-excluded.json`), `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
+  capability license directories), and `checksums/checksums.sha256`.
+- **Release asset** `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`):
+  the complete allowlist, adding root `skills/` (38 skill directories),
+  `trees/oss/` (9 emitted host trees), `commands/`, `.qoder-plugin/`,
+  `.claude-plugin/`, and `gemini-extension.json` (name `winthos-harness`, version
+  0.2.120, root `skills/` as its skills directory).
+
+The repository keeps only the two marketplace subfolders so the Claude directory
+archive-size validation passes; the full bundle is preserved byte-for-byte in the
+release asset and in git history. Internal-only artifacts (receipts, originals,
+vendored sources, internal catalogs, build scripts) are not published.
 
 ## Install
 
@@ -32,7 +36,7 @@ leads with the public marketplace install commands.
     codex plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/codex-plugins
     codex plugin add winthos-core@winthos-oss
 
-Any plugin listed in the root marketplace manifests installs the same way.
+Any plugin listed in the subfolder marketplace manifests installs the same way.
 Local per-IDE install forms are documented in `PRODUCTION_README.md` and
 `install/INSTALL_MATRIX.md`.
 
@@ -102,8 +106,9 @@ separate trial and is NOT_RUN.
 
 ## Integrity and privacy
 
-- `checksums/part-*.sha256` covers every published file (except itself); verified
-  with `shasum -a 256 -c` (exit 0).
+- `checksums/checksums.sha256` covers every repository file (except the checksums
+  directory); verified with `shasum -a 256 -c` (exit 0). The full-bundle release
+  asset carries the same allowlist bytes.
 - The published allowlist was scanned for owner-private identifiers (owner
   paths, owner name, workspace identifiers, session identifiers) with zero
   hits. No credentials, no session UUIDs, and no owner-private paths ship.
@@ -112,6 +117,17 @@ separate trial and is NOT_RUN.
 
 ## Public packaging limits
 
-Claude directory validation rejects files over 5 MiB. The public catalog is therefore slim
-(per-capability metadata, skills, licenses; full payload file lists remain in the internal build),
-and checksums are split into checksums/part-*.sha256 (concatenate in numeric order to reconstruct).
+Claude directory validation rejects files over 5 MiB, plugin folders over 10,000
+files, repositories over 100,000 files, and archives over 50 MiB compressed /
+256 MiB uncompressed / 200 MiB inside the plugin folder. Remedies applied:
+
+- The public catalog is slim (per-capability metadata, skills, licenses; full
+  payload file lists remain in the internal build), under 5 MiB per file.
+- Checksums ship as a single `checksums/checksums.sha256` (1.8 MiB) covering the
+  repository allowlist.
+- Each marketplace lives in its own subfolder (`claude-plugins/` 2,655 files,
+  `codex-plugins/` 6,476 files), under the 10,000-file plugin-folder limit.
+- The 7 non-marketplace host trees and root `skills/` moved out of the repository
+  into the full-bundle release asset, bringing the repository to 9,471 files and
+  about 127 MiB uncompressed, under the archive-download limit. No capability is
+  dropped; the release asset preserves the full 9-host bundle.

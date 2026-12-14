@@ -11,22 +11,36 @@ capability routers, and free local skills so a supported IDE gets the same
 behavior without the user naming a skill. A router selects a capability; the
 conduct core governs conduct. Routing never grants permission.
 
-Shipped components (distributed allowlist):
+Delivery surfaces (one build, two public faces):
 
-- `CONDUCT_CORE.md`: merged, distribution-safe conduct core (obligations only).
-  Also delivered as the on-demand skill `skills/winthos-conduct-core/SKILL.md`.
-- `skills/`: 38 root skill directories (Winthos routers, Winthos tool skills,
-  6 promoted Winthos-original `orig-*` skills, and copied free third-party
-  skills). The other 65 Winthos-original reimplementations ship as
-  `winthos-orig-*` directories under the router `library/` dirs (71 total).
-- `trees/oss/`: emitted per-host plugin trees for 9 hosts (antigravity, claude,
-  codex, cursor, mcode, muse, opencode, qoder, zcode).
-- `catalog/`: `registry.public.json` (578 entries), `copy-list.public.json`
-  (269 entries), `paid-excluded.json` (71 excluded paid/account-gated entries).
-- `install/INSTALL_MATRIX.md`, `commands/`, `.claude-plugin/`, `.qoder-plugin/`,
-  `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party capabilities).
-- Production docs and metadata: `README.md`, `PRODUCTION_README.md`,
-  `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, `checksums/part-*.sha256`.
+- **Public repository** `winsvpn/winthos-harness`, branch `main`: the
+  marketplace surface for Claude Code and Codex plus shared metadata.
+  - `claude-plugins/`: Claude Code marketplace (`.claude-plugin/marketplace.json`,
+    name `winthos-oss`) with self-contained plugin dirs.
+  - `codex-plugins/`: Codex marketplace (`.agents/plugins/marketplace.json`,
+    name `winthos-oss`) with self-contained plugin dirs.
+  - `catalog/`: `registry.public.json` (578 entries), `copy-list.public.json`
+    (269 entries), `paid-excluded.json` (71 excluded paid/account-gated entries).
+  - `CONDUCT_CORE.md`, `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
+    capabilities), `install/INSTALL_MATRIX.md`, `checksums/checksums.sha256`,
+    and the production docs (`README.md`, `PRODUCTION_README.md`, `SECURITY.md`,
+    `CHANGELOG.md`, `PUBLIC_RELEASE_NOTES.md`, `LICENSE`).
+- **Full-bundle release asset** `winthos-harness-0.2.120-full.zip`, attached to
+  GitHub release `v0.2.120`: the complete distributed allowlist. Adds the root
+  `skills/` (38 skill directories: Winthos routers, Winthos tool skills, 6
+  promoted Winthos-original `orig-*` skills, and copied free third-party skills;
+  the other 65 Winthos-original reimplementations ship as `winthos-orig-*`
+  directories under the router `library/` dirs, 71 total), `trees/oss/` for all
+  9 hosts (antigravity, claude, codex, cursor, mcode, muse, opencode, qoder,
+  zcode), `commands/`, `.qoder-plugin/`, `.claude-plugin/`, and
+  `gemini-extension.json`. Hosts other than Claude Code and Codex install from
+  this asset. The conduct core is also delivered as the on-demand skill
+  `skills/winthos-conduct-core/SKILL.md`.
+
+The repository keeps only the two marketplace subfolders so the Claude
+directory archive-size validation passes (the full 9-host tree exceeds the
+download limit). No capability is dropped: the full bundle is preserved
+byte-for-byte in the release asset and in git history.
 
 Internal-only artifacts (never shipped): `INTERNAL_REFERENCES.md`,
 `AUTHORING_CONTRACT.md`, `catalog/registry.json`, `catalog/final-copy-list.json`,
@@ -52,11 +66,21 @@ Internal-only artifacts (never shipped): `INTERNAL_REFERENCES.md`,
 
 ## Install per IDE (verified native forms)
 
-Replace `<release>` with your immutable release directory (the copied, accepted
-bundle) and `<bundle>` with the bundle root. Commands below are the native forms
-observed during local install verification (2026-12-13/14). Registration is
-CLI-mediated where the host requires it; no installer binary ships. Back up any
-host config before editing it.
+Two routes. Claude Code and Codex install straight from the public repository
+subfolders (no download):
+
+```
+claude plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/claude-plugins
+codex plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/codex-plugins
+```
+
+Every other host installs from the full-bundle release asset: download
+`winthos-harness-0.2.120-full.zip` from GitHub release `v0.2.120`, extract it,
+and replace `<release>` below with the extracted directory (Claude Code and
+Codex may also use the extracted `trees/oss/claude` and `trees/oss/codex`).
+Commands below are the native forms observed during local install verification
+(2026-12-13/14). Registration is CLI-mediated where the host requires it; no
+installer binary ships. Back up any host config before editing it.
 
 Marketplace-based hosts (register the host tree as a local marketplace, then
 install each plugin listed in its marketplace manifest):
@@ -84,8 +108,9 @@ Local-path / local-dir hosts:
   copy the release root `skills/` (38 skill dirs) into it as `skills/`, and add
   a `.grok-plugin/plugin.json` manifest (name `winthos-harness`, version
   0.2.120, skills pointing at `./skills/`). Grok also accepts a
-  `.claude-plugin/plugin.json`, so the shipped root `.claude-plugin/plugin.json`
-  can serve as the manifest instead.
+  `.claude-plugin/plugin.json` manifest; any plugin dir's manifest (for example
+  `claude-plugins/winthos-core/.claude-plugin/plugin.json`) can serve as a
+  template.
 - **Gemini CLI**: `gemini extensions install <local portable dir>`. No
   `portable/` directory ships in the bundle; assemble one locally: create a
   directory, copy the release root `skills/` (38 skill dirs) into it as
@@ -231,8 +256,10 @@ Contact: winthosai@gmail.com.
 ## Status
 
 Published with owner authorization on 2026-12-14 as the public GitHub repository
-`winsvpn/winthos-harness` (version 0.2.120, build `26a71927a17c1d06`). The root
-marketplace manifests (`.claude-plugin/marketplace.json`,
-`.agents/plugins/marketplace.json`) and `gemini-extension.json` register this
-repository for Claude Code, Codex, and Gemini CLI. See `PUBLIC_RELEASE_NOTES.md`
-for the sanitized release summary.
+`winsvpn/winthos-harness` (version 0.2.120, build `26a71927a17c1d06`). The
+marketplace manifests `claude-plugins/.claude-plugin/marketplace.json` and
+`codex-plugins/.agents/plugins/marketplace.json` register the Claude Code and
+Codex subfolders. The full 9-host bundle, root `skills/`, and
+`gemini-extension.json` ship in the release asset
+`winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`). See
+`PUBLIC_RELEASE_NOTES.md` for the sanitized release summary.

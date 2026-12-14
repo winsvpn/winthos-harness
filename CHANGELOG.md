@@ -13,18 +13,23 @@ deployment approval; publication required separate owner authorization.
 
 - Published to the public GitHub repository `winsvpn/winthos-harness` with
   owner authorization. No other external publication.
-- Added root marketplace manifests for public consumption:
-  `.claude-plugin/marketplace.json` (Claude Code, 7 plugins) and
-  `.agents/plugins/marketplace.json` (Codex, 8 plugins), derived from the
-  emitted host trees with sources rewritten to `./trees/oss/<host>/<name>`.
-  The marketplace name stays `winthos-oss` as declared in the source manifests.
-- Added root `gemini-extension.json` (name `winthos-harness`, version 0.2.120);
-  the root `skills/` directory serves as its skills directory.
-- `README.md` now leads with the public marketplace install commands and
-  carries the production readme content.
-- Added `PUBLIC_RELEASE_NOTES.md` (sanitized release summary).
-- Regenerated `checksums/part-*.sha256` over the published allowlist including the
-  new root manifests and notes; verified with `shasum -a 256 -c`.
+- Marketplace surface lives in per-host subfolders: `claude-plugins/`
+  (`.claude-plugin/marketplace.json`, Claude Code, 7 plugins) and `codex-plugins/`
+  (`.agents/plugins/marketplace.json`, Codex, 8 plugins), each with self-contained
+  plugin dirs and sources `./<name>`. The marketplace name stays `winthos-oss`.
+  Per-host subfolders keep each plugin folder under the Claude directory
+  10,000-file limit.
+- The 7 non-marketplace host trees, root `skills/`, `commands/`, `.qoder-plugin/`,
+  `.claude-plugin/`, and `gemini-extension.json` ship in the full-bundle release
+  asset `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`), keeping the
+  repository under the Claude directory archive-size limit (50 MiB compressed /
+  256 MiB uncompressed). No capability is dropped; the asset preserves the full
+  9-host bundle byte-for-byte.
+- `README.md` leads with the public marketplace install commands and carries the
+  production readme content; `PRODUCTION_README.md`, `PUBLIC_RELEASE_NOTES.md`,
+  and `install/INSTALL_MATRIX.md` describe the two delivery surfaces.
+- Regenerated `checksums/checksums.sha256` (single manifest) over the repository
+  allowlist; verified with `shasum -a 256 -c` (exit 0).
 - Publication receipt: `receipts/publication.json` (build-workspace-only).
 
 ### Build lineage
@@ -117,7 +122,7 @@ marketplace). Final: **11 LOADED / 2 NOT_RUN**.
 - `SECURITY.md` (gating model, immutable sensitive-path guards, opt-in owner
   hardening, paid-gated exclusion, vulnerability channel).
 - `CHANGELOG.md` (this file).
-- `checksums/part-*.sha256` (sha256 of every distributed-allowlist file).
+- `checksums/checksums.sha256` (sha256 of every repository allowlist file).
 - `receipts/production-readiness.json` (scan results, manifest consistency,
   publish-preparation checklist; build-workspace-only).
 

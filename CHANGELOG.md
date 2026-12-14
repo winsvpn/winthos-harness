@@ -13,12 +13,15 @@ deployment approval; publication required separate owner authorization.
 
 - Published to the public GitHub repository `winsvpn/winthos-harness` with
   owner authorization. No other external publication.
-- Marketplace surface lives in per-host subfolders: `claude-plugins/`
-  (`.claude-plugin/marketplace.json`, Claude Code, 7 plugins) and `codex-plugins/`
-  (`.agents/plugins/marketplace.json`, Codex, 8 plugins), each with self-contained
-  plugin dirs and sources `./<name>`. The marketplace name stays `winthos-oss`.
-  Per-host subfolders keep each plugin folder under the Claude directory
-  10,000-file limit.
+- Marketplace surface: root manifests `.claude-plugin/marketplace.json`
+  (Claude Code, 7 plugins) and `.agents/plugins/marketplace.json` (Codex,
+  8 plugins), name `winthos-oss`, with sources `./claude-plugins/<name>` and
+  `./codex-plugins/<name>` into self-contained per-host subfolders. The
+  subfolders also carry their own marketplace manifests. Root manifests are
+  required for `claude/codex plugin marketplace add winsvpn/winthos-harness`
+  (github-root source); verified resolving at the published commit. Per-host
+  subfolders keep each plugin folder under the Claude directory 10,000-file
+  limit.
 - The 7 non-marketplace host trees, root `skills/`, `commands/`, `.qoder-plugin/`,
   `.claude-plugin/`, and `gemini-extension.json` ship in the full-bundle release
   asset `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`), keeping the

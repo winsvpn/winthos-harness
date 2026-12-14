@@ -15,10 +15,12 @@ Delivery surfaces (one build, two public faces):
 
 - **Public repository** `winsvpn/winthos-harness`, branch `main`: the
   marketplace surface for Claude Code and Codex plus shared metadata.
-  - `claude-plugins/`: Claude Code marketplace (`.claude-plugin/marketplace.json`,
-    name `winthos-oss`) with self-contained plugin dirs.
-  - `codex-plugins/`: Codex marketplace (`.agents/plugins/marketplace.json`,
-    name `winthos-oss`) with self-contained plugin dirs.
+  - Root marketplace manifests `.claude-plugin/marketplace.json` (Claude Code)
+    and `.agents/plugins/marketplace.json` (Codex), name `winthos-oss`, with
+    plugin sources `./claude-plugins/<name>` and `./codex-plugins/<name>`. These
+    are what `claude/codex plugin marketplace add winsvpn/winthos-harness` reads.
+  - `claude-plugins/` and `codex-plugins/`: self-contained plugin dirs (each also
+    carries its own subfolder marketplace manifest).
   - `catalog/`: `registry.public.json` (578 entries), `copy-list.public.json`
     (269 entries), `paid-excluded.json` (71 excluded paid/account-gated entries).
   - `CONDUCT_CORE.md`, `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
@@ -32,15 +34,15 @@ Delivery surfaces (one build, two public faces):
   the other 65 Winthos-original reimplementations ship as `winthos-orig-*`
   directories under the router `library/` dirs, 71 total), `trees/oss/` for all
   9 hosts (antigravity, claude, codex, cursor, mcode, muse, opencode, qoder,
-  zcode), `commands/`, `.qoder-plugin/`, `.claude-plugin/`, and
+  zcode), `commands/`, `.qoder-plugin/`, and
   `gemini-extension.json`. Hosts other than Claude Code and Codex install from
   this asset. The conduct core is also delivered as the on-demand skill
   `skills/winthos-conduct-core/SKILL.md`.
 
-The repository keeps only the two marketplace subfolders so the Claude
-directory archive-size validation passes (the full 9-host tree exceeds the
-download limit). No capability is dropped: the full bundle is preserved
-byte-for-byte in the release asset and in git history.
+The repository keeps the two marketplace subfolders plus the root marketplace
+manifests so the Claude directory archive-size validation passes (the full
+9-host tree exceeds the download limit). No capability is dropped: the full
+bundle is preserved byte-for-byte in the release asset and in git history.
 
 Internal-only artifacts (never shipped): `INTERNAL_REFERENCES.md`,
 `AUTHORING_CONTRACT.md`, `catalog/registry.json`, `catalog/final-copy-list.json`,
@@ -67,11 +69,11 @@ Internal-only artifacts (never shipped): `INTERNAL_REFERENCES.md`,
 ## Install per IDE (verified native forms)
 
 Two routes. Claude Code and Codex install straight from the public repository
-subfolders (no download):
+(no download):
 
 ```
-claude plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/claude-plugins
-codex plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/codex-plugins
+claude plugin marketplace add winsvpn/winthos-harness
+codex plugin marketplace add winsvpn/winthos-harness
 ```
 
 Every other host installs from the full-bundle release asset: download

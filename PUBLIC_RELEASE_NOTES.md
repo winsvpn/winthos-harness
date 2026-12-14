@@ -8,35 +8,38 @@ Support contact: winthosai@gmail.com.
 
 The locked build's distributed allowlist is published in two faces:
 
-- **Repository `main`** (marketplace surface): `claude-plugins/` (Claude Code
-  marketplace `.claude-plugin/marketplace.json`, name `winthos-oss`, sources
-  `./<name>`) and `codex-plugins/` (Codex marketplace
-  `.agents/plugins/marketplace.json`, name `winthos-oss`, sources `./<name>`),
-  plus `CONDUCT_CORE.md`, `README.md`, `PRODUCTION_README.md`, `SECURITY.md`,
+- **Repository `main`** (marketplace surface): root marketplace manifests
+  `.claude-plugin/marketplace.json` (Claude Code) and
+  `.agents/plugins/marketplace.json` (Codex), both named `winthos-oss`, with
+  plugin sources `./claude-plugins/<name>` and `./codex-plugins/<name>`. The
+  self-contained plugin dirs live in `claude-plugins/` and `codex-plugins/`
+  (each also carries its own subfolder marketplace manifest). Shared metadata:
+  `CONDUCT_CORE.md`, `README.md`, `PRODUCTION_README.md`, `SECURITY.md`,
   `CHANGELOG.md`, `PUBLIC_RELEASE_NOTES.md`, `LICENSE`, `install/INSTALL_MATRIX.md`,
   the three public catalog files (`registry.public.json`, `copy-list.public.json`,
   `paid-excluded.json`), `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
   capability license directories), and `checksums/checksums.sha256`.
 - **Release asset** `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`):
   the complete allowlist, adding root `skills/` (38 skill directories),
-  `trees/oss/` (9 emitted host trees), `commands/`, `.qoder-plugin/`,
-  `.claude-plugin/`, and `gemini-extension.json` (name `winthos-harness`, version
-  0.2.120, root `skills/` as its skills directory).
+  `trees/oss/` (9 emitted host trees, each plugin dir carrying its host manifest),
+  `commands/`, `.qoder-plugin/`, and `gemini-extension.json` (name
+  `winthos-harness`, version 0.2.120, root `skills/` as its skills directory).
 
-The repository keeps only the two marketplace subfolders so the Claude directory
-archive-size validation passes; the full bundle is preserved byte-for-byte in the
-release asset and in git history. Internal-only artifacts (receipts, originals,
-vendored sources, internal catalogs, build scripts) are not published.
+The repository keeps the two marketplace subfolders plus the root marketplace
+manifests so the Claude directory archive-size validation passes; the full
+bundle is preserved byte-for-byte in the release asset and in git history.
+Internal-only artifacts (receipts, originals, vendored sources, internal
+catalogs, build scripts) are not published.
 
 ## Install
 
-    claude plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/claude-plugins
+    claude plugin marketplace add winsvpn/winthos-harness
     claude plugin install winthos-core@winthos-oss --scope user
 
-    codex plugin marketplace add https://github.com/winsvpn/winthos-harness/tree/main/codex-plugins
+    codex plugin marketplace add winsvpn/winthos-harness
     codex plugin add winthos-core@winthos-oss
 
-Any plugin listed in the subfolder marketplace manifests installs the same way.
+Any plugin listed in the root marketplace manifests installs the same way.
 Local per-IDE install forms are documented in `PRODUCTION_README.md` and
 `install/INSTALL_MATRIX.md`.
 

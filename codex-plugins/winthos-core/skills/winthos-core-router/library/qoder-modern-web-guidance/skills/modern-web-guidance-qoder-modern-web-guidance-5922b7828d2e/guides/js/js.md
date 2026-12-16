@@ -1,4 +1,3 @@
-> Notice of modification (Winthos distribution, 2026-12-14): Modified from upstream Apache-2.0 source for the Winthos free-only distribution (example JWT redaction). See MODIFICATIONS.md and THIRD_PARTY_NOTICES.md (Apache-2.0 section 4(b)).
 # JavaScript
 
 Modern JavaScript and Web platform runtimes provide built-in primitives for deep cloning, non-mutating collection transforms, asynchronous coordination, query-string parsing, binary text encoding, and DOM mutation. Replacing legacy userland workarounds (`JSON.parse(JSON.stringify(...))`, `[...arr].sort()`, `.reduce()` bucket accumulators, manual `AbortController` timers, and `innerHTML = ''` clearing loops) eliminates subtle data corruption, prototype pollution, call-stack overflows, and unnecessary parser overhead.
@@ -279,10 +278,10 @@ Use `URLSearchParams` (and `new URL(input, base).searchParams`) to parse, inspec
 
 ```js
 // Parsing a query string into a plain object (last value wins on duplicate keys)
-const query = '?filter=active&token=<EXAMPLE_JWT>&tag=js&tag=web';
+const query = '?filter=active&token=eyJhbGciOiJIUzI1NiJ9==&tag=js&tag=web';
 const params = new URLSearchParams(query);
 
-const token = params.get('token'); // '<EXAMPLE_JWT>' (preserves trailing '==')
+const token = params.get('token'); // 'eyJhbGciOiJIUzI1NiJ9==' (preserves trailing '==')
 const allTags = params.getAll('tag'); // ['js', 'web']
 const lastWinsDict = Object.fromEntries(params); // { filter: 'active', token: '...', tag: 'web' }
 

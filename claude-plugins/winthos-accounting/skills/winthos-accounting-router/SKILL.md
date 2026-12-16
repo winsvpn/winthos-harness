@@ -1,6 +1,6 @@
 ---
 name: winthos-accounting-router
-description: Proactively use without waiting to be named when a task involves double-entry ledgers, financial statements, journal entries, close, SOX, and reporting. Routes on demand to 0 library capabilities and 0 shards for winthos-accounting.
+description: Proactively use without waiting to be named when a task involves double-entry ledgers, financial statements, journal entries, close, SOX, and reporting. Routes on demand to 7 library capabilities and 1 shards for winthos-accounting.
 ---
 
 # Winthos domain router
@@ -10,6 +10,7 @@ Consult this router automatically whenever the user's task matches this domain, 
 ## Listed in this domain
 
 - winthos-beancount
+- account-mapping
 
 ## Tool Search Modes
 
@@ -17,4 +18,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- none
+- 01: 7 (zcode-accounting-and-reporting+)

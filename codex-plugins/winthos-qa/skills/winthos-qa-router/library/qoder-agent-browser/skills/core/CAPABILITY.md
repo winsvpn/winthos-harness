@@ -4,8 +4,6 @@ description: Core agent-browser usage guide. Read this before running any agent-
 allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)
 ---
 
-> Notice of modification (Winthos distribution, 2026-12-14): Modified from upstream Apache-2.0 source for the Winthos free-only distribution (removed paid Vercel Sandbox and AgentCore cloud sub-skill pointers). See MODIFICATIONS.md and THIRD_PARTY_NOTICES.md (Apache-2.0 section 4(b)).
-
 # agent-browser core
 
 Fast browser automation CLI for AI agents. Chrome/Chromium via CDP, no Playwright or Puppeteer dependency. Accessibility-tree snapshots with compact `@eN` refs let agents interact with pages in ~200-400 tokens instead of parsing raw HTML.
@@ -426,6 +424,8 @@ EOF
 - **Electron desktop app** (VS Code, Slack desktop, Discord, Figma, etc.): `agent-browser skills get electron`
 - **Slack workspace automation**: `agent-browser skills get slack`
 - **Exploratory testing / QA / bug hunts**: `agent-browser skills get dogfood`
+- **Vercel Sandbox microVMs**: `agent-browser skills get vercel-sandbox`
+- **AWS Bedrock AgentCore cloud browser**: `agent-browser skills get agentcore`
 
 ## React / Web Vitals (built-in, any React app)
 

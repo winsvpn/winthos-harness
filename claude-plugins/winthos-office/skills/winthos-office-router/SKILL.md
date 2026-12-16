@@ -1,6 +1,6 @@
 ---
 name: winthos-office-router
-description: Proactively use without waiting to be named when a task involves PDF, Word/DOCX, Excel/XLSX, PowerPoint/slides, and writing style. Routes on demand to 7 library capabilities and 1 shards for winthos-office.
+description: Proactively use without waiting to be named when a task involves PDF, Word/DOCX, Excel/XLSX, PowerPoint/slides, and writing style. Routes on demand to 16 library capabilities and 1 shards for winthos-office.
 ---
 
 # Winthos domain router
@@ -9,8 +9,9 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 ## Listed in this domain
 
-- defuddle
-- excalidraw-diagram
+- Presentations
+- excel-live-control
+- Spreadsheets
 
 ## Tool Search Modes
 
@@ -18,4 +19,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- 01: 7 (zcode-obsidian+)
+- 01: 16 (copilot-app-latex+)

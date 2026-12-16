@@ -414,7 +414,7 @@
     },
     {
       "backend": "Grok Finance / Plaid",
-      "canonical_name": "finance",
+      "canonical_name": "cursor-finance-plaid",
       "capability_id": "cursor-finance",
       "domain": "winthos-accounting",
       "evidence": "Link your bank, card, and investment accounts through Plaid so Grok can answer questions about balances, spending, subscriptions, and investments. You'll share contact details, account and balance info, transactions, credit and loans, and investments. Grok syncs and stores your linked account data s",

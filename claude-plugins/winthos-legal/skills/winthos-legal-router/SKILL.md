@@ -9,6 +9,7 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 ## Listed in this domain
 
+- winthos-courtlistener
 - winthos-eyecite
 
 ## Tool Search Modes

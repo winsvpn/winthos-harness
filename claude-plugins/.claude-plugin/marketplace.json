@@ -1,6 +1,6 @@
 {
-  "name": "winthos-oss",
-  "description": "Winthos Skill family, OSS marketplace generated from one registry",
+  "name": "winthos-local",
+  "description": "Winthos Skill family, local marketplace generated from one registry",
   "owner": {
     "name": "Winthos"
   },
@@ -67,6 +67,15 @@
       },
       "category": "development",
       "source": "./winthos-sec-defense"
+    },
+    {
+      "name": "winthos-seo",
+      "description": "Winthos winthos-seo capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./winthos-seo"
     }
   ]
 }

@@ -245,8 +245,8 @@ async def app_error_handler(request: Request, exc: AppError):
 ## 5. Authentication & Authorization (HIGH)
 
 ```
-✅ Authorization: Bearer <EXAMPLE_JWT>      (header)
-❌ GET /users?token=<EXAMPLE_JWT>            (URL — appears in logs)
+✅ Authorization: Bearer eyJhbGci...      (header)
+❌ GET /users?token=eyJhbGci...            (URL — appears in logs)
 
 ✅ 401 → "Who are you?"  (missing/invalid credentials)
 ✅ 403 → "You can't do this"  (authenticated, no permission)

@@ -1,6 +1,6 @@
 ---
 name: winthos-trading-router
-description: Proactively use without waiting to be named when a task involves market data, macro/fund/company research, quantitative finance, and backtesting. Routes on demand to 0 library capabilities and 0 shards for winthos-trading.
+description: Proactively use without waiting to be named when a task involves market data, macro/fund/company research, quantitative finance, and backtesting. Routes on demand to 1 library capabilities and 1 shards for winthos-trading.
 ---
 
 # Winthos domain router
@@ -19,4 +19,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- none
+- 01: 1 (claude-insider-trades+)

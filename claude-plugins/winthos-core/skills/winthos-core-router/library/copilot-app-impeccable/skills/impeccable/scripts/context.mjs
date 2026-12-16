@@ -1,4 +1,3 @@
-// Notice of modification (Winthos distribution, 2026-12-13): Modified from upstream Apache-2.0 source to remove metered OpenAI image generation. See MODIFICATIONS.md (Apache-2.0 section 4(b)).
 /**
  * Context loader: prints PRODUCT.md, DESIGN.md when present, the matching
  * persisted surface brief when one can be resolved, and native-platform
@@ -1267,12 +1266,19 @@ function automaticHookMode(ctx) {
 }
 
 
-// MODIFIED (Winthos distribution): availability reports harness-native local
-// image tools only; no metered API fallback ships in this distribution.
+// Image generation availability: harness-native tools always win, but when the
+// environment carries an OpenAI key the API fallback works everywhere. The
+// flag only reports capability, positively: absence stays silent, because a
+// "none" line reads as "no visualization anywhere" and suppresses the
+// harness's own image tools.
 function appendImageGenDirective(parts) {
-  // MODIFIED (Winthos distribution): metered OpenAI image fallback removed;
-  // local-only assets. See MODIFICATIONS.md (Apache-2.0 section 4(b)).
-  return;
+  if (!process.env.OPENAI_API_KEY) return;
+  const scriptsPath = path.dirname(fileURLToPath(import.meta.url));
+  parts.push([
+    'IMAGE_GEN_AVAILABLE: An OpenAI key is present, so image generation works even without a harness-native image tool:',
+    `\`node ${scriptsPath}/generate-image.mjs --prompt "..." --out <file>\` (gpt-image-2, billed to the user's key; say so before the first render).`,
+    'Prefer the harness-native image tool when one exists. Visualizing a direction before building it measurably strengthens the result.',
+  ].join(' '));
 }
 
 // Some harnesses inject a standing system-prompt paragraph asserting the user

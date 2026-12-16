@@ -1,6 +1,6 @@
 ---
 name: winthos-seo-router
-description: Proactively use without waiting to be named when a task involves technical SEO audits, web crawling/scraping, and SERP analysis. Routes on demand to 5 library capabilities and 1 shards for winthos-seo.
+description: Proactively use without waiting to be named when a task involves technical SEO audits, web crawling/scraping, and SERP analysis. Routes on demand to 12 library capabilities and 1 shards for winthos-seo.
 ---
 
 # Winthos domain router
@@ -9,7 +9,9 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 ## Listed in this domain
 
-- check-website-setup
+- winthos-mcp-gsc
+- winthos-open-seo
+- get-found-by-ai
 
 ## Tool Search Modes
 
@@ -17,4 +19,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- 01: 5 (claude-seo-audit+)
+- 01: 12 (claude-agentmart-site-check+)

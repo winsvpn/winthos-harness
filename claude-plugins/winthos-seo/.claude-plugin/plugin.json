@@ -1,0 +1,12 @@
+{
+  "name": "winthos-seo",
+  "version": "0.2.130",
+  "description": "Winthos winthos-seo capabilities for claude.",
+  "author": {
+    "name": "Winthos"
+  },
+  "keywords": [
+    "winthos",
+    "winthos-seo"
+  ]
+}

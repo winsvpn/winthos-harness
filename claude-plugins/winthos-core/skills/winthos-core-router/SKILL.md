@@ -1,6 +1,6 @@
 ---
 name: winthos-core-router
-description: Proactively use without waiting to be named when a task involves web/mobile (Flutter, web), local-first science, architecture, and dev workflows. Routes on demand to 119 library capabilities and 3 shards for winthos-core.
+description: Proactively use without waiting to be named when a task involves web/mobile (Flutter, web), local-first science, architecture, and dev workflows. Routes on demand to 457 library capabilities and 9 shards for winthos-core.
 ---
 
 # Winthos domain router
@@ -23,5 +23,11 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 ## Library shards
 
 - 01: 55 (winthos-orig-product-design-signal+)
-- 02: 55 (antigravity-scientific-literature+)
-- 03: 9 (mcode-senior-fullstack-developer+)
+- 02: 55 (antigravity-gemini-api+)
+- 03: 55 (copilot-app-pr-stack+)
+- 04: 55 (cursor-cursor-team-kit+)
+- 05: 55 (cursor-nvidia-tao-toolkit+)
+- 06: 55 (cursor-nvidia-tao-toolkit+)
+- 07: 55 (mcode-mattpocock-skills+)
+- 08: 55 (zcode-aws-data-analytics+)
+- 09: 17 (zcode-mongodb+)

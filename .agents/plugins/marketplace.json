@@ -76,6 +76,33 @@
       },
       "category": "development",
       "source": "./codex-plugins/winthos-seo"
+    },
+    {
+      "name": "winthos-ai-redteam",
+      "description": "Winthos winthos-ai-redteam capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./codex-plugins/winthos-ai-redteam"
+    },
+    {
+      "name": "winthos-qa",
+      "description": "Winthos winthos-qa capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./codex-plugins/winthos-qa"
+    },
+    {
+      "name": "winthos-trading",
+      "description": "Winthos winthos-trading capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./codex-plugins/winthos-trading"
     }
   ]
 }

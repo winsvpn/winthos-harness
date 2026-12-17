@@ -67,6 +67,51 @@
       },
       "category": "development",
       "source": "./claude-plugins/winthos-sec-defense"
+    },
+    {
+      "name": "winthos-ai-redteam",
+      "description": "Winthos winthos-ai-redteam capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./claude-plugins/winthos-ai-redteam"
+    },
+    {
+      "name": "winthos-qa",
+      "description": "Winthos winthos-qa capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./claude-plugins/winthos-qa"
+    },
+    {
+      "name": "winthos-sec-offense",
+      "description": "Winthos winthos-sec-offense capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./claude-plugins/winthos-sec-offense"
+    },
+    {
+      "name": "winthos-seo",
+      "description": "Winthos winthos-seo capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./claude-plugins/winthos-seo"
+    },
+    {
+      "name": "winthos-trading",
+      "description": "Winthos winthos-trading capabilities",
+      "author": {
+        "name": "Winthos"
+      },
+      "category": "development",
+      "source": "./claude-plugins/winthos-trading"
     }
   ]
 }

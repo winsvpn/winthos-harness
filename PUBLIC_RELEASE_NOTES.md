@@ -1,6 +1,6 @@
-# Public release notes: Winthos Harness 0.2.120
+# Public release notes: Winthos Harness 0.2.130
 
-Release date: 2026-12-14. Build id: `26a71927a17c1d06`. Version: 0.2.120.
+Release date: 2026-12-14. Build id: `4e3f4e3a`. Version: 0.2.130.
 Repository: https://github.com/winsvpn/winthos-harness (public).
 Support contact: winthosai@gmail.com.
 
@@ -19,11 +19,11 @@ The locked build's distributed allowlist is published in two faces:
   the three public catalog files (`registry.public.json`, `copy-list.public.json`,
   `paid-excluded.json`), `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
   capability license directories), and `checksums/checksums.sha256`.
-- **Release asset** `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`):
+- **Release asset** `winthos-harness-0.2.130-full.zip` (GitHub release `v0.2.130`):
   the complete allowlist, adding root `skills/` (38 skill directories),
   `trees/oss/` (9 emitted host trees, each plugin dir carrying its host manifest),
   `commands/`, `.qoder-plugin/`, and `gemini-extension.json` (name
-  `winthos-harness`, version 0.2.120, root `skills/` as its skills directory).
+  `winthos-harness`, version 0.2.130, root `skills/` as its skills directory).
 
 The repository keeps the two marketplace subfolders plus the root marketplace
 manifests so the Claude directory archive-size validation passes; the full

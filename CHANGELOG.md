@@ -3,6 +3,34 @@
 All notable changes to the Winthos Harness bundle are documented here. The
 format follows Keep a Changelog; versions follow the bundle version scheme.
 
+## [0.2.130] - 2026-12-16
+
+Build `4e3f4e3a`. Release metadata, manifest, and documentation update.
+
+### Fixed
+
+- While-else bug fix in `build.py`: corrected control flow in the build pipeline
+  that could cause incorrect behavior when the while loop completed without a
+  break.
+
+### Added
+
+- New plugins: `winthos-ai-redteam`, `winthos-qa`, `winthos-sec-offense`,
+  `winthos-seo`, `winthos-trading`. These extend the marketplace surface with
+  AI red teaming, QA automation, offensive security, SEO, and trading
+  capabilities.
+
+### Changed
+
+- Updated all documentation references from 0.2.120 to 0.2.130.
+- Regenerated checksums over the full repository allowlist.
+- Updated marketplace manifests (`.claude-plugin/marketplace.json` and
+  `.agents/plugins/marketplace.json`) to include new plugins.
+- Updated catalog files (`registry.public.json`, `paid-excluded.json`) to
+  reference v0.2.130.
+
+---
+
 ## [0.2.120] - 2026-12-14
 
 Final build `26a71927a17c1d06`. Release-ready candidate, published with owner

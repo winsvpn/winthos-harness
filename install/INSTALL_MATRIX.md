@@ -1,4 +1,4 @@
-# Install matrix (0.2.120 candidate)
+# Install matrix (0.2.130 candidate)
 
 Registration is CLI-mediated where the host requires it. No installer binary or per-IDE install
 manifest ships in the distributed tarball: `install/` contains only this matrix. The build-workspace
@@ -10,7 +10,7 @@ Public delivery surfaces: the GitHub repository `main` carries only the Claude
 Code and Codex marketplaces (`claude-plugins/`, `codex-plugins/`) plus shared
 metadata, to satisfy the Claude directory archive-size limit. The other seven
 host trees, root `skills/`, and portable manifests ship in the full-bundle
-release asset `winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`).
+release asset `winthos-harness-0.2.130-full.zip` (GitHub release `v0.2.130`).
 `Emitted tree` below refers to the full bundle; `<release>` in install commands
 is the extracted release-asset directory.
 

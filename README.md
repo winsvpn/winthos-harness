@@ -1,7 +1,7 @@
 # Winthos Harness
 
 One cross-IDE plugin family: capability routers, free local skills, and a
-merged conduct core. Version 0.2.120, build `26a71927a17c1d06`.
+merged conduct core. Version 0.2.130, build `4e3f4e3a`.
 
 ## Install from the public marketplace
 
@@ -26,15 +26,15 @@ Replace `winthos-core` with any plugin listed in the root marketplace manifests
 
 Other hosts (Gemini CLI, Qoder, Grok, Cursor, Muse, mcode, Antigravity, ZCode,
 OpenCode, Continue, Copilot) install from the full-bundle release asset
-`winthos-harness-0.2.120-full.zip` on GitHub release `v0.2.120`, which carries
+`winthos-harness-0.2.130-full.zip` on GitHub release `v0.2.130`, which carries
 the root `skills/`, all 9 `trees/oss/` host trees, and `gemini-extension.json`.
 The full distribution guide and local per-IDE install forms follow.
 
 ---
 
-# Winthos Harness 0.2.120: production readme
+# Winthos Harness 0.2.130: production readme
 
-Build `26a71927a17c1d06`. This document is the distribution-facing guide for
+Build `4e3f4e3a`. This document is the distribution-facing guide for
 installing and operating the Winthos Harness bundle. It adds no capability; it
 describes what ships, how to install it per IDE, and how it behaves.
 
@@ -61,8 +61,8 @@ Delivery surfaces (one build, two public faces):
     capabilities), `install/INSTALL_MATRIX.md`, `checksums/checksums.sha256`,
     and the production docs (`README.md`, `PRODUCTION_README.md`, `SECURITY.md`,
     `CHANGELOG.md`, `PUBLIC_RELEASE_NOTES.md`, `LICENSE`).
-- **Full-bundle release asset** `winthos-harness-0.2.120-full.zip`, attached to
-  GitHub release `v0.2.120`: the complete distributed allowlist. Adds the root
+- **Full-bundle release asset** `winthos-harness-0.2.130-full.zip`, attached to
+  GitHub release `v0.2.130`: the complete distributed allowlist. Adds the root
   `skills/` (38 skill directories: Winthos routers, Winthos tool skills, 6
   promoted Winthos-original `orig-*` skills, and copied free third-party skills;
   the other 65 Winthos-original reimplementations ship as `winthos-orig-*`
@@ -111,7 +111,7 @@ codex plugin marketplace add winsvpn/winthos-harness
 ```
 
 Every other host installs from the full-bundle release asset: download
-`winthos-harness-0.2.120-full.zip` from GitHub release `v0.2.120`, extract it,
+`winthos-harness-0.2.130-full.zip` from GitHub release `v0.2.130`, extract it,
 and replace `<release>` below with the extracted directory (Claude Code and
 Codex may also use the extracted `trees/oss/claude` and `trees/oss/codex`).
 Commands below are the native forms observed during local install verification
@@ -137,13 +137,13 @@ install each plugin listed in its marketplace manifest):
 Local-path / local-dir hosts:
 
 - **Qoder**: `qodercli plugins install <release> --scope user`
-  (release root `.qoder-plugin/plugin.json` declares `winthos-harness` 0.2.120
+  (release root `.qoder-plugin/plugin.json` declares `winthos-harness` 0.2.130
   with `skills ./skills/` and `commands ./commands/`).
 - **Grok**: `grok plugin install <local portable dir> --trust`. No `portable/`
   directory ships in the bundle; assemble one locally: create a directory,
   copy the release root `skills/` (38 skill dirs) into it as `skills/`, and add
   a `.grok-plugin/plugin.json` manifest (name `winthos-harness`, version
-  0.2.120, skills pointing at `./skills/`). Grok also accepts a
+  0.2.130, skills pointing at `./skills/`). Grok also accepts a
   `.claude-plugin/plugin.json` manifest; any plugin dir's manifest (for example
   `claude-plugins/winthos-core/.claude-plugin/plugin.json`) can serve as a
   template.
@@ -151,7 +151,7 @@ Local-path / local-dir hosts:
   `portable/` directory ships in the bundle; assemble one locally: create a
   directory, copy the release root `skills/` (38 skill dirs) into it as
   `skills/`, and add a `gemini-extension.json` manifest (name `winthos-harness`,
-  version 0.2.120) referencing the skills. The installer asks trust questions;
+  version 0.2.130) referencing the skills. The installer asks trust questions;
   answer them interactively.
 - **Muse**: `muse plugins install <release>/trees/oss/muse/<domain> --scope user`
   (each emitted domain dir carries `.muse-plugin/plugin.json`).
@@ -292,10 +292,10 @@ Contact: winthosai@gmail.com.
 ## Status
 
 Published with owner authorization on 2026-12-14 as the public GitHub repository
-`winsvpn/winthos-harness` (version 0.2.120, build `26a71927a17c1d06`). The
+`winsvpn/winthos-harness` (version 0.2.130, build `4e3f4e3a`). The
 marketplace manifests `claude-plugins/.claude-plugin/marketplace.json` and
 `codex-plugins/.agents/plugins/marketplace.json` register the Claude Code and
 Codex subfolders. The full 9-host bundle, root `skills/`, and
 `gemini-extension.json` ship in the release asset
-`winthos-harness-0.2.120-full.zip` (GitHub release `v0.2.120`). See
+`winthos-harness-0.2.130-full.zip` (GitHub release `v0.2.130`). See
 `PUBLIC_RELEASE_NOTES.md` for the sanitized release summary.

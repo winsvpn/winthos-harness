@@ -8,6 +8,10 @@
 
 The Winthos Harness v0.2.120 is **mostly clean** with the following findings:
 
+> **Note:** v0.2.130 (2026-12-16) supersedes this audit. The v0.2.130 release
+> includes the fixes below plus new plugins, updated manifests, and regenerated
+> checksums. See CHANGELOG.md for details.
+
 - **Top-level skills (83 SKILL.md):** No duplicates within hosts. 35 skills intentionally duplicated across claude-plugins and codex-plugins for cross-IDE support.
 - **Router libraries (1423 CAPABILITY.md):** Found duplicate capability names requiring generator fixes.
 - **Catalog files:** Found 1 naming collision (fixed).

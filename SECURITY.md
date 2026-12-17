@@ -1,4 +1,4 @@
-# Security policy (Winthos Harness 0.2.120)
+# Security policy (Winthos Harness 0.2.130)
 
 Build `26a71927a17c1d06`. This document describes the shipped gating model, the
 immutable sensitive-path guards, the opt-in owner hardening, and the paid-gated

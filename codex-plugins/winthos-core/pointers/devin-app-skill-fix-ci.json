@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "fix-ci",
+  "capability_id": "devin-app-skill-fix-ci",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Devin app (built-in skill)",
+  "install": "Install 'fix-ci' version fix-ci from Devin app (built-in skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "0fdc5cebfbe12af570311c220fb251c99d176f0035c1702545d703998a483632",
+  "plugin": "fix-ci",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Devin app (built-in skill), 'fix-ci'",
+  "verified": false,
+  "version": "fix-ci"
+}

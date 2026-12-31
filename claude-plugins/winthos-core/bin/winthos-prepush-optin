@@ -56,6 +56,106 @@ def _has_symlink_ancestor(path):
     return False
 
 
+def _accounts_all_listed():
+    """True when a full account listing shows every user and group this Linux host can know.
+
+    A network service can answer for one name and still leave it out of a full listing. Only
+    sources that list everything count. sssd is often configured but absent; without its socket
+    and its saved caches it cannot supply an account. Lookup errors go to the caller, which must
+    not trust the group.
+    """
+    import re
+
+    def present(path):
+        try:
+            os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        return True
+
+    try:
+        with open("/etc/nsswitch.conf", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except FileNotFoundError:
+        lines = []  # The C library then reads only the local files.
+    for line in lines:
+        database, _, sources = line.partition("#")[0].partition(":")
+        if database.strip() not in ("passwd", "group", "initgroups"):
+            continue
+        for source in re.sub(r"\[[^\]]*\]", " ", sources).split():
+            if source == "sss":
+                if any(present("/var/lib/sss/" + name) for name in ("pipes/nss", "mc/passwd", "mc/group", "mc/initgroups")):
+                    return False
+            elif source == "systemd":
+                if present("/run/systemd/userdb") and any(
+                        not name.startswith("io.systemd.") for name in os.listdir("/run/systemd/userdb")):
+                    return False
+            elif source not in ("files", "altfiles", "extrausers"):
+                return False
+    return True
+
+
+def _private_group_gid(euid, _cache={}):
+    """Return the gid of this Linux user's private group, or None when that is not proven.
+
+    Proven means: the user's primary group has the user's name, no other account has it as
+    primary group, no group entry with that gid has another member or a password, the account
+    listing is complete, and the gid is not remapped by a user namespace. The answer is kept
+    for the life of the process.
+    """
+    if euid not in _cache:
+        gid = None
+        try:
+            import grp
+            import pwd
+            me = pwd.getpwuid(euid)
+            users = pwd.getpwall()
+            groups = [group for group in grp.getgrall() if group.gr_gid == me.pw_gid]
+            with open("/proc/self/gid_map", encoding="ascii") as handle:
+                ranges = [[int(field) for field in line.split()] for line in handle]
+            if (
+                any(inner == outer and inner <= me.pw_gid < inner + size for inner, outer, size in ranges)
+                and any(user.pw_uid == euid and user.pw_name == me.pw_name for user in users)
+                and all(user.pw_uid == euid for user in users if user.pw_gid == me.pw_gid)
+                and groups
+                and all(
+                    group.gr_name == me.pw_name
+                    and set(group.gr_mem) <= {me.pw_name}
+                    and group.gr_passwd in ("", "x", "*", "!", "!*", "!!")
+                    for group in groups
+                )
+                and _accounts_all_listed()
+            ):
+                gid = me.pw_gid
+        except (ImportError, KeyError, OSError, ValueError):
+            gid = None
+        _cache[euid] = gid
+    return _cache[euid]
+
+
+def _unsafe_write_bits(st, where):
+    """True when the mode lets someone other than the caller or root write the object.
+
+    ``where`` is the open descriptor or the path that ``st`` describes. World write is never
+    safe. Group write is safe only on Linux, on the caller's own object, when its group is the
+    caller's private group (umask 002 is normal there) and the object has no ACL: with an ACL
+    the group bits are a mask and can hide write access for another named user. For root it is
+    never safe: a service that runs with group 0 is not root.
+    """
+    if st.st_mode & 0o002:
+        return True
+    if not st.st_mode & 0o020:
+        return False
+    if not sys.platform.startswith("linux") or not st.st_uid or st.st_uid != os.geteuid():
+        return True
+    if st.st_gid != _private_group_gid(st.st_uid):
+        return True
+    try:
+        return any(name.startswith("system.") and "acl" in name for name in os.listxattr(where))
+    except OSError:
+        return True
+
+
 def _has_writable_ancestor(path):
     cur = path
     while True:
@@ -68,7 +168,7 @@ def _has_writable_ancestor(path):
         if stat.S_ISDIR(st.st_mode) and not (st.st_mode & stat.S_ISVTX):
             if st.st_mode & 0o002:
                 return True
-            if (st.st_mode & 0o020) and not (
+            if _unsafe_write_bits(st, cur) and not (
                 sys.platform == "darwin"
                 and cur == pathlib.Path("/Applications")
                 and st.st_uid == 0
@@ -143,7 +243,7 @@ def _trusted_git_executable(work_cwd=None):
                 or untrusted_root in cand_parent_resolved.parents
             ):
                 raise OptinError("NOT_COVERED git executable lives inside the working repository")
-    if not stat.S_ISREG(st.st_mode) or (st.st_mode & 0o022) or not os.access(resolved, os.X_OK, follow_symlinks=False):
+    if not stat.S_ISREG(st.st_mode) or _unsafe_write_bits(st, resolved) or not os.access(resolved, os.X_OK, follow_symlinks=False):
         raise OptinError("NOT_COVERED git executable is not a trusted regular file")
     return str(resolved)
 
@@ -838,6 +938,8 @@ def fallback(cwd, hook, remove, check):
 
 
 def main():
+    # Group write off, whatever the login default is. A stricter umask stays.
+    os.umask(os.umask(0o077) | 0o022)
     parser = argparse.ArgumentParser(prog="winthos-prepush-optin")
     parser.add_argument("--remove", action="store_true")
     parser.add_argument("--check", action="store_true")
@@ -861,5 +963,128 @@ def main():
         return 2
 
 
+def _trusted_python_311_candidate(raw):
+    if not raw:
+        return None
+    text = os.fspath(raw).strip()
+    if not text or not os.path.isabs(text):
+        return None
+    parts = [seg for seg in text.replace("\\", "/").split("/") if seg]
+    if any(seg in (".", "..") for seg in parts):
+        return None
+    euid = os.geteuid()
+
+    def _safe_dir_chain(dir_path):
+        cur = os.path.abspath(dir_path)
+        while True:
+            try:
+                st = os.stat(cur)
+            except OSError:
+                return False
+            if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0, euid):
+                return False
+            if _unsafe_write_bits(st, cur) and not (
+                sys.platform == "darwin"
+                and cur == "/Applications"
+                and st.st_uid == 0
+                and st.st_gid == 80
+                and not st.st_mode & 0o002
+            ):
+                return False
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                return True
+            cur = parent
+
+    if not _safe_dir_chain(os.path.dirname(text)):
+        return None
+    try:
+        cand_lst = os.lstat(text)
+    except OSError:
+        return None
+    # Linux gives every symlink mode 0777 and ignores it. The checked folder protects the link.
+    linux_link = sys.platform.startswith("linux") and stat.S_ISLNK(cand_lst.st_mode)
+    if cand_lst.st_uid not in (0, euid) or (not linux_link and _unsafe_write_bits(cand_lst, text)):
+        return None
+    real = os.path.realpath(text)
+    if not _safe_dir_chain(os.path.dirname(real)):
+        return None
+    try:
+        real_st = os.stat(real)
+    except OSError:
+        return None
+    if (
+        not stat.S_ISREG(real_st.st_mode)
+        or real_st.st_uid not in (0, euid)
+        or _unsafe_write_bits(real_st, real)
+        or not os.access(real, os.X_OK)
+    ):
+        return None
+    try:
+        probe = subprocess.run(
+            [text, "-I", "-B", "-S", "-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return text if probe.returncode == 0 else None
+
+
+def _ensure_python_311():
+    if sys.version_info >= (3, 11):
+        return
+    if os.environ.get("_WINTHOS_PY_REEXEC") == "1":
+        print(
+            f"winthos-prepush-optin: ERROR Python >= 3.11 required (running {sys.version.split()[0]})",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    override = os.environ.get("WINTHOS_PYTHON", "").strip()
+    if override:
+        chosen = _trusted_python_311_candidate(override)
+        if not chosen:
+            print(
+                f"winthos-prepush-optin: ERROR untrusted or unsupported WINTHOS_PYTHON (< 3.11): {override}",
+                file=sys.stderr,
+            )
+            raise SystemExit(2)
+    else:
+        candidates = []
+        for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+            found = shutil.which(name)
+            if found:
+                candidates.append(found)
+        for prefix in ("/opt/homebrew/bin", "/usr/local/bin"):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(prefix, name))
+        home_raw = os.environ.get("HOME", "").strip()
+        if home_raw and os.path.isabs(home_raw):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(home_raw, ".homebrew", "Homebrew", "bin", name))
+        chosen = None
+        seen = set()
+        for raw in candidates:
+            if raw in seen:
+                continue
+            seen.add(raw)
+            chosen = _trusted_python_311_candidate(raw)
+            if chosen:
+                break
+    if not chosen:
+        print(
+            f"winthos-prepush-optin: ERROR Python >= 3.11 not found (current {sys.version.split()[0]}; set WINTHOS_PYTHON)",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    os.environ["_WINTHOS_PY_REEXEC"] = "1"
+    os.execv(chosen, [chosen, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+
+
 if __name__ == "__main__":
+    if os.name == "nt":
+        print("winthos-prepush-optin: NOT_COVERED, there is no push check on Windows, so nothing was changed", file=sys.stderr)
+        sys.exit(2)
+    _ensure_python_311()
     sys.exit(main())

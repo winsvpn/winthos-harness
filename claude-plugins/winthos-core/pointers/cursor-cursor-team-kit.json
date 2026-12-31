@@ -1,0 +1,21 @@
+{
+  "basis": "REG-Q2: third-party account required without dated live free-tier check; local track only",
+  "canonical_name": "cursor-team-kit",
+  "capability_id": "cursor-cursor-team-kit",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/cursor/plugins",
+  "host": "Cursor",
+  "install": "Install 'cursor-team-kit' version 1.2.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/cursor/plugins. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "I6b deciding location skills/pr-review-canvas/SKILL.md:15",
+  "paid_status": "FREE_TIER_ACCOUNT",
+  "payload_sha256": "015980ca32e8b8b4a42090de031dc20520629a89994a58b49487424b9329c4ae",
+  "plugin": "cursor-team-kit",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/cursor/plugins",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/cursor/plugins",
+  "verified": false,
+  "version": "1.2.0"
+}

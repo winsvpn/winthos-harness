@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/design/design-resources/skills/brand-guidelines/SKILL.md:4",
+  "canonical_name": "design",
+  "capability_id": "zcode-design",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'design' version 0.8.0 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "7f3e8d9b740b57a491b016dbb66d70ab3bf2d0888cfd3f36bc1c8381cdb7cf40",
+  "plugin": "design",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'design'",
+  "verified": false,
+  "version": "0.8.0"
+}

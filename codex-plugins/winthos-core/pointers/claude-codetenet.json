@@ -1,0 +1,21 @@
+{
+  "basis": "LIC1 coordinator ruling 2026-12-18 (register event lic1-verified-and-ruled, owner rule \"Link, don't copy\"): PUBLISHING.md and README.md say no license has been selected and not to distribute until authorized; LICENSE is the unfilled Apache template; public track ships a pointer",
+  "canonical_name": "codetenet",
+  "capability_id": "claude-codetenet",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/Kasadara-Technology-Solutions-Pvt-Ltd/CodeTenet#readme",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'codetenet' version 1.0.0 from Claude desktop (Cowork plugin), or from https://github.com/Kasadara-Technology-Solutions-Pvt-Ltd/CodeTenet. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "1f7b355f2c81f24745d0a8bd525116ccba513a274637afb5419b2c7bb1c00f52",
+  "plugin": "codetenet",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/Kasadara-Technology-Solutions-Pvt-Ltd/CodeTenet",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/Kasadara-Technology-Solutions-Pvt-Ltd/CodeTenet",
+  "verified": false,
+  "version": "1.0.0"
+}

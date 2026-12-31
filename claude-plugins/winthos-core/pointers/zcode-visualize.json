@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present; license blockers: 1",
+  "canonical_name": "visualize",
+  "capability_id": "zcode-visualize",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'visualize' version 0.1.2 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "6f2208bbb45546848bf8d569383ec10b3d6c36e043ed035990c7e2c550cc24d2",
+  "plugin": "visualize",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'visualize'",
+  "verified": false,
+  "version": "0.1.2"
+}

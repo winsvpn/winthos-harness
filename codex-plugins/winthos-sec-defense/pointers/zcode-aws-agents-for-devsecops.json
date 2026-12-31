@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-agents-for-devsecops",
+  "capability_id": "zcode-aws-agents-for-devsecops",
+  "domain": "winthos-sec-defense",
+  "homepage": "https://docs.aws.amazon.com/devopsagent/latest/userguide/",
+  "host": "ZCode",
+  "install": "Install 'aws-agents-for-devsecops' version 1.1.0 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "ce11cde70f9606eda40db56f91b00caf4c0ea46a5d7f8d3abc780afbec01fc0f",
+  "plugin": "aws-agents-for-devsecops",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops",
+  "verified": false,
+  "version": "1.1.0"
+}

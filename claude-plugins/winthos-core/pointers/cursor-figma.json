@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "figma",
+  "capability_id": "cursor-figma",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'figma' version 2.2.211 from the 'cursor-public' marketplace in Cursor. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "f743189c51d77ff53eb85a19c596937aff204c89a81c6bd90c8fcf26f20d1c13",
+  "plugin": "figma",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Cursor marketplace 'cursor-public', plugin 'figma'",
+  "verified": false,
+  "version": "2.2.211"
+}

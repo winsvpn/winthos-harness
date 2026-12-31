@@ -1,6 +1,6 @@
 ---
 name: winthos-sec-defense-router
-description: Proactively use without waiting to be named when a task involves code security review, secret/SAST/container scanning, cloud DevSecOps, and threat intelligence. Routes on demand to 71 library capabilities and 2 shards for winthos-sec-defense.
+description: Proactively use without waiting to be named when a task involves code security review, secret/SAST/container scanning, cloud DevSecOps, and threat intelligence. Routes on demand to 77 library capabilities and 2 shards for winthos-sec-defense.
 ---
 
 # Winthos domain router
@@ -11,7 +11,7 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 - winthos-gitleaks
 - winthos-opengrep
-- threat-intelligence
+- harness-review-ja
 
 ## Tool Search Modes
 
@@ -20,4 +20,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 ## Library shards
 
 - 01: 55 (winthos-wrapper-trivy+)
-- 02: 16 (zcode-aikido+)
+- 02: 22 (zcode-zscaler+)

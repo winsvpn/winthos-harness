@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "gcalendar",
+  "capability_id": "antigravity-gcalendar",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Antigravity",
+  "install": "Install 'gcalendar' version 0.0.8 from Antigravity. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "341ffcea4bd56acac5ede222941b3b24a12371b084a0d387a47380b3ba2bd6ce",
+  "plugin": "gcalendar",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Antigravity, 'gcalendar'",
+  "verified": false,
+  "version": "0.0.8"
+}

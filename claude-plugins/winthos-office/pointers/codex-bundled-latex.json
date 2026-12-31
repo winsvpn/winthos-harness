@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx PROPRIETARY is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "latex",
+  "capability_id": "codex-bundled-latex",
+  "domain": "winthos-office",
+  "homepage": "https://github.com/openai/openai/tree/master/plugins/latex",
+  "host": "Codex (bundled marketplace)",
+  "install": "Install 'latex' version 0.2.10 from the 'openai-bundled' marketplace in Codex (bundled marketplace), or from https://github.com/openai/openai/tree/master/plugins/latex. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-bundled",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "a0d09b72b781bce6697073f4c6161983f241fd1b7672807cd4240ad6a1878c01",
+  "plugin": "latex",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/openai/openai/tree/master/plugins/latex",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "PROPRIETARY",
+  "upstream": "https://github.com/openai/openai/tree/master/plugins/latex",
+  "verified": false,
+  "version": "0.2.10"
+}

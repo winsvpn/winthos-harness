@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "serena",
+  "capability_id": "claude-serena",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'serena' version 9555ab2ea7f8 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "89ba46e69f6483e23022285666a13967d2123ac9262333d02d453922493386af",
+  "plugin": "serena",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'serena'",
+  "verified": false,
+  "version": "9555ab2ea7f8"
+}

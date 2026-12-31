@@ -5,25 +5,25 @@ description: Use when creating, updating, versioning, or deprecating design syst
 
 # /ds-make — DS Creation & Lifecycle
 
-Router for DS creation and lifecycle sub-agents. At L3 (Enterprise), delegates to `${CODEX_PLUGIN_ROOT}/skills/ds-producer/SKILL.md` workflows.
+Router for DS creation and lifecycle sub-agents. At L3 (Enterprise), delegates to `${PLUGIN_ROOT}/skills/ds-producer/SKILL.md` workflows.
 
 ## Maturity Detection
 
-Follow `${CODEX_PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
+Follow `${PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
 
 - **L0 (Greenfield):** Scaffold a new DS from scratch. A DESIGN.md gives the richest input, but its absence is **not a hard gate** — judge by the request:
   - **Specific, self-contained token/component request** (e.g. "generate an 11-stop scale from #FF6B35", "spec a Button"): proceed directly. Produce the artifact, then *offer* "/creative + /map-design to establish the broader design language" as a next step — an offer, not a prerequisite.
   - **Broad "build me a design system" with no direction:** recommend running /creative first to establish a visual direction, then /map-design to generate DESIGN.md, so the DS has a coherent source of truth. Offer to proceed anyway with stated assumptions if the user prefers.
-- **L1 (DESIGN.md exists):** Scaffold a DS using DESIGN.md tokens as the source of truth. Token Architect reads DESIGN.md and formalizes it. There is **no `.ds-context.md`, so the Figma adapter is always unset** — any step that would "inspect actual Figma usage" (e.g. usage-based consolidation, audit) must first pitch PluginOS (`/figma-setup`) or explicitly proceed from DESIGN.md inference and label counts as inferred, not measured (per `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`).
+- **L1 (DESIGN.md exists):** Scaffold a DS using DESIGN.md tokens as the source of truth. Token Architect reads DESIGN.md and formalizes it. There is **no `.ds-context.md`, so the Figma adapter is always unset** — any step that would "inspect actual Figma usage" (e.g. usage-based consolidation, audit) must first pitch PluginOS (`/figma-setup`) or explicitly proceed from DESIGN.md inference and label counts as inferred, not measured (per `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`).
 - **L2 (DS exists):** Extend the existing DS. Load `.ds-context.md` for library keys and token collections before acting.
-- **L3 (Enterprise DS):** Delegate to `${CODEX_PLUGIN_ROOT}/skills/ds-producer/SKILL.md`. Load `.ds-context.md` for all DS configuration. Use the sub-agents below only for exploration/planning; final execution goes through ds-producer workflows.
+- **L3 (Enterprise DS):** Delegate to `${PLUGIN_ROOT}/skills/ds-producer/SKILL.md`. Load `.ds-context.md` for all DS configuration. Use the sub-agents below only for exploration/planning; final execution goes through ds-producer workflows.
 
 Always announce the detected level before routing.
 
 ## Always Load
 
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/governance.md` (L2 — always for DS work)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/governance.md` (L2 — always for DS work)
 
 ## Sub-Agent Router
 
@@ -40,9 +40,9 @@ If the request spans multiple areas (e.g., "new component + version bump"), run 
 
 ## Sub-Agent: Token Architect
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/token-architecture.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/token-architecture.md`
 
-**Optional L3 query:** `Grep pattern="<keyword>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on naming or structural decisions.
+**Optional L3 query:** `Grep pattern="<keyword>" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on naming or structural decisions.
 
 **L3 delegation:** If maturity is L3, delegate to **ds-producer Workflow 1 (New Component / Foundation)** for token creation within the enterprise DS, or **Workflow 2 (Update Existing Component)** for token amendments. Use this sub-agent for planning and naming only.
 
@@ -86,9 +86,9 @@ Flag any anti-patterns detected. Offer to pass to Component Builder if this is p
 
 ## Sub-Agent: Component Builder
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/component-patterns.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/component-patterns.md`
 
-**Optional L3 query:** `Grep pattern="<component type>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for relevant composition or API principles.
+**Optional L3 query:** `Grep pattern="<component type>" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for relevant composition or API principles.
 
 **L3 delegation:** If maturity is L3, delegate to **ds-producer Workflow 1 (New Component)** for building within the enterprise DS, or **Workflow 2 (Update Existing Component)** for modifications. Use this sub-agent for design API planning only.
 

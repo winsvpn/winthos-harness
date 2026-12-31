@@ -1,0 +1,21 @@
+{
+  "basis": "LIC1 coordinator ruling 2026-12-18 (register event lic1-verified-and-ruled, owner rule \"Link, don't copy\"): LICENSE is a reworded Apache 2.0 text (scancode ImageMagick AND Xfig, word similarity 0.8485, patent termination clause dropped): not a clear Apache-2.0 grant; public track ships a pointer",
+  "canonical_name": "chainguard",
+  "capability_id": "cursor-chainguard",
+  "domain": "winthos-sec-defense",
+  "homepage": "https://chainguard.dev",
+  "host": "Cursor",
+  "install": "Install 'chainguard' version 0.1.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/chainguard-dev/chainguard-cursor-plugin. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "R4: Chainguard (fork paid-excluded.json; informational, not an exclusion)",
+  "paid_status": "PAID_OR_ACCOUNT_REQUIRED",
+  "payload_sha256": "df275c3ca4e607f9ecbfcecd2abfa62bf73a0b98f0255b814106797fa94e97f4",
+  "plugin": "chainguard",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/chainguard-dev/chainguard-cursor-plugin",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/chainguard-dev/chainguard-cursor-plugin",
+  "verified": false,
+  "version": "0.1.0"
+}

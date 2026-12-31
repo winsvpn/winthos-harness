@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "browser-use",
+  "capability_id": "mcode-browser-use",
+  "domain": "winthos-qa",
+  "homepage": null,
+  "host": "MiniMax Code",
+  "install": "Install 'browser-use' version 1.0.22 from the 'official' marketplace in MiniMax Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "fd6af5979786285f4908ead9f8af21bc77236a95bd7fd1e0e89e962def212f93",
+  "plugin": "browser-use",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "MiniMax Code marketplace 'official', plugin 'browser-use'",
+  "verified": false,
+  "version": "1.0.22"
+}

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "spreadsheets",
+  "capability_id": "codex-runtime-spreadsheets",
+  "domain": "winthos-office",
+  "homepage": "https://openai.com/",
+  "host": "Codex (runtime plugins)",
+  "install": "Install 'spreadsheets' version 26.1130.10127 from the 'openai-primary-runtime' marketplace in Codex (runtime plugins), or from https://github.com/openai/openai. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-primary-runtime",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "f91423bf0a90504c9a63e9df7829f3ec1f9a593d08b9b5620e76d8516571a70e",
+  "plugin": "spreadsheets",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/openai/openai",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/openai/openai",
+  "verified": false,
+  "version": "26.1130.10127"
+}

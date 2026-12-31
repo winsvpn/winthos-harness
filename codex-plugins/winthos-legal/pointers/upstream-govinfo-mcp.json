@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: remote service with no installable payload; the repository holds only CC0 documentation",
+  "canonical_name": "govinfo-mcp",
+  "capability_id": "upstream-govinfo-mcp",
+  "domain": "winthos-legal",
+  "homepage": "https://github.com/usgpo/api",
+  "host": "any MCP client with remote HTTP support",
+  "install": "Add a remote MCP server with url https://api.govinfo.gov/mcp and header x-api-key set from the GOVINFO_API_KEY environment variable (free key: https://www.govinfo.gov/api-signup). Documentation pinned at usgpo/api commit f5ae803d8e262cff7761f8661cce38d8e926af46, docs/mcp.md.",
+  "marketplace": null,
+  "paid_detail": "INTAKE1: free api.data.gov or GovInfo API key required",
+  "paid_status": "FREE_TIER_ACCOUNT",
+  "payload_sha256": null,
+  "plugin": null,
+  "public_mode": "POINTER",
+  "repository": "https://github.com/usgpo/api",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "CC0-1.0",
+  "upstream": "https://github.com/usgpo/api/tree/f5ae803d8e262cff7761f8661cce38d8e926af46",
+  "verified": false,
+  "version": "public-preview@f5ae803d"
+}

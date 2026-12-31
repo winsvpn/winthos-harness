@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 3",
+  "canonical_name": "nvidia-skills",
+  "capability_id": "cursor-nvidia-skills",
+  "domain": "winthos-core",
+  "homepage": "https://build.nvidia.com/skills/",
+  "host": "Cursor",
+  "install": "Install 'nvidia-skills' version 2.0.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/NVIDIA/skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "270f7438de83e65c91114e6abc97857bad1cd20148e2b119496786819be1ed09",
+  "plugin": "nvidia-skills",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/NVIDIA/skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/NVIDIA/skills",
+  "verified": false,
+  "version": "2.0.0"
+}

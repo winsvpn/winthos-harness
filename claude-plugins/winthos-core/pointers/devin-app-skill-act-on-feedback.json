@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "act-on-feedback",
+  "capability_id": "devin-app-skill-act-on-feedback",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Devin app (built-in skill)",
+  "install": "Install 'act-on-feedback' version act-on-feedback from Devin app (built-in skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "be5b51f3d10a579103606a43b8cdd1b7588cd54dced48e360a43d5d669c5b3d1",
+  "plugin": "act-on-feedback",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Devin app (built-in skill), 'act-on-feedback'",
+  "verified": false,
+  "version": "act-on-feedback"
+}

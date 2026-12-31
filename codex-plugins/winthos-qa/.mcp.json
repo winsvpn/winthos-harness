@@ -1,16 +1,49 @@
 {
   "mcpServers": {
     "playwright": {
-      "command": "${CODEX_PLUGIN_ROOT}/bin/winthos-computer-use-mcp-launch",
+      "command": "${PLUGIN_ROOT}/bin/winthos-computer-use-mcp-launch",
       "args": [
         "playwright"
       ]
     },
     "winthos-computer-use": {
-      "command": "${CODEX_PLUGIN_ROOT}/bin/winthos-computer-use-mcp-launch",
+      "command": "${PLUGIN_ROOT}/bin/winthos-computer-use-mcp-launch",
       "args": [
         "winthos-computer-use"
       ]
+    },
+    "kubernetes": {
+      "command": "kubernetes-mcp-server",
+      "args": [
+        "--config",
+        "${HOME}/.config/winthos/mcp/kubernetes-mcp-server.toml"
+      ],
+      "env": {
+        "KUBECONFIG": "${KUBECONFIG}"
+      }
+    },
+    "grafana": {
+      "command": "mcp-grafana",
+      "args": [
+        "-t",
+        "stdio",
+        "--disable-write",
+        "--usage-stats=disabled"
+      ],
+      "env": {
+        "GRAFANA_URL": "${GRAFANA_URL}",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN": "${GRAFANA_SERVICE_ACCOUNT_TOKEN}"
+      }
+    },
+    "postgres": {
+      "command": "postgres-mcp",
+      "args": [
+        "--access-mode=restricted",
+        "--transport=stdio"
+      ],
+      "env": {
+        "DATABASE_URI": "${DATABASE_URI}"
+      }
     }
   }
 }

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "gpu-ai",
+  "capability_id": "claude-skill-gpu-ai",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code (user-installed skill)",
+  "install": "Install 'gpu-ai' version gpu-ai from Claude Code (user-installed skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "7e7ce011bfc9540f9896566e471767ede46fdd4bc593823af2a8704b3618dfc5",
+  "plugin": "gpu-ai",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude Code (user-installed skill), 'gpu-ai'",
+  "verified": false,
+  "version": "gpu-ai"
+}

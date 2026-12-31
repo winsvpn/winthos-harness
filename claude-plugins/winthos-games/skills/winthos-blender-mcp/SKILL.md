@@ -9,7 +9,7 @@ Drive Blender for modeling, animation, and rendering.
 
 ## Prerequisites
 
-MIT. Install Blender separately and verify it is runnable. The package was renamed from blender-mcp to mcp-for-blender.
+GPL-3.0-or-later. Install Blender separately and verify it is runnable. The package was renamed from blender-mcp to mcp-for-blender.
 
 Resolve the executable at run time from `~/.agents/winthos/tools/blender-mcp.json`, key `executable`.
 Never hardcode a path. If the manifest or the executable is missing, report UNAVAILABLE and stop.

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 3",
+  "canonical_name": "cadcraft",
+  "capability_id": "zcode-cadcraft",
+  "domain": "winthos-games",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'cadcraft' version 0.2.4 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "359fe60800af84358d2b65d75a87bd7e2883a4745c4ef7bf19000058d7935b99",
+  "plugin": "cadcraft",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'cadcraft'",
+  "verified": false,
+  "version": "0.2.4"
+}

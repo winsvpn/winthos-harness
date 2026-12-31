@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "morning",
+  "capability_id": "claude-synced-skill-morning",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'morning' version morning from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "e7612be2c4e504e07948bbb7d17c3b1bcca590903c47fd5c8acdebcdde973b1b",
+  "plugin": "morning",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude (account-synced skill), 'morning'",
+  "verified": false,
+  "version": "morning"
+}

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "github-pr-media",
+  "capability_id": "copilot-cli-skill-github-pr-media",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "GitHub Copilot CLI (built-in skill)",
+  "install": "Install 'github-pr-media' version github-pr-media from GitHub Copilot CLI (built-in skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "c73350029c860e6a65d0ab853920c43eca947e9709424137e0f4d9d977482c50",
+  "plugin": "github-pr-media",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "GitHub Copilot CLI (built-in skill), 'github-pr-media'",
+  "verified": false,
+  "version": "github-pr-media"
+}

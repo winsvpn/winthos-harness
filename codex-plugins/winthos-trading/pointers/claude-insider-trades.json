@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "insider-trades",
+  "capability_id": "claude-insider-trades",
+  "domain": "winthos-trading",
+  "homepage": "https://www.insidertrades.us/docs",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'insider-trades' version 0.3.0 from Claude desktop (Cowork plugin), or from https://github.com/goodtech-llc/insider-trades-mcp. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "f6edbef82b17ec56c37a48193d879fd44770b8bdca56903d8cf0b7ecc1df2fea",
+  "plugin": "insider-trades",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/goodtech-llc/insider-trades-mcp",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/goodtech-llc/insider-trades-mcp",
+  "verified": false,
+  "version": "0.3.0"
+}

@@ -127,4 +127,4 @@ Use only a case that illuminates the disputed inference. These examples are not 
 
 - [Joint views and exact premises](diagnostic-examples.md): almost-everywhere versus exact equivalence, privacy thresholds, and matching marginals.
 - [Proof modes and quantifiers](proof-mode-and-quantifier-traps.md): unavailable simulator state, nonabort dependence, setup-dependent choices, and exposed seed components.
-- [Interfaces and concrete bounds](interface-and-concrete-bound-diagnostics.md): PRF argument roles, AE key commitment, MAC domains, reduction bounds versus attacks, and efficient event recognition.
+- [Interfaces and concrete bounds](interface-and-concrete-bound.md): PRF argument roles, AE key commitment, MAC domains, reduction bounds versus attacks, and efficient event recognition.

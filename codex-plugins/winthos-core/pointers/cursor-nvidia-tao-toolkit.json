@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 83",
+  "canonical_name": "nvidia-tao-toolkit",
+  "capability_id": "cursor-nvidia-tao-toolkit",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'nvidia-tao-toolkit' version 0.1.21 from the 'cursor-public' marketplace in Cursor, or from https://github.com/NVIDIA-TAO/tao-skill-bank. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "1dc6ec808f664f8b996127e11996fd8ea8a0edc7ed221cd9882dde5407efaa5e",
+  "plugin": "nvidia-tao-toolkit",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/NVIDIA-TAO/tao-skill-bank",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/NVIDIA-TAO/tao-skill-bank",
+  "verified": false,
+  "version": "0.1.21"
+}

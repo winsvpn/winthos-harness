@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-context",
+  "capability_id": "cursor-aws-context",
+  "domain": "winthos-core",
+  "homepage": "https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/",
+  "host": "Cursor",
+  "install": "Install 'aws-context' version 0.1.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-context. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "e6bd2475aedc842da36ec744a40193cfef93fb165008e885f5df89be2f74b091",
+  "plugin": "aws-context",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-context",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-context",
+  "verified": false,
+  "version": "0.1.0"
+}

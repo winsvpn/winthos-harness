@@ -1,6 +1,6 @@
 ---
 name: winthos-office-router
-description: Proactively use without waiting to be named when a task involves PDF, Word/DOCX, Excel/XLSX, PowerPoint/slides, and writing style. Routes on demand to 50 library capabilities and 1 shards for winthos-office.
+description: Proactively use without waiting to be named when a task involves PDF, Word/DOCX, Excel/XLSX, PowerPoint/slides, and writing style. Routes on demand to 31 library capabilities and 1 shards for winthos-office.
 ---
 
 # Winthos domain router
@@ -9,8 +9,8 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 ## Listed in this domain
 
-- docpdf
-- ideate
+- humanize-writing
+- defuddle
 
 ## Tool Search Modes
 
@@ -18,4 +18,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- 01: 50 (claude-humanize-writing+)
+- 01: 31 (claude-interactive-docs+)

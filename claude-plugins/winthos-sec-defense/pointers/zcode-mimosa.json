@@ -1,0 +1,21 @@
+{
+  "basis": "registry: not auditable",
+  "canonical_name": "mimosa",
+  "capability_id": "zcode-mimosa",
+  "domain": "winthos-sec-defense",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'mimosa' version 1.0.4 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "f5380838df3266f036a67c4c5d4d68565eaae73b6df84f1b700f007115dfefca",
+  "plugin": "mimosa",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'mimosa'",
+  "verified": false,
+  "version": "1.0.4"
+}

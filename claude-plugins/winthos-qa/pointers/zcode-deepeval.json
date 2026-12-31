@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 6",
+  "canonical_name": "deepeval",
+  "capability_id": "zcode-deepeval",
+  "domain": "winthos-qa",
+  "homepage": "https://deepeval.com",
+  "host": "ZCode",
+  "install": "Install 'deepeval' version 1.0.0 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/confident-ai/deepeval. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "a5767d94632513c5ceb8716aa7d458b53121f6e8661eca17d82773f132a589c4",
+  "plugin": "deepeval",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/confident-ai/deepeval",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/confident-ai/deepeval",
+  "verified": false,
+  "version": "1.0.0"
+}

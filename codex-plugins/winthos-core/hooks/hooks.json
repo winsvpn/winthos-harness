@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I -B \"${CODEX_PLUGIN_ROOT}/bin/winthos-gate\" codex",
+            "command": "if [ -n \"${WINTHOS_PYTHON:-}\" ] && \"${WINTHOS_PYTHON}\" -I -B -c \"import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)\" 2>/dev/null; then exec \"${WINTHOS_PYTHON}\" -I -B \"${PLUGIN_ROOT}/bin/winthos-gate\" codex; elif python3 -I -B -c \"import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)\" 2>/dev/null; then exec python3 -I -B \"${PLUGIN_ROOT}/bin/winthos-gate\" codex; else for _py in python3.15 python3.14 python3.13 python3.12 python3.11 /opt/homebrew/bin/python3 /usr/local/bin/python3; do if command -v \"$_py\" >/dev/null 2>&1 && \"$_py\" -I -B -c \"import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)\" 2>/dev/null; then exec \"$_py\" -I -B \"${PLUGIN_ROOT}/bin/winthos-gate\" codex; fi; done; echo \"winthos-gate: Python >= 3.11 is required\" >&2; exit 2; fi",
             "timeout": 10
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CODEX_PLUGIN_ROOT}/bin/winthos-hook\" codex post-write",
+            "command": "sh \"${PLUGIN_ROOT}/bin/winthos-hook\" codex post-write",
             "timeout": 30
           }
         ]
@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CODEX_PLUGIN_ROOT}/bin/winthos-hook\" codex stop",
+            "command": "sh \"${PLUGIN_ROOT}/bin/winthos-hook\" codex stop",
             "timeout": 60
           }
         ]

@@ -1,6 +1,6 @@
 ---
 name: clarity-editor
-description: Proofread or paraphrase text for reading clarity while preserving every number, name, qualifier, and negation byte-identical, with a visible diff and a refusal path for factual alterations. Use when the user asks to proofread, paraphrase, clarify wording, or improve readability.
+description: Proofread or paraphrase text for reading clarity while every number, name, qualifier, and negation stays byte-identical, with a visible diff. Use when the user asks to proofread, paraphrase, clarify wording, or improve readability.
 ---
 
 # Clarity editor

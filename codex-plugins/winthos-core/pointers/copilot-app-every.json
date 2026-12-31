@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "every",
+  "capability_id": "copilot-app-every",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "GitHub Copilot app (built-in skill)",
+  "install": "Install 'every' version every from GitHub Copilot app (built-in skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "1620c22e7217407a22e9ba25744dc22e42870f3b92c78ae152515b001beb2c31",
+  "plugin": "every",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "GitHub Copilot app (built-in skill), 'every'",
+  "verified": false,
+  "version": "every"
+}

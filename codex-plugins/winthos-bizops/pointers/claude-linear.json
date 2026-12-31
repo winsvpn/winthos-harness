@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "linear",
+  "capability_id": "claude-linear",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'linear' version 9555ab2ea7f8 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "3b8b2134e68a448f2edd7c625ec849642d39980e8100dbb93893f757cbe99f54",
+  "plugin": "linear",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'linear'",
+  "verified": false,
+  "version": "9555ab2ea7f8"
+}

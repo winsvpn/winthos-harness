@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 2",
+  "canonical_name": "interview-prep-db",
+  "capability_id": "claude-interview-prep-db",
+  "domain": "winthos-bizops",
+  "homepage": "https://www.lodely.com/",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'interview-prep-db' version 1.0.0 from Claude desktop (Cowork plugin), or from https://github.com/Get-Lodely/interview-prep-db-claude. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "154cec9bc9aafef446ab54a0750cd0ee0cfff026a365afee789d341a66d584aa",
+  "plugin": "interview-prep-db",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/Get-Lodely/interview-prep-db-claude",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://github.com/Get-Lodely/interview-prep-db-claude",
+  "verified": false,
+  "version": "1.0.0"
+}

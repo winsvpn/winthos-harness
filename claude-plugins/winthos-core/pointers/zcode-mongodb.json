@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "mongodb",
+  "capability_id": "zcode-mongodb",
+  "domain": "winthos-core",
+  "homepage": "https://www.mongodb.com/docs/mcp-server/get-started/",
+  "host": "ZCode",
+  "install": "Install 'mongodb' version 1.2.1 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/mongodb/agent-skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "536c5428999abcc62b6d3ca911988ace7c5c095768511de3ec47a088a89dbe96",
+  "plugin": "mongodb",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/mongodb/agent-skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/mongodb/agent-skills",
+  "verified": false,
+  "version": "1.2.1"
+}

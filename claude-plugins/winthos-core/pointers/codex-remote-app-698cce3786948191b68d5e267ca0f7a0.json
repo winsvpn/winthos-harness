@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "app-698cce3786948191b68d5e267ca0f7a0",
+  "capability_id": "codex-remote-app-698cce3786948191b68d5e267ca0f7a0",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Codex",
+  "install": "Install 'app-698cce3786948191b68d5e267ca0f7a0' version 2.0.0 from the 'openai-curated-remote' marketplace in Codex. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-curated-remote",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "3c6947f961c5c7963b931bc26b49179e0e59b90c7ff987cab6a8ecdbacc65793",
+  "plugin": "app-698cce3786948191b68d5e267ca0f7a0",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Codex marketplace 'openai-curated-remote', plugin 'app-698cce3786948191b68d5e267ca0f7a0'",
+  "verified": false,
+  "version": "2.0.0"
+}

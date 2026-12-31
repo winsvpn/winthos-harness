@@ -323,7 +323,7 @@ Better: `rm\s+-rf`
 
 ## Examples
 
-See `${CODEX_PLUGIN_ROOT}/examples/` for complete examples:
+See `${PLUGIN_ROOT}/examples/` for complete examples:
 - `dangerous-rm.local.md` - Block dangerous rm commands
 - `console-log-warning.local.md` - Warn about console.log
 - `sensitive-files-warning.local.md` - Warn about editing .env files

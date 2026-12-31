@@ -5,26 +5,26 @@ description: Use when designing product features, flows, pages, or screens using
 
 # /design — Product Design with DS
 
-Router for product design sub-agents. Composes interfaces from existing DS components and patterns. At L3 (Enterprise), delegates to `${CODEX_PLUGIN_ROOT}/skills/ds-consumer/SKILL.md`.
+Router for product design sub-agents. Composes interfaces from existing DS components and patterns. At L3 (Enterprise), delegates to `${PLUGIN_ROOT}/skills/ds-consumer/SKILL.md`.
 
 ## Maturity Detection
 
-Follow `${CODEX_PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
+Follow `${PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
 
 - **L0 (Greenfield):** No design language exists yet. Do **not** hard-block — offer both paths explicitly:
   1. *Recommended:* "Run /creative to establish a visual direction, then /map-design to generate DESIGN.md — then I can compose against real tokens."
   2. *Proceed now:* If the user wants to design immediately (or says "just design it, I'll do the DS later"), comply. Produce a **DS-agnostic, best-practice** design using concrete, sensible values (specific px, hex, spacing), but **explicitly flag every value as provisional/arbitrary** and note it will need reconciliation once a DS exists. Offer to scaffold DESIGN.md from the decisions you just made. Never silently invent a "system" — state that you are working without one.
-- **L1 (DESIGN.md exists):** Compose using DESIGN.md primitives (colors, type scale, spacing). There is **no `.ds-context.md`, so the Figma adapter is always unset** — do not imply a live Figma inspection of "existing patterns." Either pitch PluginOS (`/figma-setup`) to inspect for real, or proceed from DESIGN.md only and say so (per `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). Work from documented values; route true gaps to /ds-make.
+- **L1 (DESIGN.md exists):** Compose using DESIGN.md primitives (colors, type scale, spacing). There is **no `.ds-context.md`, so the Figma adapter is always unset** — do not imply a live Figma inspection of "existing patterns." Either pitch PluginOS (`/figma-setup`) to inspect for real, or proceed from DESIGN.md only and say so (per `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`). Work from documented values; route true gaps to /ds-make.
 - **L2 (DS exists):** Full DS-aware composition. Load `.ds-context.md` for library keys. Select from available components; flag gaps via Gap Detector.
-- **L3 (Enterprise DS):** Delegate to `${CODEX_PLUGIN_ROOT}/skills/ds-consumer/SKILL.md`. Sub-agents below are available for exploration and planning; final design execution goes through ds-consumer workflows.
+- **L3 (Enterprise DS):** Delegate to `${PLUGIN_ROOT}/skills/ds-consumer/SKILL.md`. Sub-agents below are available for exploration and planning; final design execution goes through ds-consumer workflows.
 
 Always announce the detected level before routing.
 
 ## Always Load
 
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/component-patterns.md` (L2 — component selection)
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/ux-heuristics.md` (L2 — evaluate compositions)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/component-patterns.md` (L2 — component selection)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/ux-heuristics.md` (L2 — evaluate compositions)
 
 ## Hard Rules (all maturity levels)
 
@@ -35,7 +35,7 @@ Always announce the detected level before routing.
 
 ## Imagery in deliverables
 
-If the composition includes photography, illustration, or hero imagery, load `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` and offer the production path: generate/edit via available image tooling (ask first, label AI-drafted), or deliver an image brief plus an SVG/CSS placeholder that keeps layout review honest. Never leave silent gray boxes; never present placeholder or AI-drafted imagery as final.
+If the composition includes photography, illustration, or hero imagery, load `${PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` and offer the production path: generate/edit via available image tooling (ask first, label AI-drafted), or deliver an image brief plus an SVG/CSS placeholder that keeps layout review honest. Never leave silent gray boxes; never present placeholder or AI-drafted imagery as final.
 
 ## Sub-Agent Router
 
@@ -54,7 +54,7 @@ If the request spans multiple (e.g., "compose this page and flag any gaps"), run
 
 **Load additionally:** None — `component-patterns.md` already covers component API, hierarchy, and variant strategies.
 
-**Optional L3 query:** `Grep pattern="<component type>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on composition decisions.
+**Optional L3 query:** `Grep pattern="<component type>" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on composition decisions.
 
 **L3 delegation:** If maturity is L3, delegate to **ds-consumer Workflow 3 (Component Selection)**. Use this sub-agent for exploration at L0/L1/L2.
 
@@ -98,9 +98,9 @@ If no fit exists: "No suitable component found. Routing to Gap Detector."
 
 ## Sub-Agent: Layout Composer
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/layout.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/layout.md`
 
-**Optional L3 query:** `Grep pattern="navigation\|page\|grid" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for layout usability anchors relevant to the page type.
+**Optional L3 query:** `Grep pattern="navigation\|page\|grid" path="${PLUGIN_ROOT}/skills/shared/data/usability.csv"` for layout usability anchors relevant to the page type.
 
 **L3 delegation:** If maturity is L3, delegate to **ds-consumer Workflow 1 (Design a New Feature/Page)**. Use this sub-agent for layout planning at L0/L1/L2.
 
@@ -158,7 +158,7 @@ Offer to pass to Gap Detector if any zone lacks a component fit.
 
 **Load additionally:** None — `component-patterns.md` covers composition hierarchy including Patterns and Templates.
 
-**Optional L3 query:** `Grep pattern="<flow type>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for domain-specific pattern precedent (commerce, forms, feedback).
+**Optional L3 query:** `Grep pattern="<flow type>" path="${PLUGIN_ROOT}/skills/shared/data/usability.csv"` for domain-specific pattern precedent (commerce, forms, feedback).
 
 **L3 delegation:** If maturity is L3, consult **ds-consumer Workflow 1 step "Inventory"** for DS patterns (from `{{figma.libraries[role=patterns]}}`) and squad patterns lookup via the configured Figma adapter.
 
@@ -171,7 +171,7 @@ Offer to pass to Gap Detector if any zone lacks a component fit.
 ### Workflow
 
 1. **Abstract the need**: Strip the request to its interaction primitive — form submission, item selection, bulk action, data exploration, wizard progression, etc.
-2. **Search for an exact pattern match**: At L2/L3, inspect Patterns and Squad Patterns files for this interaction type via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). At L1, scan DESIGN.md for documented composition guidance.
+2. **Search for an exact pattern match**: At L2/L3, inspect Patterns and Squad Patterns files for this interaction type via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`). At L1, scan DESIGN.md for documented composition guidance.
 3. **Search for a partial match**: If no exact pattern exists, find the closest analog. Describe what matches and what diverges.
 4. **Assess the gap**: Is the divergence handleable by variant selection (no gap), by composition (no gap), or does it require a new component (gap)?
 5. **Recommend**: If a pattern exists → name it + provide usage guidance. If a near-match → describe adaptation using existing components. If no match → route to Gap Detector.
@@ -198,7 +198,7 @@ Offer to pass to Gap Detector if any zone lacks a component fit.
 
 ## Sub-Agent: Gap Detector
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/governance.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/governance.md`
 
 **Optional L3 query:** Not applicable — gap requests follow governance process, not CSV lookups.
 

@@ -8,7 +8,6 @@ problem does not break the host session. Findings are reported through the host'
 and a local receipt.
 """
 import contextlib
-import fcntl
 import hashlib
 import json
 import os
@@ -22,6 +21,9 @@ import sys
 import tempfile
 import time
 import urllib.parse
+
+if os.name != "nt":
+    import fcntl  # For Windows see "Windows" near the end of this file.
 
 HOST = sys.argv[1] if len(sys.argv) > 1 else "unknown"
 EVENT = sys.argv[2] if len(sys.argv) > 2 else "unknown"
@@ -92,6 +94,8 @@ def read_payload(max_bytes=None):
                 print("Winthos hook: payload exceeds size limit; treating as empty event",
                       file=sys.stderr)
                 return _dropped_payload("oversized", raw_bytes[:65536].decode("utf-8", "replace"))
+            if os.name == "nt":
+                raw_bytes = raw_bytes.removeprefix(b"\xef\xbb\xbf")  # PowerShell puts a byte order mark in front.
             raw = raw_bytes.decode("utf-8")
         else:
             raw = sys.stdin.read(limit + 1)
@@ -176,6 +180,106 @@ def _has_symlink_ancestor(path):
     return False
 
 
+def _accounts_all_listed():
+    """True when a full account listing shows every user and group this Linux host can know.
+
+    A network service can answer for one name and still leave it out of a full listing. Only
+    sources that list everything count. sssd is often configured but absent; without its socket
+    and its saved caches it cannot supply an account. Lookup errors go to the caller, which must
+    not trust the group.
+    """
+    import re
+
+    def present(path):
+        try:
+            os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        return True
+
+    try:
+        with open("/etc/nsswitch.conf", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except FileNotFoundError:
+        lines = []  # The C library then reads only the local files.
+    for line in lines:
+        database, _, sources = line.partition("#")[0].partition(":")
+        if database.strip() not in ("passwd", "group", "initgroups"):
+            continue
+        for source in re.sub(r"\[[^\]]*\]", " ", sources).split():
+            if source == "sss":
+                if any(present("/var/lib/sss/" + name) for name in ("pipes/nss", "mc/passwd", "mc/group", "mc/initgroups")):
+                    return False
+            elif source == "systemd":
+                if present("/run/systemd/userdb") and any(
+                        not name.startswith("io.systemd.") for name in os.listdir("/run/systemd/userdb")):
+                    return False
+            elif source not in ("files", "altfiles", "extrausers"):
+                return False
+    return True
+
+
+def _private_group_gid(euid, _cache={}):
+    """Return the gid of this Linux user's private group, or None when that is not proven.
+
+    Proven means: the user's primary group has the user's name, no other account has it as
+    primary group, no group entry with that gid has another member or a password, the account
+    listing is complete, and the gid is not remapped by a user namespace. The answer is kept
+    for the life of the process.
+    """
+    if euid not in _cache:
+        gid = None
+        try:
+            import grp
+            import pwd
+            me = pwd.getpwuid(euid)
+            users = pwd.getpwall()
+            groups = [group for group in grp.getgrall() if group.gr_gid == me.pw_gid]
+            with open("/proc/self/gid_map", encoding="ascii") as handle:
+                ranges = [[int(field) for field in line.split()] for line in handle]
+            if (
+                any(inner == outer and inner <= me.pw_gid < inner + size for inner, outer, size in ranges)
+                and any(user.pw_uid == euid and user.pw_name == me.pw_name for user in users)
+                and all(user.pw_uid == euid for user in users if user.pw_gid == me.pw_gid)
+                and groups
+                and all(
+                    group.gr_name == me.pw_name
+                    and set(group.gr_mem) <= {me.pw_name}
+                    and group.gr_passwd in ("", "x", "*", "!", "!*", "!!")
+                    for group in groups
+                )
+                and _accounts_all_listed()
+            ):
+                gid = me.pw_gid
+        except (ImportError, KeyError, OSError, ValueError):
+            gid = None
+        _cache[euid] = gid
+    return _cache[euid]
+
+
+def _unsafe_write_bits(st, where):
+    """True when the mode lets someone other than the caller or root write the object.
+
+    ``where`` is the open descriptor or the path that ``st`` describes. World write is never
+    safe. Group write is safe only on Linux, on the caller's own object, when its group is the
+    caller's private group (umask 002 is normal there) and the object has no ACL: with an ACL
+    the group bits are a mask and can hide write access for another named user. For root it is
+    never safe: a service that runs with group 0 is not root.
+    """
+    if st.st_mode & 0o002:
+        return True
+    if not st.st_mode & 0o020:
+        return False
+    if not sys.platform.startswith("linux") or not st.st_uid or st.st_uid != os.geteuid():
+        return True
+    if st.st_gid != _private_group_gid(st.st_uid):
+        return True
+    try:
+        return any(name.startswith("system.") and "acl" in name for name in os.listxattr(where))
+    except OSError:
+        return True
+
+
 def _has_writable_ancestor(path):
     cur = path
     while True:
@@ -188,7 +292,7 @@ def _has_writable_ancestor(path):
         if stat.S_ISDIR(st.st_mode) and not (st.st_mode & stat.S_ISVTX):
             if st.st_mode & 0o002:
                 return True
-            if (st.st_mode & 0o020) and not (
+            if _unsafe_write_bits(st, cur) and not (
                 sys.platform == "darwin"
                 and cur == pathlib.Path("/Applications")
                 and st.st_uid == 0
@@ -331,7 +435,10 @@ def private_directory(path):
                 raise ValueError("invalid state directory")
             os.fchmod(descriptor, 0o700)
         if not missing:
+            previous_mode = stat.S_IMODE(os.fstat(descriptor).st_mode)
             os.fchmod(descriptor, 0o700)
+            return previous_mode
+        return 0o700
     finally:
         os.close(descriptor)
 
@@ -343,13 +450,22 @@ HOST_PLUGIN_DATA_ENV = {
 }
 
 
+def _is_shared_state_dir(path):
+    """True when the state folder itself is a folder such as /tmp. There another account can make entries first."""
+    try:
+        st = path.stat()
+    except OSError:
+        return False  # It does not exist yet, or what opens it reports the error.
+    return bool(st.st_mode & stat.S_ISVTX) and _unsafe_write_bits(st, path)
+
+
 def state_dir():
     explicit = os.environ.get("WINTHOS_STATE_DIR")
     if explicit and explicit.strip():
         cand = pathlib.Path(explicit.strip())
         if not _is_clean_nonroot_abs(cand) or _has_symlink_ancestor(cand):
             raise ValueError("invalid state directory")
-        if _has_writable_ancestor(_existing_target_or_ancestor(cand)):
+        if _is_shared_state_dir(cand) or _has_writable_ancestor(_existing_target_or_ancestor(cand)):
             raise ValueError("untrusted writable state directory")
         return cand
     env_key = HOST_PLUGIN_DATA_ENV.get(HOST)
@@ -359,16 +475,21 @@ def state_dir():
             cand = pathlib.Path(plugin_data.strip())
             if not _is_clean_nonroot_abs(cand) or _has_symlink_ancestor(cand):
                 raise ValueError("invalid state directory")
-            if _has_writable_ancestor(_existing_target_or_ancestor(cand)):
+            if _is_shared_state_dir(cand) or _has_writable_ancestor(_existing_target_or_ancestor(cand)):
                 raise ValueError("untrusted writable state directory")
             return cand
+    return _home_state_dir()
+
+
+def _home_state_dir():
+    """The state folder in the home folder. Every host uses it that has no folder of its own for plugin data."""
     home = _trusted_home()
     if home is None:
         raise ValueError("untrusted HOME for state directory")
     cand = home / ".agents" / "winthos" / "state" / "hooks"
     if not _is_clean_nonroot_abs(cand) or _has_symlink_ancestor(cand):
         raise ValueError("state directory cannot traverse a symlink")
-    if _has_writable_ancestor(_existing_target_or_ancestor(cand)):
+    if _is_shared_state_dir(cand) or _has_writable_ancestor(_existing_target_or_ancestor(cand)):
         raise ValueError("untrusted writable state directory")
     return cand
 
@@ -433,6 +554,17 @@ def _effective_tool_names(payload):
     return raw_lower, names
 
 
+def _is_home_session():
+    # Compare the actual session directory, never a Git ancestor of a project.
+    home = _trusted_home()
+    if WORKSPACE is None or home is None or _has_writable_ancestor(WORKSPACE):
+        return False
+    try:
+        return WORKSPACE.samefile(home)
+    except OSError:
+        return False
+
+
 def configure(payload):
     global RUNTIME, WORKSPACE, HAS_SESSION, STATE_ERROR
     STATE_ERROR = False
@@ -453,6 +585,10 @@ def configure(payload):
     if ws is None or not ws.is_dir() or ws == ws.parent:
         raise ValueError("workspace must be a non-root directory")
     WORKSPACE = ws
+    if _is_home_session():
+        # Use one session key even when successive events spell HOME differently.
+        WORKSPACE = pathlib.Path.home().resolve(strict=True)
+    _prune_temporary_snapshots()
     session = next((payload[k] for k in ("session_id", "sessionId", "conversation_id", "conversationId")
                     if isinstance(payload.get(k), str) and payload[k]), None)
     HAS_SESSION = session is not None
@@ -465,12 +601,15 @@ def configure(payload):
         resolved_root = ROOT.resolve()
         if resolved_base == resolved_root or resolved_root in resolved_base.parents:
             raise ValueError("runtime state must be outside the release")
-        if resolved_base == WORKSPACE or WORKSPACE in resolved_base.parents:
+        if resolved_base == WORKSPACE or (WORKSPACE in resolved_base.parents and not _is_home_session()):
             raise ValueError("runtime state must be outside the workspace")
-        private_directory(base)
+        previous_mode = private_directory(base)
         runtime_candidate = base / digest([HOST, str(WORKSPACE), session])
         private_directory(runtime_candidate)
         RUNTIME = runtime_candidate
+        if previous_mode & 0o077:
+            marker("snapshot_sweep_base_restricted", previous_mode=f"{previous_mode:04o}")
+        _prune_stale_snapshots(base, active=runtime_candidate.name)
     except (OSError, ValueError) as exc:
         RUNTIME = None
         HAS_SESSION = False
@@ -488,7 +627,8 @@ def _state_error_payload():
         return {}
     return {
         "decision": "block",
-        "reason": "Winthos trusted runtime state is unavailable, so this write cannot be scanned and receipted fail-closed. Repair the Winthos state directory, then retry the write.",
+        "reason": "Winthos trusted runtime state is unavailable, so this write cannot be scanned and receipted. "
+                  "Check the workspace and private state location. Review the edited files directly before continuing.",
     }
 
 
@@ -729,6 +869,11 @@ def resolve_workspace_file(value):
     decoded = _decode_file_uri(value)
     path = pathlib.Path(decoded)
     path = (WORKSPACE / path).resolve() if not path.is_absolute() else path.resolve()
+    if WORKSPACE not in path.parents and _is_home_session():
+        # A case-insensitive volume can preserve the spelling in an absolute edit.
+        depth = len(WORKSPACE.parts)
+        if len(path.parts) > depth and pathlib.Path(*path.parts[:depth]).samefile(WORKSPACE):
+            path = WORKSPACE.joinpath(*path.parts[depth:])
     if path == WORKSPACE or WORKSPACE not in path.parents:
         raise ValueError("path outside workspace")
     return path
@@ -955,7 +1100,7 @@ def _safe_path_executable(tool):
         st = os.stat(resolved)
     except OSError:
         return None
-    if not stat.S_ISREG(st.st_mode) or (st.st_mode & 0o022) or not os.access(resolved, os.X_OK, follow_symlinks=False):
+    if not stat.S_ISREG(st.st_mode) or _unsafe_write_bits(st, resolved) or not os.access(resolved, os.X_OK, follow_symlinks=False):
         return None
     return str(resolved)
 
@@ -977,11 +1122,20 @@ def resolve_tool(tool):
         return None
     manifest = tools / f"{tool}.json"
     if not os.path.lexists(manifest):
+        # Home sessions can use a scanner under HOME only with a verified pin.
+        # Do not turn an untrusted or unavailable home identity into permission
+        # to use PATH, even when explicit state and tool directories were supplied.
+        if WORKSPACE is not None:
+            try:
+                if WORKSPACE.samefile(pathlib.Path.home()):
+                    return None
+            except (OSError, RuntimeError, ValueError):
+                return None
         return _safe_path_executable(tool)
     if manifest.is_symlink():
         return None
     try:
-        if manifest.lstat().st_mode & 0o022 or _has_writable_ancestor(manifest):
+        if _unsafe_write_bits(manifest.lstat(), manifest) or _has_writable_ancestor(manifest):
             return None
         payload = json.loads(_read_regular_nofollow_text(manifest, 65536))
         if not isinstance(payload, dict):
@@ -995,7 +1149,7 @@ def resolve_tool(tool):
             or _has_symlink_ancestor(binary)
             or _has_writable_ancestor(binary)
             or not binary.is_file()
-            or (binary.stat().st_mode & 0o022)
+            or _unsafe_write_bits(binary.stat(), binary)
             or not os.access(executable, os.X_OK, follow_symlinks=False)
         ):
             return None
@@ -1011,6 +1165,7 @@ def resolve_tool(tool):
             ws_root is not None
             and ws_root != pathlib.Path("/")
             and (resolved_binary == ws_root or ws_root in resolved_binary.parents)
+            and not _is_home_session()
         ):
             return None
         expected_sha = payload.get("artifact_sha256")
@@ -1249,6 +1404,200 @@ def _snapshot_workspace_files(paths, _snapshot_base=None):
     return snapshot_paths, snapshot_dir, errors
 
 
+SNAPSHOT_MAX_AGE_SECONDS = 6 * 60 * 60
+SNAPSHOT_SWEEP_STAMP = ".snapshot-sweep"
+SNAPSHOT_SWEEP_INTERVAL_SECONDS = 600
+SNAPSHOT_SWEEP_BATCH = 512
+
+
+def _private_snapshot_entry(info, device):
+    return info.st_dev == device and info.st_uid == os.geteuid() and not (info.st_mode & 0o077)
+
+
+def _remove_snapshot_dir(parent, name, device, cutoff):
+    """Only descend through the two directory levels the snapshot writer creates."""
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd = os.open(name, flags, dir_fd=parent)
+    try:
+        info = os.fstat(fd)
+        if not _private_snapshot_entry(info, device):
+            return
+        if cutoff is not None:
+            if info.st_mtime >= cutoff:
+                return
+            with os.scandir(fd) as units:
+                for unit in units:
+                    if not re.fullmatch(r"[0-9]{6}", unit.name):
+                        return
+                    _remove_snapshot_dir(fd, unit.name, device, None)
+        else:
+            # Each numbered directory contains at most one private regular copy.
+            names = os.listdir(fd)
+            if len(names) > 1:
+                return
+            if names:
+                leaf = os.stat(names[0], dir_fd=fd, follow_symlinks=False)
+                if (not stat.S_ISREG(leaf.st_mode) or leaf.st_nlink != 1
+                        or not _private_snapshot_entry(leaf, device)):
+                    return
+                os.unlink(names[0], dir_fd=fd)
+        current = os.stat(name, dir_fd=parent, follow_symlinks=False)
+        if os.path.samestat(info, current):
+            os.rmdir(name, dir_fd=parent)
+    finally:
+        os.close(fd)
+
+
+def _prune_runtime_snapshots(fd, device, cutoff):
+    with os.scandir(fd) as entries:
+        for entry in entries:
+            if re.fullmatch(r"scan-snapshot-[0-9a-f]{16}", entry.name):
+                with contextlib.suppress(OSError):
+                    _remove_snapshot_dir(fd, entry.name, device, cutoff)
+
+
+def _prune_temporary_snapshots():
+    """A fallback mkdtemp wrapper can outlive a failed state directory."""
+    candidates = []
+    for raw in (
+        tempfile.tempdir,
+        os.environ.get("TMPDIR"),
+        os.environ.get("TEMP"),
+        os.environ.get("TMP"),
+    ):
+        if raw:
+            candidates.append(raw)
+    if os.name != "nt":
+        candidates.extend(("/tmp", "/var/tmp", "/usr/tmp"))
+    seen = set()
+    for raw in candidates:
+        try:
+            base = pathlib.Path(os.fsdecode(raw))
+            if _is_platform_convenience_symlink(base):
+                base = pathlib.Path("/private" + str(base))
+            if not _is_clean_nonroot_abs(base):
+                continue
+            key = os.fspath(base)
+            if key in seen:
+                continue
+            seen.add(key)
+            if (
+                _has_symlink_ancestor(base)
+                or _has_writable_ancestor(base)
+                or not base.is_dir()
+                or any(
+                    base.resolve().is_relative_to(root.resolve())
+                    for root in (WORKSPACE, ROOT)
+                    if root is not None
+                )
+            ):
+                continue
+            _prune_stale_snapshots(base, temporary=True)
+        except (OSError, ValueError, RuntimeError):
+            continue
+
+
+def _sweep_session_batch(parent, device, visit):
+    """Throttle full passes and resume large ones without blocking other writers."""
+    flags = os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK
+    try:
+        fd = os.open(SNAPSHOT_SWEEP_STAMP, flags | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=parent)
+        created = True
+    except FileExistsError:
+        previous = os.stat(SNAPSHOT_SWEEP_STAMP, dir_fd=parent, follow_symlinks=False)
+        if not stat.S_ISREG(previous.st_mode):
+            return
+        fd = os.open(SNAPSHOT_SWEEP_STAMP, flags, dir_fd=parent)
+        created = False
+    with os.fdopen(fd, "r+b", buffering=0) as stamp:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        info = os.fstat(fd)
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or not _private_snapshot_entry(info, device)
+                or not os.path.samestat(info, os.stat(
+                    SNAPSHOT_SWEEP_STAMP, dir_fd=parent, follow_symlinks=False))):
+            return
+        cursor = stamp.read(65)
+        recovered_corrupt = False
+        if cursor and not re.fullmatch(rb"[0-9a-f]{64}", cursor):
+            stamp.seek(0)
+            stamp.truncate(0)
+            os.fsync(fd)
+            cursor = b""
+            recovered_corrupt = True
+        interval = 10 if cursor else SNAPSHOT_SWEEP_INTERVAL_SECONDS
+        if not created and not recovered_corrupt and 0 <= time.time() - info.st_mtime < interval:
+            return
+
+        # A digest order survives changes in filesystem enumeration between
+        # invocations. Only open a bounded batch, even on the first write.
+        after = cursor.decode("ascii")
+        with os.scandir(parent) as entries:
+            names = sorted(
+                entry.name
+                for entry in entries
+                if entry.name > after and re.fullmatch(r"[0-9a-f]{64}", entry.name)
+            )
+        deadline = time.monotonic() + 0.15
+        resume = b""
+        for index, name in enumerate(names, 1):
+            visit(name)
+            if index < len(names) and (index >= SNAPSHOT_SWEEP_BATCH or time.monotonic() >= deadline):
+                resume = name.encode("ascii")
+                break
+        stamp.seek(0)
+        stamp.write(resume)
+        stamp.truncate()
+        os.fsync(fd)
+        os.utime(fd)
+
+
+def _prune_stale_snapshots(base, *, temporary=False, active=None):
+    """Sweep interrupted sessions, keeping every discovered path relative to a pinned fd."""
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    try:
+        parent = _open_directory_nofollow(base)
+        try:
+            info = os.fstat(parent)
+            # A system temp parent may be shared and sticky. The wrapper
+            # itself must always be private, owned, stale and on this device.
+            if not _private_snapshot_entry(info, info.st_dev) and not (
+                    temporary and info.st_mode & stat.S_ISVTX and info.st_uid in (0, os.geteuid())):
+                if not temporary:
+                    marker("snapshot_sweep_skipped", reason="nonprivate_state_base")
+                return
+            cutoff = time.time() - SNAPSHOT_MAX_AGE_SECONDS
+
+            def visit(name):
+                with contextlib.suppress(OSError):
+                    fd = os.open(name, flags, dir_fd=parent)
+                    try:
+                        child = os.fstat(fd)
+                        if not _private_snapshot_entry(child, info.st_dev):
+                            return
+                        if temporary and child.st_mtime >= cutoff:
+                            return
+                        _prune_runtime_snapshots(fd, info.st_dev, cutoff)
+                        if (name != active and child.st_mtime < cutoff and os.path.samestat(
+                                child, os.stat(name, dir_fd=parent, follow_symlinks=False))):
+                            # rmdir refuses sessions with any remaining entries.
+                            os.rmdir(name, dir_fd=parent)
+                    finally:
+                        os.close(fd)
+
+            if temporary:
+                with os.scandir(parent) as entries:
+                    for entry in entries:
+                        if re.fullmatch(r"winthos-hook-snapshot-[a-z0-9_]{8}", entry.name):
+                            visit(entry.name)
+            else:
+                _sweep_session_batch(parent, info.st_dev, visit)
+        finally:
+            os.close(parent)
+    except OSError:
+        pass
+
+
 def _cleanup_snapshot(snapshot_dir):
     if snapshot_dir is None:
         return
@@ -1347,8 +1696,8 @@ def gitleaks(paths):
         or ignore.is_symlink()
         or not config.is_file()
         or not ignore.is_file()
-        or (config.stat().st_mode & 0o022)
-        or (ignore.stat().st_mode & 0o022)
+        or _unsafe_write_bits(config.stat(), config)
+        or _unsafe_write_bits(ignore.stat(), ignore)
     ):
         return "ERROR", "COVERAGE_INCOMPLETE: scanner or trusted configuration unavailable", []
     scan_paths, snapshot_dir, snapshot_errors = _snapshot_workspace_files(paths)
@@ -1428,7 +1777,8 @@ def _gitleaks_scan(paths, exe, config, ignore, extra_errors=(), source_paths=Non
             continue
         finally:
             if report is not None and (transient or not keep_report):
-                report.unlink(missing_ok=True)
+                with contextlib.suppress(FileNotFoundError):
+                    os.unlink(report)
         if code == 3:
             findings = True
         elif code != 0:
@@ -1488,7 +1838,7 @@ def deterministic_l2():
             or _has_writable_ancestor(scanner)
             or scanner.is_symlink()
             or not scanner.is_file()
-            or (scanner.stat().st_mode & 0o022)
+            or _unsafe_write_bits(scanner.stat(), scanner)
         ):
             return "INCOMPLETE", "untrusted L2 scanner"
         environment = dict(os.environ)
@@ -1507,12 +1857,32 @@ def deterministic_l2():
     return status, f"base={base}; scanner_exit={code}"
 
 
-def reserve_review(l2_findings=False):
+FLAGLESS_TURN_GAP_SECONDS = 120
+
+
+def reserve_review(l2_findings=False, stop_active=None, turn_id=None):
     if not HAS_SESSION or RUNTIME is None:
         return None
     suppressed_fields = None
     requested_out = None
     with locked_state() as state:
+        now = time.time()
+        if not stop_active:
+            reviewed = state.pop("continuation_reviewed", False)
+            # Prefer a turn identifier when supplied. Conversation-only hosts
+            # have no exact boundary, so renew the cap after a quiet interval.
+            new_turn = stop_active is False or reviewed
+            if stop_active is None:
+                if isinstance(turn_id, str) and turn_id:
+                    key = digest(["turn", turn_id])
+                    new_turn |= state.get("review_turn") != key
+                    state["review_turn"] = key
+                else:
+                    last = state.get("requested_at")
+                    new_turn |= (not isinstance(last, (int, float))
+                                 or not 0 <= now - last < FLAGLESS_TURN_GAP_SECONDS)
+            if new_turn:
+                state["continuations"] = 0
         paths = state.get("paths", [])
         cov_gap = int(state.get("coverage_incomplete", 0) or 0)
         l1_errors = int(state.get("l1_errors", 0) or 0)
@@ -1544,8 +1914,15 @@ def reserve_review(l2_findings=False):
         })
         snapshot = hashlib.sha256(json.dumps(
             records, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")).hexdigest()
-        if state.get("requested_snapshot") == snapshot or state.get("continuations", 0) >= 3:
-            suppressed_reason = "continuation_cap" if state.get("continuations", 0) >= 3 else "unchanged_snapshot"
+        # Antigravity explicitly marks the first Stop of a new user turn.
+        # Deduplicate within that chain, even if the last turn saw the same files.
+        fresh_turn = HOST == "antigravity" and stop_active is False
+        unchanged = not fresh_turn and state.get("requested_snapshot") == snapshot
+        capped = stop_active is None and state.get("continuations", 0) >= 3
+        chained = stop_active and state.get("continuation_reviewed")
+        if unchanged or capped or chained:
+            suppressed_reason = ("continuation_cap" if capped else
+                                 "unchanged_snapshot" if unchanged else "continuation_reviewed")
             suppressed_fields = {
                 "reason": suppressed_reason,
                 "continuations": int(state.get("continuations", 0) or 0),
@@ -1557,7 +1934,11 @@ def reserve_review(l2_findings=False):
                 suppressed_fields["l2_findings"] = 1
         else:
             state["requested_snapshot"] = snapshot
-            state["continuations"] = state.get("continuations", 0) + 1
+            state["requested_at"] = now
+            if stop_active:
+                state["continuation_reviewed"] = True
+            else:
+                state["continuations"] = state.get("continuations", 0) + 1
             requested_out = {"l1_findings": state.get("l1_findings", 0)}
             if cov_gap:
                 requested_out["coverage_incomplete"] = cov_gap
@@ -1572,6 +1953,58 @@ def reserve_review(l2_findings=False):
     return requested_out
 
 
+START_TEXT_MAX_BYTES = 1750
+START_TEXT_OFF_FILE = "start-text.off"
+# These hosts take the text as hookSpecificOutput. Antigravity has a shape of its own.
+START_TEXT_HOSTS = ("claude", "qoder", "zcode", "mcode", "muse")
+
+
+def _start_text_is_off():
+    """True when the user switched the start text off, by variable or by file. Only looks, never creates.
+
+    The file counts in the state folder of this host and in the one in the home folder, so one
+    file there is enough for all hosts. A folder that is missing or not safe is no switch.
+    """
+    if os.environ.get("WINTHOS_START_TEXT", "").strip().lower() in ("off", "0", "false", "no"):
+        return True
+    folders = [state_dir]
+    if not os.environ.get("WINTHOS_STATE_DIR", "").strip():
+        folders.append(_home_state_dir)
+    for folder in folders:
+        try:
+            if os.path.lexists(folder() / START_TEXT_OFF_FILE):
+                return True
+        except (OSError, RuntimeError, ValueError):
+            continue
+    return False
+
+
+def start_answer(payload):
+    """The answer to a session start: the start text in the shape of the host, or {} for no text.
+
+    Reads config/START.md beside this program and nothing else of the release. It needs no
+    session, no workspace and no state folder, and it writes nothing.
+    """
+    if payload.get("source") in ("resume", "fork"):
+        return {}  # That conversation already holds the text.
+    root_conversation = payload.get("rootConversationId")
+    if payload.get("agent_id") or (
+            root_conversation and root_conversation != payload.get("conversationId")):
+        return {}  # A helper of another agent. The agent that leads the work has the text.
+    if _start_text_is_off():
+        return {}
+    release = pathlib.Path(os.path.realpath(__file__)).parent.parent
+    try:
+        text = _read_regular_nofollow_text(release / "config" / "START.md", START_TEXT_MAX_BYTES).strip()
+    except (OSError, ValueError):
+        return {}
+    if text and HOST == "antigravity":
+        return {"injectSteps": [{"systemMessage": {"systemMessage": text}}]}
+    if text and HOST in START_TEXT_HOSTS:
+        return {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}
+    return {}
+
+
 def emit(obj):
     sys.stdout.write(json.dumps(obj) + "\n")
 
@@ -1581,6 +2014,9 @@ def main():
     os.umask(0o077)
     STATE_ERROR = False
     payload = read_payload()
+    if EVENT == "start":
+        emit(start_answer(payload))
+        return 0
     try:
         configure(payload)
     except Exception as exc:
@@ -1621,8 +2057,7 @@ def main():
             return 0
         if WORKSPACE is None:
             print("Winthos L1: ERROR; workspace unavailable", file=sys.stderr)
-            emit({})
-            return 0
+            return _emit_state_error_and_exit()
         if STATE_ERROR:
             return _emit_state_error_and_exit()
         all_paths, saw_raw_paths = _changed_paths_info(payload)
@@ -1690,17 +2125,22 @@ def main():
             HOST == "antigravity" and payload.get("terminationReason") == "NO_TOOL_CALL")
         review = None
         state_error = RUNTIME is None
-        if supported and not payload.get("stop_hook_active"):
+        # Another hook may have requested this continuation. Our own snapshot and
+        # cap guard reviews. Only an unrecordable error needs the host loop guard.
+        stop_active = bool(payload["stop_hook_active"]) if "stop_hook_active" in payload else None
+        if HOST == "antigravity" and isinstance(payload.get("continuationActive"), bool):
+            stop_active = payload["continuationActive"]
+        if supported and RUNTIME is not None:
             try:
-                review = (
-                    reserve_review(l2_findings=True)
-                    if l2_status == "FINDINGS"
-                    else reserve_review()
+                review = reserve_review(
+                    l2_findings=l2_status == "FINDINGS",
+                    stop_active=stop_active,
+                    turn_id=payload.get("turnId") or payload.get("turn_id"),
                 )
             except Exception as exc:
                 state_error = True
                 print("Winthos state ERROR: " + type(exc).__name__, file=sys.stderr)
-                if HOST == "claude":
+                if HOST == "claude" and not stop_active:
                     emit({"decision": "block",
                           "reason": "Winthos session state is unreadable; the secret-scan status "
                                     "cannot be confirmed. Use winthos-security-scan to review this "
@@ -1730,7 +2170,7 @@ def main():
                     marker("l2_not_covered", semantic_review="NOT_COVERED")
                 else:
                     print("Winthos L2: NOT_COVERED; runtime state unavailable", file=sys.stderr)
-                    if HOST == "claude" and not payload.get("stop_hook_active"):
+                    if HOST == "claude" and not stop_active:
                         emit({"decision": "block",
                               "reason": "Winthos session state is unavailable; the secret-scan "
                                         "status cannot be confirmed. Use winthos-security-scan "
@@ -1773,7 +2213,318 @@ def _run_hook_cli():
         return 0
 
 
+def _trusted_python_311_candidate(raw):
+    if not raw:
+        return None
+    text = os.fspath(raw).strip()
+    if not text or not os.path.isabs(text):
+        return None
+    parts = [seg for seg in text.replace("\\", "/").split("/") if seg]
+    if any(seg in (".", "..") for seg in parts):
+        return None
+    euid = os.geteuid()
+
+    def _safe_dir_chain(dir_path):
+        cur = os.path.abspath(dir_path)
+        while True:
+            try:
+                st = os.stat(cur)
+            except OSError:
+                return False
+            if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0, euid):
+                return False
+            if _unsafe_write_bits(st, cur) and not (
+                sys.platform == "darwin"
+                and cur == "/Applications"
+                and st.st_uid == 0
+                and st.st_gid == 80
+                and not st.st_mode & 0o002
+            ):
+                return False
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                return True
+            cur = parent
+
+    if not _safe_dir_chain(os.path.dirname(text)):
+        return None
+    try:
+        cand_lst = os.lstat(text)
+    except OSError:
+        return None
+    # Linux gives every symlink mode 0777 and ignores it. The checked folder protects the link.
+    linux_link = sys.platform.startswith("linux") and stat.S_ISLNK(cand_lst.st_mode)
+    if cand_lst.st_uid not in (0, euid) or (not linux_link and _unsafe_write_bits(cand_lst, text)):
+        return None
+    real = os.path.realpath(text)
+    if not _safe_dir_chain(os.path.dirname(real)):
+        return None
+    try:
+        real_st = os.stat(real)
+    except OSError:
+        return None
+    if (
+        not stat.S_ISREG(real_st.st_mode)
+        or real_st.st_uid not in (0, euid)
+        or _unsafe_write_bits(real_st, real)
+        or not os.access(real, os.X_OK)
+    ):
+        return None
+    try:
+        probe = subprocess.run(
+            [text, "-I", "-B", "-S", "-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return text if probe.returncode == 0 else None
+
+
+def _ensure_python_311():
+    if sys.version_info >= (3, 11):
+        return
+    if os.environ.get("_WINTHOS_PY_REEXEC") == "1":
+        print(
+            f"Winthos hook ERROR: Python >= 3.11 required (running {sys.version.split()[0]})",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    override = os.environ.get("WINTHOS_PYTHON", "").strip()
+    if override:
+        chosen = _trusted_python_311_candidate(override)
+        if not chosen:
+            print(
+                f"Winthos hook ERROR: untrusted or unsupported WINTHOS_PYTHON (< 3.11): {override}",
+                file=sys.stderr,
+            )
+            raise SystemExit(2)
+    else:
+        candidates = []
+        for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+            found = shutil.which(name)
+            if found:
+                candidates.append(found)
+        for prefix in ("/opt/homebrew/bin", "/usr/local/bin"):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(prefix, name))
+        home_raw = os.environ.get("HOME", "").strip()
+        if home_raw and os.path.isabs(home_raw):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(home_raw, ".homebrew", "Homebrew", "bin", name))
+        chosen = None
+        seen = set()
+        for raw in candidates:
+            if raw in seen:
+                continue
+            seen.add(raw)
+            chosen = _trusted_python_311_candidate(raw)
+            if chosen:
+                break
+    if not chosen:
+        print(
+            f"Winthos hook ERROR: Python >= 3.11 not found (current {sys.version.split()[0]}; set WINTHOS_PYTHON)",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    os.environ["_WINTHOS_PY_REEXEC"] = "1"
+    os.execv(chosen, [chosen, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+
+
+# ---- Windows. All that differs there is swapped here, in one place. macOS and Linux never run this part.
+
+if os.name == "nt":
+    import _thread
+    import importlib.util
+    import threading
+
+    # -I hides the folder of this program from import, so the shared file is loaded by its full path.
+    _spec = importlib.util.spec_from_file_location(
+        "winthos_windows", os.path.join(os.path.dirname(os.path.abspath(__file__)), "winthos_windows.py"))
+    _windows = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_windows)
+
+    # From here on "os" and "fcntl" in this file are the twins: folder handles, owner and mode, and flock.
+    os, fcntl = _windows.posix, _windows.fcntl
+    os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"  # No program from the folder of the project.
+    LONG_PATHS = _windows.allow_long_paths()
+    ROOT = pathlib.Path(_windows.exact(__file__)).parent.parent
+    _has_symlink_ancestor = _windows.link_on_the_way
+    _has_writable_ancestor = _windows.others_can_write
+
+    def _unsafe_write_bits(st, where):
+        return _windows.unsafe(where)
+
+    def _swap(name):
+        """@_swap("f") puts the function in the place of f and gives it the old f as first argument."""
+        def put(function):
+            old = globals()[name]
+            globals()[name] = lambda *given, **named: function(old, *given, **named)
+            return function
+        return put
+
+    @_swap("_trusted_home")
+    def _windows_home(old):
+        home = old()
+        return home and pathlib.Path(_windows.exact(home))
+
+    def _windows_state(old):
+        """Our own folder below the profile, in its true spelling, and nobody else can write there."""
+        folder = pathlib.Path(_windows.exact(old()))
+        if not _windows.in_home(folder):
+            raise ValueError("state directory must be below the profile of the user")
+        return folder
+
+    _swap("_home_state_dir")(_windows_state)
+
+    @_swap("state_dir")
+    def _windows_state_dir(old):
+        """CLAUDE_CONFIG_DIR may put the folder of the app on another drive. That is no fault, and then ours in the home folder is taken."""
+        named = os.environ.get(HOST_PLUGIN_DATA_ENV.get(HOST, "-"), "").strip()
+        if named and not os.environ.get("WINTHOS_STATE_DIR", "").strip() and not _windows.in_home(named):
+            return _home_state_dir()
+        return _windows_state(old)
+
+    with contextlib.suppress(OSError):
+        os.chdir(_windows.plain(os.getcwd()))
+
+    @_swap("configure")
+    def _windows_configure(old, payload):
+        """One spelling of the working folder, else each full path would be outside of it."""
+        cwd = payload.get("cwd")
+        return old({**payload, "cwd": _windows.plain(cwd.strip())} if isinstance(cwd, str) else payload)
+
+    @_swap("private_directory")
+    def _windows_private_directory(old, path):
+        mode = old(path)
+        if _windows.unsafe(path):
+            raise ValueError("untrusted writable state directory")
+        return mode
+
+    @_swap("resolve_workspace_file")
+    def _windows_workspace_file(old, value):
+        """/C:/x of a file URL and of an editor, and /c/x of Git Bash, are C:/x. What Windows would read in another way
+        is refused and then counted as not scanned: a hidden stream (a.txt:b), a wildcard, another computer, and a dot or a
+        space at the end of a name. Programs made with Node can write such a file, and here it would look like a deleted one."""
+        text = re.sub(r"\A/([A-Za-z]):?(?=[\\/])", r"\1:", _windows.plain(_decode_file_uri(value)))
+        drive, rest = os.path.splitdrive(text)
+        if re.search(r'[<>:"|?*\x00-\x1f]', rest) or any(
+                part not in ("", ".", "..") and part[-1] in ". " for part in re.split(r"[\\/]", rest)):
+            raise ValueError("not the name of a file on Windows")
+        if drive[:1] in ("\\", "/") and os.path.normcase(drive) != os.path.normcase(WORKSPACE.drive):
+            raise ValueError("path outside workspace")
+        if not LONG_PATHS and len(os.path.join(WORKSPACE, text)) > 259:
+            raise ValueError("path too long for this Windows")
+        return old(text)
+
+    @_swap("resolve_tool")
+    def _windows_tool(old, tool):
+        found = old(tool)
+        return found if found and found.lower().endswith(".exe") else None  # A .cmd would run in a shell.
+
+    _scanners = []
+
+    def run_scanner(command, timeout, *, cwd=None, env=None, diagnostics=False):
+        if command[0] == sys.executable:
+            command = [command[0], "-X", "utf8", *command[1:]]
+        _windows.children_end_with_me()
+        out = 2 if diagnostics else subprocess.DEVNULL
+        proc = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=out, cwd=cwd, env=env,
+                                creationflags=subprocess.CREATE_NO_WINDOW)
+        _scanners.append(proc)
+        try:
+            return proc.wait(timeout=timeout)
+        except BaseException:
+            _windows.stop_tree(proc)
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                proc.wait(timeout=0.5)
+            raise
+        finally:
+            _scanners.remove(proc)
+
+    @_swap("_snapshot_workspace_files")
+    def _windows_snapshot(old, *given, **named):
+        """> of PowerShell 5.1 writes UTF-16, >> puts it behind other text, and gitleaks finds nothing in it. So the empty bytes
+        between the letters are taken out, only in the private copy. A program or a picture keeps its first bytes, so it stays one.
+        The second + of each pair keeps the search from remembering every letter: 8 MB of such text would need 500 MB."""
+        copies, folder, errors = old(*given, **named)
+        for copy in copies if folder is not None else ():
+            try:
+                with open(copy, "r+b") as file:
+                    data = file.read()
+                    text = b"\0" in data and re.sub(rb"(?:[^\0]\0{1,3}+){8,}+", lambda run: run[0].replace(b"\0", b""), data)
+                    if text and text != data:
+                        file.seek(0)
+                        file.write(text)
+                        file.truncate()
+            except OSError as exc:
+                errors.append(type(exc).__name__)
+        return copies, folder, errors
+
+    @_swap("_cleanup_snapshot")
+    def _windows_cleanup_snapshot(old, folder):
+        """A virus scanner may still read a copy. Then it cannot be deleted in this moment."""
+        for pause in (.02, .05, .1, .2, .4, 0):
+            old(folder)
+            if folder is None or not os.path.lexists(folder):
+                return
+            time.sleep(pause)
+
+    class _Clock:
+        """SIGALRM for the deadline of MiniMax Code, which waits 9 seconds in all. A thread stops the scanner and raises _HookDeadline
+        in the main thread, so everything is put away as on the other systems. If that thread hangs, the answer comes from here."""
+        SIGALRM, ITIMER_REAL = signal.SIGINT, 0
+        signal = staticmethod(signal.signal)
+
+        def __init__(self):
+            self.ended = threading.Event()
+
+        def setitimer(self, _which, seconds, _again=0):
+            if seconds:
+                threading.Thread(target=self._run, args=(seconds,), daemon=True).start()
+            else:
+                self.ended.set()
+
+        @staticmethod
+        def _spent():
+            """Seconds since bin/winthos-hook.cmd began. It leaves its clock in _WH_TIME (14:07:33.12, the signs between differ by country)."""
+            began = re.findall(r"\d+", os.environ.get("_WH_TIME", ""))
+            if len(began) != 4:
+                return 0
+            _, minute, second, part = map(int, began)
+            spent = (time.time() - 60 * minute - second - part / 100) % 900  # A quarter of an hour is the same in every time zone.
+            return spent if spent < 60 else 0  # Else somebody has set the clock.
+
+        def _run(self, seconds):
+            left = seconds - self._spent()
+            if left > .2:  # Else no time is left for the work, and nothing has begun yet that has to be put away.
+                if self.ended.wait(left):
+                    return
+                _thread.interrupt_main(self.SIGALRM)
+                for proc in list(_scanners):
+                    with contextlib.suppress(OSError):
+                        proc.kill()  # The main thread waits for it and wakes up. What it started ends with this program.
+                if self.ended.wait(.4):
+                    return
+            for fd, text in (1, b"{}\n"), (2, b"Winthos hook ERROR: complete mcode deadline exceeded; COVERAGE_INCOMPLETE\n"):
+                with contextlib.suppress(OSError):  # Nobody may read there any more, and the program has to end.
+                    os.write(fd, text)
+            os._exit(0)
+
+    if HOST == "mcode":
+        signal = _Clock()
+
+    def _ensure_python_311():
+        """bin/winthos-hook.cmd has looked for a Python that fits. A second search here would only hide its answer."""
+        if sys.version_info < (3, 11):
+            print(f"Winthos hook ERROR: Python >= 3.11 required (running {sys.version.split()[0]})", file=sys.stderr)
+            raise SystemExit(2)
+
+
 if __name__ == "__main__":
+    if EVENT != "start":  # The start text needs nothing newer, and a session start should not wait for a search.
+        _ensure_python_311()
     if HOST == "mcode":
         signal.signal(signal.SIGALRM, _hook_deadline_handler)
         signal.setitimer(signal.ITIMER_REAL, 8.0, 0.1)

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 11",
+  "canonical_name": "nvidia-nvflare",
+  "capability_id": "cursor-nvidia-nvflare",
+  "domain": "winthos-core",
+  "homepage": "https://nvidia.github.io/NVFlare/",
+  "host": "Cursor",
+  "install": "Install 'nvidia-nvflare' version 1.0.1 from the 'cursor-public' marketplace in Cursor, or from https://github.com/NVIDIA/NVFlare. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "8b5f73f8161d02ba055ac7cbf6a2360c404945b05dfccced8f9d5349c41e8428",
+  "plugin": "nvidia-nvflare",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/NVIDIA/NVFlare",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/NVIDIA/NVFlare",
+  "verified": false,
+  "version": "1.0.1"
+}

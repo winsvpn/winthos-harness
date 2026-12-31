@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 2",
+  "canonical_name": "todo-do-it",
+  "capability_id": "claude-todo-do-it",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/hodgemann/do-it",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'todo-do-it' version 1.0.2 from Claude desktop (Cowork plugin), or from https://github.com/hodgemann/do-it. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "650338bf2b8855aa6556ad8df71309a97ebfdac42b3f0f7a04709ab7fa861e01",
+  "plugin": "todo-do-it",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/hodgemann/do-it",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://github.com/hodgemann/do-it",
+  "verified": false,
+  "version": "1.0.2"
+}

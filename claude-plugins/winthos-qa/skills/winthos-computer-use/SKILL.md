@@ -45,7 +45,7 @@ diffs rather than screenshot loops.
 6. **OpenCode**: skills-only delivery (`install.py` emits no sensitive plugin MCP declaration
    while OpenCode lacks a wired Winthos PreToolUse hook; sensitive MCP servers must not be
    configured manually unless OpenCode has a verified enforceable approval gate).
-7. **Copilot, Cline, Continue, Devin, Grok (`status_only` hosts)**: outside `install.py`; inspect
+7. **Copilot, Continue, Devin, Grok (`status_only` hosts)**: outside `install.py`; inspect
    readiness via `winthos_harness.py ide-status` only. Sensitive MCP servers are withheld and
    must not be configured manually unless the host has a verified enforceable approval gate.
 

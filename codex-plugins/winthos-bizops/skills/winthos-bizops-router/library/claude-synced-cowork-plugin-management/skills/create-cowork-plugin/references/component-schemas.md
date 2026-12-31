@@ -178,7 +178,7 @@ Supported events: Stop, SubagentStop, UserPromptSubmit, PreToolUse.
 ```json
 {
   "type": "command",
-  "command": "bash ${CODEX_PLUGIN_ROOT}/hooks/scripts/validate.sh",
+  "command": "bash ${PLUGIN_ROOT}/hooks/scripts/validate.sh",
   "timeout": 60
 }
 ```
@@ -205,7 +205,7 @@ Supported events: Stop, SubagentStop, UserPromptSubmit, PreToolUse.
       "hooks": [
         {
           "type": "command",
-          "command": "cat ${CODEX_PLUGIN_ROOT}/context/project-context.md",
+          "command": "cat ${PLUGIN_ROOT}/context/project-context.md",
           "timeout": 10
         }
       ]
@@ -241,7 +241,7 @@ Decisions: `approve`, `block`, `ask_user` (ask for confirmation).
   "mcpServers": {
     "my-server": {
       "command": "node",
-      "args": ["${CODEX_PLUGIN_ROOT}/servers/server.js"],
+      "args": ["${PLUGIN_ROOT}/servers/server.js"],
       "env": {
         "API_KEY": "${API_KEY}"
       }
@@ -283,7 +283,7 @@ Decisions: `approve`, `block`, `ask_user` (ask for confirmation).
 
 All MCP configs support `${VAR_NAME}` substitution:
 
-- `${CODEX_PLUGIN_ROOT}` — plugin directory (always use for portability)
+- `${PLUGIN_ROOT}` — plugin directory (always use for portability)
 - `${ANY_ENV_VAR}` — user environment variables
 
 Document all required environment variables in the plugin README.
@@ -333,7 +333,7 @@ Provide specific line numbers, severity ratings, and remediation suggestions.
 - `$ARGUMENTS` captures all arguments as a single string; `$1`, `$2`, `$3` capture positional arguments.
 - `@path` syntax includes file contents in the command context.
 - `!` backtick syntax executes bash inline for dynamic context (e.g., `` !`git diff --name-only` ``).
-- Use `${CODEX_PLUGIN_ROOT}` to reference plugin files portably.
+- Use `${PLUGIN_ROOT}` to reference plugin files portably.
 
 ### allowed-tools Patterns
 

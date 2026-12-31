@@ -1,0 +1,21 @@
+{
+  "basis": "REG-Q4: scaffolded apps require a metered Anthropic API key; local track only",
+  "canonical_name": "agent-sdk-dev",
+  "capability_id": "claude-agent-sdk-dev",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'agent-sdk-dev' version 1.0.1 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "I6b deciding location commands/new-sdk-app.md:100",
+  "paid_status": "UNCLEAR",
+  "payload_sha256": "1d34eae8c2b368cefd4736c23054833eb600bf29f1b6249cf0058cd5df9ac6ba",
+  "plugin": "agent-sdk-dev",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'agent-sdk-dev'",
+  "verified": false,
+  "version": "1.0.1"
+}

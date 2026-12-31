@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "libtv-cli",
+  "capability_id": "zcode-libtv-cli",
+  "domain": "winthos-games",
+  "homepage": "https://www.liblib.art/tv/zh",
+  "host": "ZCode",
+  "install": "Install 'libtv-cli' version 0.2.0 from the 'zcode-plugins-official' marketplace in ZCode, or from https://www.liblib.art/tv/zh. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "01f97dd36d168e64cecfe5c5198a84ece6d70f8ed2c3e8bfe4268773d8709c7a",
+  "plugin": "libtv-cli",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://www.liblib.art/tv/zh",
+  "verified": false,
+  "version": "0.2.0"
+}

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-agents-for-devsecops",
+  "capability_id": "cursor-aws-agents-for-devsecops",
+  "domain": "winthos-sec-defense",
+  "homepage": "https://docs.aws.amazon.com/devopsagent/latest/userguide/",
+  "host": "Cursor",
+  "install": "Install 'aws-agents-for-devsecops' version 1.2.1 from the 'cursor-public' marketplace in Cursor, or from https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "491a0a2b52c390e9f4cb07a043705b5b0ff9b74f80c60233f7edce1d7f62d2a8",
+  "plugin": "aws-agents-for-devsecops",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-agents-for-devsecops",
+  "verified": false,
+  "version": "1.2.1"
+}

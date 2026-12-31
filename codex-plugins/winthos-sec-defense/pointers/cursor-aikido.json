@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "Aikido",
+  "capability_id": "cursor-aikido",
+  "domain": "winthos-sec-defense",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'aikido-cursor-plugin' version 1.0.12 from the 'cursor-public' marketplace in Cursor. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "bae76461f99b879175e75908f68758f454fe732e5168d697c2c5b7d0b64ef1f4",
+  "plugin": "aikido-cursor-plugin",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Cursor marketplace 'cursor-public', plugin 'aikido-cursor-plugin'",
+  "verified": false,
+  "version": "1.0.12"
+}

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "google-workspace",
+  "capability_id": "claude-synced-skill-google-workspace",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'google-workspace' version google-workspace from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "3a6a139f1efd59f2f58582eba77cb83c52002d8fe212f0539dc65b2c1c27cc26",
+  "plugin": "google-workspace",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude (account-synced skill), 'google-workspace'",
+  "verified": false,
+  "version": "google-workspace"
+}

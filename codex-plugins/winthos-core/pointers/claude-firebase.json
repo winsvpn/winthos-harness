@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "firebase",
+  "capability_id": "claude-firebase",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'firebase' version 9555ab2ea7f8 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "df823cb868efd62db3e231e89ce8935a58d372dff90d24396ae004cb9a7b38cd",
+  "plugin": "firebase",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'firebase'",
+  "verified": false,
+  "version": "9555ab2ea7f8"
+}

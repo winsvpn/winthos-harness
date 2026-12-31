@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "github",
+  "capability_id": "claude-github",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'github' version 9555ab2ea7f8 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "9e883a64f6d7c16363802a99834794f42ae3eb890e12c694ffd64dfd7c70f615",
+  "plugin": "github",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'github'",
+  "verified": false,
+  "version": "9555ab2ea7f8"
+}

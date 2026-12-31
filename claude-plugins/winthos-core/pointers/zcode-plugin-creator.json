@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "plugin-creator",
+  "capability_id": "zcode-plugin-creator",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'plugin-creator' version 0.1.1 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "036ccf464641d1786684793cfc907dc378f3989e0fb82adb4a24001ce5a7726f",
+  "plugin": "plugin-creator",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'plugin-creator'",
+  "verified": false,
+  "version": "0.1.1"
+}

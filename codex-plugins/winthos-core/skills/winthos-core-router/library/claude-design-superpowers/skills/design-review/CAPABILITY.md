@@ -9,19 +9,19 @@ Router for design review sub-agents. Runs heuristic evaluation, accessibility au
 
 ## Maturity Detection
 
-Follow `${CODEX_PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
+Follow `${PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
 
 - **L0 (Greenfield):** Run UX Critic, A11y Auditor, Visual Quality Inspector, and Motion Reviewer (if motion present). No DS Compliance Checker — no DS to check against.
 - **L1 (DESIGN.md exists):** All L0 sub-agents plus DESIGN.md conformance checking within UX Critic and Visual Quality Inspector.
 - **L2 (DS exists):** All 5 sub-agents active. DS Compliance Checker runs manual governance checklist from `governance.md`.
-- **L3 (Enterprise DS):** All 5 sub-agents + DS Compliance Checker integrates DS lint via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`) for automated compliance data.
+- **L3 (Enterprise DS):** All 5 sub-agents + DS Compliance Checker integrates DS lint via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`) for automated compliance data.
 
 Always announce the detected level before running.
 
 ## Always Load
 
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/ux-heuristics.md` (L2 — evaluation framework and severity rubric)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/ux-heuristics.md` (L2 — evaluation framework and severity rubric)
 
 ## Multi-Sub-Agent Execution
 
@@ -99,9 +99,9 @@ _If none: "None"._
 
 ## Sub-Agent: Visual Quality Inspector
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md`; plus `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` when the artifact contains photography, illustration, or generated imagery (run its Imagery Review Checklist as part of the audit).
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md`; plus `${PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` when the artifact contains photography, illustration, or generated imagery (run its Imagery Review Checklist as part of the audit).
 
-**Optional L3 query:** `Grep pattern="align\|spacing\|visual" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on specific findings; `Grep pattern="<style name>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` when judging whether a screen's depth/shadow language matches its declared style family.
+**Optional L3 query:** `Grep pattern="align\|spacing\|visual" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for principle backing on specific findings; `Grep pattern="<style name>" path="${PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` when judging whether a screen's depth/shadow language matches its declared style family.
 
 ### Ask first
 
@@ -110,7 +110,7 @@ _If none: "None"._
 
 ### Workflow
 
-1. **Obtain the artifact**: If Figma link provided, fetch via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If screenshot, read via Read tool. If description only, note limited inspection capability.
+1. **Obtain the artifact**: If Figma link provided, fetch via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If screenshot, read via Read tool. If description only, note limited inspection capability.
 2. **Run the squint test**: Blur your view of the layout mentally. Is the primary hierarchy immediately apparent? Are there competing focal points?
 3. **Run the 3-second test**: After 3 seconds of viewing, can you identify: what this page is, what the primary action is, and where to start reading?
 4. **Run the grayscale test**: Does the design work without color? Is hierarchy expressed through size, weight, and position — not color alone?
@@ -122,7 +122,7 @@ _If none: "None"._
 7. **Visual rhythm**: Are repeated elements (cards, rows, list items) consistent in size and density?
 8. **Balance**: Is visual weight distributed intentionally? Flag heavy-one-side compositions unless intentional.
 9. **Anti-patterns check** from `visual-quality.md`: pseudo-alignment (off by 1–2px), inconsistent border radii, mixed icon stroke widths, orphan elements.
-10. **Font availability** (when DESIGN.md or a spec names typefaces): check each against `${CODEX_PLUGIN_ROOT}/skills/shared/font-availability.md` inventories. A font that is neither installed nor Figma-available is P2 ("design language names a font the environment cannot render") with the install source as the fix; P1 if it is the primary UI face of a shipping product.
+10. **Font availability** (when DESIGN.md or a spec names typefaces): check each against `${PLUGIN_ROOT}/skills/shared/font-availability.md` inventories. A font that is neither installed nor Figma-available is P2 ("design language names a font the environment cannot render") with the install source as the fix; P1 if it is the primary UI face of a shipping product.
 11. Assign severity to each finding using the P0–P3 rubric from `ux-heuristics.md`.
 
 ### Output format (per sub-agent, before aggregation)
@@ -143,7 +143,7 @@ _If none: "None"._
 
 **Load additionally:** None — `ux-heuristics.md` is already loaded.
 
-**Optional L3 query:** `Grep pattern="<specific concern keyword>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for cognitive or perceptual principle backing on specific findings.
+**Optional L3 query:** `Grep pattern="<specific concern keyword>" path="${PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for cognitive or perceptual principle backing on specific findings.
 
 ### Ask first
 
@@ -153,7 +153,7 @@ _If none: "None"._
 
 ### Workflow
 
-1. **Obtain the artifact**: Fetch via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`) or read from path.
+1. **Obtain the artifact**: Fetch via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`) or read from path.
 2. **Apply Nielsen's 10 heuristics** from `ux-heuristics.md` — evaluate each heuristic against the design:
    - H1 Visibility of system status
    - H2 Match between system and real world
@@ -189,9 +189,9 @@ _If none: "None"._
 
 ## Sub-Agent: A11y Auditor
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/accessibility.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/accessibility.md`
 
-**Optional L3 query:** `Grep pattern="form\|touch\|contrast" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for domain-specific accessibility anchors.
+**Optional L3 query:** `Grep pattern="form\|touch\|contrast" path="${PLUGIN_ROOT}/skills/shared/data/usability.csv"` for domain-specific accessibility anchors.
 
 ### Ask first
 
@@ -201,7 +201,7 @@ _If none: "None"._
 
 ### Workflow
 
-1. **Obtain the artifact**: Fetch via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`) or read from path.
+1. **Obtain the artifact**: Fetch via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`) or read from path.
 2. **Walk the WCAG 2.1 AA checklist** from `accessibility.md` grouped by principle:
    - **Perceivable**: Alt text for non-text content, captions, color not sole means of conveying info, contrast ratios (4.5:1 text, 3:1 UI, 7:1 enhanced for AAA).
    - **Operable**: Keyboard accessible (all actions reachable via keyboard), focus order logical, focus visible, no keyboard trap, skip links, touch target size (≥44×44px).
@@ -232,11 +232,11 @@ _If none: "None"._
 
 ## Sub-Agent: DS Compliance Checker
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/governance.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/governance.md`
 
 **Optional L3 query:** Not applicable — compliance is checked against DS governance rules, not CSVs.
 
-**L3 note:** At L3, this sub-agent reads DS lint results via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`) before running the manual checklist.
+**L3 note:** At L3, this sub-agent reads DS lint results via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`) before running the manual checklist.
 
 ### Ask first
 
@@ -247,7 +247,7 @@ _If none: "None"._
 
 **At L3 (Enterprise DS):**
 
-1. Read DS lint results via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If using PluginOS, call `run_operation("lint_styles", {scope: "page"})`, `run_operation("lint_detached", {scope: "page"})`, and `run_operation("lint_naming", {scope: "page"})`.
+1. Read DS lint results via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`). If using PluginOS, call `run_operation("lint_styles", {scope: "page"})`, `run_operation("lint_detached", {scope: "page"})`, and `run_operation("lint_naming", {scope: "page"})`.
    Parse the returned results for: `unbound_variables`, `detached_components`, `override_violations`, `naming_issues`.
 2. Supplement with the manual checklist below for any areas DS lint does not cover.
 
@@ -280,7 +280,7 @@ _If none: "None"._
 
 ## Sub-Agent: Motion Reviewer
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/motion.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/motion.md`
 
 **Optional L3 query:** Not applicable for motion review.
 
@@ -292,7 +292,7 @@ _If none: "None"._
 
 ### Workflow
 
-1. **Obtain the motion artifact**: Access Figma prototype via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`) if available, or parse motion specs from the design description.
+1. **Obtain the motion artifact**: Access Figma prototype via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`) if available, or parse motion specs from the design description.
 2. **Verify motion purpose** — each animation should serve one of the priority order from `motion.md`: feedback > continuity > spatial orientation > delight. Flag any animation that serves only delight with no functional purpose (P3 if subtle, P2 if distracting).
 3. **Measure timing** against standards from `motion.md`:
    - Micro-interactions (button feedback, toggle): 100ms

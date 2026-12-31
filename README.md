@@ -1,301 +1,234 @@
 # Winthos Harness
 
-One cross-IDE plugin family: capability routers, free local skills, and a
-merged conduct core. Version 0.2.130, build `4e3f4e3a`.
+Version: `0.2.138`
 
-## Install from the public marketplace
+Winthos Harness is a cross-IDE capability router, deterministic plugin/skill compiler, digest-bound installer, and pre-tool security gate. It separates read-only packaged data and upstream source payloads from writable engine workspaces and runtime state.
 
-Claude Code:
+## One product, four parts, two editions
 
+```mermaid
+flowchart TB
+  subgraph full["Full edition: private, for its owner"]
+    direction TB
+    subgraph public["Public edition: this page"]
+      direction LR
+      plugins["1. Plugins<br>tools, router, safety gate"]
+      own["2. Own skills<br>build, think, check, stay current"]
+    end
+    library["3. Library with finder<br>many skills of others, opened when one fits"]
+    rules["4. Personal rules<br>how the AI works for its owner"]
+  end
 ```
+
+| Part | What it does | Public edition | Full edition |
+|---|---|---|---|
+| **Plugins** | Give your AI app tools for many fields, a router that finds the right one, and a safety gate. | yes | yes |
+| **Own skills** | Texts that we wrote ourselves: make a product, solve a problem, think critically, audit in rounds, keep versions current. They come inside the plugins. | yes | yes |
+| **Library with finder** | Many free skills of other people on your own computer. The AI searches there and opens one only when it fits. | no | yes |
+| **Personal rules** | How the AI works for one person. That is why this edition is private. | no | yes |
+
+- The public edition works alone. Nothing in it waits for the other two parts.
+- **Few tokens:** your app lists only a handful of names. The router finds all the rest when a task needs it.
+
+## New here? Type one plain sentence
+
+After the [installation](#installation) you need no mode name and no special words (Codex needs one setting, see the end of this part). Say what you want to have, for example:
+
+- `Make me a game like Mario Kart.`
+- `Build the best booking app for my hair salon.`
+- `Invent the best business model in Asia.`
+
+The skill `product-maker` in the plugin `winthos-core` tells the AI how to work on such a wish:
+
+1. **It first asks how you want to go on.** It can take its own recommendations, guide you step by step, do something in between, or work from your own plan. It also asks how much AI power to use. Every question has a few choices with a short pro and con. `1A 2B` is enough as an answer, or "you decide".
+2. **It looks at the best.** The AI compares good products of the same kind: what people love, what they hate, and what is missing. It takes over ideas, never code, pictures, music, or names.
+3. **It adds your idea and new ones**, and keeps only those that pass a small test.
+4. **It builds in steps.** You can try something after each step. Before it spends money, publishes, or deletes something for good, it asks you.
+
+A question, a repair, or a small task goes straight to work without all this. The skill is a guide for the AI and not a guarantee: how well it works depends on your app and its model, so try each step yourself.
+
+**A problem instead of a product?** Just describe it: a choice, a conflict, a machine that keeps failing, too much to do, a plan that is late. Winthos tells the AI to use your facts, check the sums, look at more than one cause or option, and say how you see that the advice works. When quick advice did not help, or when a lot depends on the answer, the skill `problem-solver` adds ten thorough methods. They come from about 30 well-known books, such as "How to Solve It", "Getting to Yes" and "Toyota Production System". The methods are explained in our own words, and the skill names the books. It holds no text from them.
+
+**An idea, an argument, or two things that should work together?** The skill `critical-thinking` adds ten short methods for that: do two things clash when both are on, is it the right question, what happens after that, is a comparison good, do the reasons carry the claim, what would the other side say, why is an old rule there, how can an action go wrong, who pays for it, and when is it enough.
+
+**Something must be right?** Say for example `Audit this and keep going until nothing is left to fix.` The skill `agent-modes` tells the AI how: an auditor, best another model, writes down each finding with the exact code or setting that repairs it. The main AI proves which findings are true, repairs only those, tests, and gives the new version to a fresh auditor. It is clean when every true finding is repaired, the tests pass, and a fresh round finds nothing that counts. At a limit it stops and lists what is open. If you say only "audit this", it changes nothing and gives you the list. The same skill holds ultracode, teamwork, boost and swarm for apps that do not have them.
+
+**It should go fast?** Steps that do not need each other run at the same time: several tool calls at once, long jobs in the background, helpers for big separate parts. Only steps that build on each other, or change the same file or thing, go one after another. One AI leads, checks each result and tests the whole. This is the default. The skill `agent-modes` has the rules, also for how many helpers your computer can carry.
+
+**Old versions?** Say for example `Bring this project to the newest stable versions.` or `Is my graphics driver up to date?` The skill `stay-current` tells the AI how: look up the newest stable version live, name version and date, raise one step at a time with a test after each, and keep an older version only for a reason that it names. Before a driver, firmware or system update it makes a copy and a way back, and afterwards it checks that the new version really runs. This skill is not in the list of your app, to save tokens. The router of `winthos-core` finds it, or you begin with "Use stay-current:".
+
+**Ultracode is always on in your app?** Then you do not get it twice. Ultracode is a switch, not a multiplier. The skill tells the AI to work inside the mode that is already on, to run one round after the other, to count rounds and helpers once, and to start no second loop. It is a text and not a lock: other plugins with loops of their own can still add work.
+
+**Does it help?** We tried the texts on 2026-12-29 and 2026-12-30 with unseen questions. Other AI models wrote the questions, and a judge scored the answers without knowing which text was used:
+
+| Model | Without | With the [compact text](chat/winthos-chat.txt) | With the start lines of the plugin |
+|---|---:|---:|---:|
+| Small open model (Qwen3.8-Flash), 50 questions about everyday problems | 80 | 84 | not tested |
+| The same model, 50 questions with a hidden clash, health, law, money, small talk | 76 | 80 | 79 |
+| The same model, 80 new questions, 24 of them about versions and updates, with the text of `0.2.135` | 70 | 78 | not tested |
+| Claude Haiku 5.5, the 50 questions of the second row | 83 | 83 | not tested |
+
+So a small model gets a little better, and a good one hardly changes. In the first row the small model also made a serious mistake in 44 instead of 66 of 100 scores, in the third row in 69 instead of 97 of 160. After the third test six small wordings were made shorter. The differences are small, chance can move them by about 4 points, and one AI model gave the points. Take them as a hint and not as a proof. The skills `problem-solver` and `critical-thinking` did not score higher than a short text. They are for people who want a thorough way. The start lines have changed since that test: they got a part about versions (`0.2.135`) and one about easy reading (`0.2.138`).
+
+**In Codex** the AI sees only the names of skills unless you change one setting (checked with Codex `0.180.0`). This command shows it the descriptions too: `codex features disable omit_skill_descriptions`. Without it, begin your sentence with "Use product-maker:" or "Use problem-solver:". Other apps can also show the AI only the names when very many skills are installed. Then begin your sentence in the same way.
+
+**A few lines at the start of every conversation.** In Claude Code, Qoder, ZCode, MiniMax Code, Antigravity and Muse Code, the plugin `winthos-core` gives the AI about 310 words when a conversation begins: check facts and sums, question assumptions, notice clashes, use the newest stable versions, do independent steps at the same time, one loop for each goal. In Muse Code you allow that once with `muse plugins approve winthos-core`. Codex, Cursor and OpenCode do not get these lines. To switch them off everywhere:
+
+```sh
+mkdir -p ~/.agents/winthos/state/hooks && touch ~/.agents/winthos/state/hooks/start-text.off
+```
+
+Delete that file to have them again.
+
+## In a normal chat app: ChatGPT, Claude, Grok, Muse, Gemini
+
+A chat app cannot load plugins, so there is a compact version in the folder [`chat`](chat):
+
+| File | What it is |
+|---|---|
+| [`winthos-chat.txt`](chat/winthos-chat.txt) | **one text to paste once**, below 1,500 characters, so it fits free accounts too |
+| [`winthos-chat/SKILL.md`](chat/winthos-chat/SKILL.md) | **one skill file** with more detail, for apps that take skill files |
+
+| App | Where to put it (looked up on 2026-12-30) |
+|---|---|
+| **ChatGPT** | Settings, Personalization, Custom instructions. A project has instructions of its own, so paste the text there too. |
+| **Claude** | Settings, Your Claude, Instructions. The skill file: Customize, Skills, Add, Upload skill. |
+| **Grok** | Settings, Customize. A **Grok Bot** has no such field: write "Remember this for all our chats:" and paste the text. |
+| **Muse** | Assistant icon, Identity, Soul. Muse may rewrite that text later, so look again after some weeks. |
+| **Gemini** | Settings, Personal Intelligence, Instructions for Gemini. The skill file: Customize, Skills. |
+| **Other apps** | Any field for custom instructions, or the first message of a chat. |
+
+- **Check it once.** Save, open the field again, and look for the last line, "(End of Winthos)". When it is missing, the app cut the text.
+- **Paste one text, not two.** When you already have long instructions of your own there, two texts can contradict each other. Keep the one that you like better, or take over single lines.
+- The skill file opens only when a question fits. For every chat, use the pasted text.
+- Menus and limits change, and we did not try the field in every app.
+
+## Platform Support Matrix
+
+**The plugins** (skills, safety gate, check for secrets, start text):
+
+| System | State | Good to know |
+|---|---|---|
+| macOS 27 on Apple silicon (`arm64`) | Tested | Everything works here, also the control of the desktop. |
+| Ubuntu 24.04 (`x86_64` and `arm64`) | Tested | Without the control of the desktop, which is only for macOS. |
+| Windows 11 (`x64` and `arm64`), without WSL | Tested | It needs its own [way to install](#windows-11), else the safety gate does not run. There is no check before `git push`, no browser server and no control of the desktop on Windows. |
+| Intel Macs, other Linux systems, Windows 10 | Not tested | They may work. We did not try. |
+
+**The command line tools and the control of the desktop:**
+
+| Component | Supported Platforms | Notes |
+|---|---|---|
+| Core CLI, capability router, compiler, release & validation tools (`winthos-harness`, `winthos-scan`, `winthos-build`, `winthos-check`, `winthos-install`, `winthos-daily-sync`, `winthos-cache-prune`, `winthos-skills`) | macOS `arm64`, Linux `x86_64` and `arm64` | Made for **Python 3.11 to 3.15** (stdlib only). The programs themselves check only the lower limit, so with a newer Python they start, but that is not tested. Winthos is tested on macOS 27 and Ubuntu 24.04: the release page on GitHub says which of these tests the version you see there has passed. Intel Macs and other Linux systems are not tested. Windows is not supported here. |
+| Desktop Accessibility CUA (`winthos-computer-use-mcp`) & full local IDE wiring | **macOS arm64** | Uses macOS `AXUIElement` Accessibility APIs. Requires TCC Accessibility permission for the host app/terminal; adhoc-signed Mach-O binary (`xattr -dr com.apple.quarantine` if downloaded). Non-macOS hosts return explicit unsupported-platform errors for macOS-only CUA actions. |
+
+## Installation
+
+### Claude Code and Codex
+
+```sh
 claude plugin marketplace add winsvpn/winthos-harness
 claude plugin install winthos-core@winthos-oss --scope user
-```
 
-Codex:
-
-```
 codex plugin marketplace add winsvpn/winthos-harness
 codex plugin add winthos-core@winthos-oss
 ```
 
-Replace `winthos-core` with any plugin listed in the root marketplace manifests
-(`.claude-plugin/marketplace.json` for Claude Code,
-`.agents/plugins/marketplace.json` for Codex); plugin sources resolve into
-`claude-plugins/` and `codex-plugins/`.
+### Other apps
 
-Other hosts (Gemini CLI, Qoder, Grok, Cursor, Muse, mcode, Antigravity, ZCode,
-OpenCode, Continue, Copilot) install from the full-bundle release asset
-`winthos-harness-0.2.130-full.zip` on GitHub release `v0.2.130`, which carries
-the root `skills/`, all 9 `trees/oss/` host trees, and `gemini-extension.json`.
-The full distribution guide and local per-IDE install forms follow.
+The release page on GitHub has `winthos-harness-0.2.138-full.zip` and `SHA256SUMS`. The zip has one folder of plugins for each app below `trees/oss/`. Installing them in other apps than Claude Code and Codex is not tested for this release: follow the plugin documentation of that app.
 
----
+### Windows 11
 
-# Winthos Harness 0.2.130: production readme
+**Do not use the commands above on Windows.** They bring the hook files for macOS and Linux, and with them the safety gate does not run. The files for Windows lie beside them, with `.windows` in the name, and have to take their place first:
 
-Build `4e3f4e3a`. This document is the distribution-facing guide for
-installing and operating the Winthos Harness bundle. It adds no capability; it
-describes what ships, how to install it per IDE, and how it behaves.
+1. Install [Python](https://www.python.org/downloads/) 3.11 or newer and [Git](https://git-scm.com/downloads/win).
+2. Download the zip from the release page and unpack it into a new folder `winthos` in your user folder, for example `C:\Users\me\winthos`. Do not put it directly on the drive, such as `C:\winthos`: there every other account of this computer can change the files. A much longer name can be too long for Windows.
+3. Type this in a PowerShell window, not in one of an administrator:
 
-## What it is
+```powershell
+cd $HOME\winthos
+Get-ChildItem trees\oss -Recurse -Force -File -Filter *.windows.json | ForEach-Object { Copy-Item $_.FullName ($_.FullName -replace '\.windows\.json$', '.json') }
 
-Winthos Harness is one cross-IDE plugin family that merges a conduct core,
-capability routers, and free local skills so a supported IDE gets the same
-behavior without the user naming a skill. A router selects a capability; the
-conduct core governs conduct. Routing never grants permission.
+claude plugin marketplace add "$HOME\winthos\trees\oss\claude"
+claude plugin install winthos-core@winthos-oss --scope user
 
-Delivery surfaces (one build, two public faces):
-
-- **Public repository** `winsvpn/winthos-harness`, branch `main`: the
-  marketplace surface for Claude Code and Codex plus shared metadata.
-  - Root marketplace manifests `.claude-plugin/marketplace.json` (Claude Code)
-    and `.agents/plugins/marketplace.json` (Codex), name `winthos-oss`, with
-    plugin sources `./claude-plugins/<name>` and `./codex-plugins/<name>`. These
-    are what `claude/codex plugin marketplace add winsvpn/winthos-harness` reads.
-  - `claude-plugins/` and `codex-plugins/`: self-contained plugin dirs (each also
-    carries its own subfolder marketplace manifest).
-  - `catalog/`: `registry.public.json` (578 entries), `copy-list.public.json`
-    (269 entries), `paid-excluded.json` (71 excluded paid/account-gated entries).
-  - `CONDUCT_CORE.md`, `THIRD_PARTY_NOTICES.md`, `licenses/` (149 third-party
-    capabilities), `install/INSTALL_MATRIX.md`, `checksums/checksums.sha256`,
-    and the production docs (`README.md`, `PRODUCTION_README.md`, `SECURITY.md`,
-    `CHANGELOG.md`, `PUBLIC_RELEASE_NOTES.md`, `LICENSE`).
-- **Full-bundle release asset** `winthos-harness-0.2.130-full.zip`, attached to
-  GitHub release `v0.2.130`: the complete distributed allowlist. Adds the root
-  `skills/` (38 skill directories: Winthos routers, Winthos tool skills, 6
-  promoted Winthos-original `orig-*` skills, and copied free third-party skills;
-  the other 65 Winthos-original reimplementations ship as `winthos-orig-*`
-  directories under the router `library/` dirs, 71 total), `trees/oss/` for all
-  9 hosts (antigravity, claude, codex, cursor, mcode, muse, opencode, qoder,
-  zcode), `commands/`, `.qoder-plugin/`, and
-  `gemini-extension.json`. Hosts other than Claude Code and Codex install from
-  this asset. The conduct core is also delivered as the on-demand skill
-  `skills/winthos-conduct-core/SKILL.md`.
-
-The repository keeps the two marketplace subfolders plus the root marketplace
-manifests so the Claude directory archive-size validation passes (the full
-9-host tree exceeds the download limit). No capability is dropped: the full
-bundle is preserved byte-for-byte in the release asset and in git history.
-
-Internal-only artifacts (never shipped): `INTERNAL_REFERENCES.md`,
-`AUTHORING_CONTRACT.md`, `catalog/registry.json`, `catalog/final-copy-list.json`,
-`originals/`, `vendored/`, `receipts/`, and the build scripts.
-
-## Free-only policy
-
-- Only free, local, license-clean capabilities ship. The copy-list excludes any
-  metered, paid-plan, or account-gated backend.
-- 71 paid/account-gated capabilities are excluded (`catalog/paid-excluded.json`)
-  and ship nothing. Excluded Winthos wrappers (`winthos-open-seo`,
-  `winthos-mcp-gsc`, `winthos-courtlistener`) and paid sub-skills (`agentcore`,
-  `vercel-sandbox`) are absent.
-- The metered OpenAI image-generation script was removed from
-  `copilot-app-impeccable`; paid cloud pointers were removed from
-  `qoder-agent-browser`. Each modified Apache-2.0 file carries a section 4(b)
-  notice (see `LICENSE` and `THIRD_PARTY_NOTICES.md`).
-- Paid-gated capabilities are never auto-invoked. Tool search never calls a
-  paid or account-gated backend. If a task needs a gated backend, the router
-  reports the gate or routes to a free local alternative.
-- Third-party components keep their upstream licenses (see `licenses/` and
-  `THIRD_PARTY_NOTICES.md`). Winthos-original content is MIT (see `LICENSE`).
-
-## Install per IDE (verified native forms)
-
-Two routes. Claude Code and Codex install straight from the public repository
-(no download):
-
-```
-claude plugin marketplace add winsvpn/winthos-harness
-codex plugin marketplace add winsvpn/winthos-harness
+codex plugin marketplace add "$HOME\winthos\trees\oss\codex"
+codex plugin add winthos-core@winthos-oss
 ```
 
-Every other host installs from the full-bundle release asset: download
-`winthos-harness-0.2.130-full.zip` from GitHub release `v0.2.130`, extract it,
-and replace `<release>` below with the extracted directory (Claude Code and
-Codex may also use the extracted `trees/oss/claude` and `trees/oss/codex`).
-Commands below are the native forms observed during local install verification
-(2026-12-13/14). Registration is CLI-mediated where the host requires it; no
-installer binary ships. Back up any host config before editing it.
+Do step 2 and 3 again for each new version, and leave the folder where it is.
 
-Marketplace-based hosts (register the host tree as a local marketplace, then
-install each plugin listed in its marketplace manifest):
+### The check for secrets
 
-- **Claude Code**
-  - `claude plugin marketplace add <release>/trees/oss/claude --scope user`
-  - `claude plugin install <name>@winthos-oss --scope user` (for each plugin in
-    `.claude-plugin/marketplace.json`).
-- **Codex (OpenAI)**
-  - `codex plugin marketplace add <release>/trees/oss/codex`
-  - `codex plugin add <name>@winthos-oss` (for each plugin in
-    `.agents/plugins/marketplace.json`).
-- **ZCode**
-  - `zcode plugins marketplace add <release>/trees/oss/zcode`
-  - `zcode plugins install <name>@winthos-oss` (for each plugin in
-    `marketplace.json`).
+It needs the free program [gitleaks](https://github.com/gitleaks/gitleaks). Without it Winthos says that nothing was scanned.
 
-Local-path / local-dir hosts:
+| System | Command |
+|---|---|
+| macOS | `brew install gitleaks` |
+| Windows 11 | `winget install Gitleaks.Gitleaks` |
+| Ubuntu | take the file for your computer from the gitleaks release page |
 
-- **Qoder**: `qodercli plugins install <release> --scope user`
-  (release root `.qoder-plugin/plugin.json` declares `winthos-harness` 0.2.130
-  with `skills ./skills/` and `commands ./commands/`).
-- **Grok**: `grok plugin install <local portable dir> --trust`. No `portable/`
-  directory ships in the bundle; assemble one locally: create a directory,
-  copy the release root `skills/` (38 skill dirs) into it as `skills/`, and add
-  a `.grok-plugin/plugin.json` manifest (name `winthos-harness`, version
-  0.2.130, skills pointing at `./skills/`). Grok also accepts a
-  `.claude-plugin/plugin.json` manifest; any plugin dir's manifest (for example
-  `claude-plugins/winthos-core/.claude-plugin/plugin.json`) can serve as a
-  template.
-- **Gemini CLI**: `gemini extensions install <local portable dir>`. No
-  `portable/` directory ships in the bundle; assemble one locally: create a
-  directory, copy the release root `skills/` (38 skill dirs) into it as
-  `skills/`, and add a `gemini-extension.json` manifest (name `winthos-harness`,
-  version 0.2.130) referencing the skills. The installer asks trust questions;
-  answer them interactively.
-- **Muse**: `muse plugins install <release>/trees/oss/muse/<domain> --scope user`
-  (each emitted domain dir carries `.muse-plugin/plugin.json`).
-- **Copilot**: `copilot plugin install <local portable dir>`
-  (portable plugin: `plugin.json` + 38 skills; local-directory install).
-- **MiniMax Code (mcode)**: physical local plugin directory. mcode 0.8.7 has no
-  working marketplace and rejects a symlinked plugin root. Create a physical
-  `~/.mcode-data/plugins/` and copy the 14 emitted `trees/oss/mcode` packages
-  (`winthos-core-1..5` plus domains, each with `.minimax-plugin/plugin.json`).
-  `mcode plugin list` then reports them enabled.
-- **Antigravity**: `agy plugin install <release>/trees/oss/antigravity/<domain>`
-  per domain dir, then `agy plugin enable <name>` (installs land disabled).
-- **Cursor**: the bundle emits `trees/oss/cursor` with 10 plugin dirs (each
-  carries `.cursor-plugin/plugin.json`); `winthos-qa` also carries `.mcp.json`
-  for the local MCP launchers. Install form: plugin-dir install plus
-  `.mcp.json` merge (owner-run); the Cursor CLI plugin form is NOT_RUN (not
-  probed; see `install/INSTALL_MATRIX.md`). Local-verification note, specific
-  to the Grok-build Cursor on the verification machine: that `Cursor.app` was
-  a Grok build (3.34.14) whose `cursor agent` is the Grok TUI and shares the
-  Grok plugin registry, so the Grok portable install covered that Cursor slot
-  (verified with `cursor agent plugin list` during build verification). This registry sharing is a property of that Grok
-  build, not universal Cursor install guidance.
+### Command line tools
 
-Config-wired hosts (no native local plugin install):
+**You cannot install the command line tools from here yet, and you do not need them to use the plugins.** This release has no Python wheel. The public repository and the zip hold only the plugins, without `pyproject.toml` and without a Python package. The full source checkout is not public.
 
-- **OpenCode**: `opencode plugin add` accepts only an npm/Git specifier, not a
-  local path. Wire the global config instead: append `<release>/CONDUCT_CORE.md`
-  to the top-level `instructions` array, and append the 38 release skill folder
-  paths to `skills.paths`. Preserve existing entries.
-- **Continue**: wire `config.yaml` (skills/rules block) and materialize real
-  skill directories. Continue's loader filters symlinked skill dirs, so use
-  physical directories (or copies), not symlinks. Add the conduct core as an
-  always-apply rule and the skill folders under the Continue skills directory.
+The rest of this file up to "Security & License" is for maintainers who have the full source checkout. These commands work only at its root, where `pyproject.toml` is:
 
-Catalog-only hosts (no emitted tree this edition): Gemini CLI, Grok, Continue,
-Cline, Copilot. Gemini/Grok/Copilot install from a portable build of the root
-`skills/` plus a manifest as shown above. Cline is not installed (binary absent;
-its slot is covered by other hosts).
+```sh
+# pip
+python3 -m pip install .
 
-### OpenAI path note
+# pipx
+pipx install --python python3.15 .
 
-The ChatGPT-era plugin store is retired. There is no ChatGPT plugin upload path
-for this bundle. The OpenAI distribution path is the **Codex plugin
-marketplace** (`codex plugin marketplace add` + `codex plugin add`), using the
-emitted `trees/oss/codex` tree.
+# uv
+uv tool install --python 3.15 .
+```
 
-## Requirements per IDE
+All 8 console entry points are installed on `PATH`:
 
-- A working host CLI binary on PATH for CLI-mediated installs (claude, codex,
-  zcode, qodercli, grok, gemini, muse, agy, copilot, mcode). OpenCode and
-  Continue are config-wired (no plugin CLI required).
-- A valid host account / auth / quota for runtime model turns. Install and
-  registration can succeed while runtime is blocked by quota or auth (see
-  Troubleshooting).
-- Local tool manifests for the shipped MCP launchers. The only shipped
-  `.mcp.json` files are in claude/codex/cursor `winthos-qa`; they launch
-  `winthos-computer-use` (local Swift accessibility) and `playwright` from
-  locally installed tools. No paid or account-gated MCP server ships.
-- mcode requires a physical (non-symlink) plugin root.
-- Continue requires materialized (non-symlink) skill directories.
+- `winthos-harness`: Automatic capability routing, IDE/hook/MCP status, and session-pinned tool search (`auto | local | off`).
+- `winthos-skills`: Shared cross-IDE skill library sync, parity, and catalog lookup.
+- `winthos-scan`: Discovery of host capabilities and source plugin payloads. It only reads the host apps and writes its result into the engine workspace.
+- `winthos-build`: Deterministic Track A (`local`) and Track B (`oss`) plugin tree compiler.
+- `winthos-check`: Zero-write integrity verifier for generated trees and registries.
+- `winthos-install`: Compare-and-swap plan, install, rollback, and cache-prune wrapper. `plan` and `install` require a full source checkout with a passing `acceptance-report.json` and matching `tests/test_construction.py` (wheel workspaces support `rollback` and `prune-caches` only); `--track oss` additionally requires verified `A2-distribution` acceptance.
+- `winthos-daily-sync`: Cross-IDE daily sync, deterministic rebuild, and verification orchestrator.
+- `winthos-cache-prune`: Safe, digest-pinned stale plugin cache pruner with restore/purge.
 
-## Privacy
+## Read-Only Package Data vs. Writable Workspace State
 
-- **No telemetry.** The bundle collects nothing and reports nothing outward.
-- **No network calls by the bundle itself.** The bundle is text, skills, routers,
-  and local launchers. It does not phone home, fetch remote code, or contact a
-  Winthos server. Any network access is performed by the host IDE or by a tool
-  the user explicitly runs, under the host's own controls.
-- **Local-only execution.** Routers search a bundled local index; tool search is
-  session-pinned (auto | local | off) and never auto-invokes a paid backend.
-- The distributed edition is scrubbed of owner paths, owner identifiers,
-  memory-store names, workspace/session identifiers, example JWTs, and
-  credentials. Internal-only artifacts that reference the owner's live policy
-  and memory are excluded from the distributed allowlist.
-- The conduct core's privacy gates bind every routed capability: private memory
-  is never disclosed to unauthorized external services, and data is minimized
-  and sanitized before any external dispatch.
+This section is for maintainers too. Installed wheels keep package code and bundled defaults (`assets/`, `mcp/`, `authored/skills.json`, `shared-skills/`, `bin/`) strictly read-only inside `site-packages`. Commands never write into `site-packages`. The standalone wheel bundles 24 shared skills discoverable via `winthos-skills find`, while full Tier A `winthos-skills check` parity (11 skills) also requires the OSS plugin bundle (`winthos-security-scan`, `clarity-editor`, `agent-modes`, `product-maker`, `problem-solver`, `critical-thinking`) and any separately installed external ecosystem skills.
 
-## Conduct core summary
+- **Engine Workspace (`--engine-dir` / `WINTHOS_ENGINE_DIR`)**: Writable workspace where `winthos-scan`, `winthos-build`, `winthos-install`, and `winthos-daily-sync` initialize metadata and emit `out/` artifacts. When `--engine-dir` points to a fresh directory, a command that writes seeds the required scripts, assets, MCP declarations, and authored manifests there. `winthos-check` and the other read-only calls create nothing. Only when you start one with `python3 -m`, Python itself can store its bytecode beside the module.
+- **Runtime State (`--state-dir` / `WINTHOS_STATE_DIR`)**: Writable runtime state for settings, session catalogs, and ledgers. Resolution order: `--state-dir`, `WINTHOS_STATE_DIR`, `WINTHOS_HARNESS_STATE_DIR`, `$XDG_STATE_HOME/winthos`, then `~/.agents/winthos`.
 
-`CONDUCT_CORE.md` sets obligations, not mechanics. The host model's native
-harness governs tool-call syntax, reasoning, session plumbing, and its own
-mandatory safety rules; platform mandatory rules and truthfulness outrank the
-core. Highlights:
+Example external-CWD usage:
 
-- **Hard floor**: no fabricated tool calls/paths/results; complete code or exact
-  diffs; change only what the task requires; zero em/en/horizontal-bar dashes in
-  authored output.
-- **Authorization**: capability is never permission. Spending, publication,
-  disclosure to new recipients, destructive operations, and production/shared
-  state changes require approval. Paid-gated capabilities are never auto-invoked.
-- **Security**: offensive and live-action capabilities stay fail-closed without
-  an explicit per-run target and authorization (see `SECURITY.md`).
-- **Privacy**: private memory supplies facts, never permissions; never disclose
-  it to unauthorized services; minimize and sanitize before dispatch.
-- **Audit remediation**: every authorized audit includes exact proposed fixes;
-  audit-only requests stay read-only; checks are labeled PASSED/FAILED/NOT_RUN.
-- **Decisions and debate**: recommend one approach; consequential changes go
-  through a two-stage (regular then cold blind) review on locked bytes. Review
-  consensus is not deployment approval.
+```sh
+winthos-harness --state-dir "$HOME/.local/state/winthos" status
+winthos-scan --engine-dir "$PWD/ws-engine"
+winthos-build --engine-dir "$PWD/ws-engine"
+winthos-check --engine-dir "$PWD/ws-engine"
+```
 
-Hosts with a global instruction slot receive the core through that slot; hosts
-without one receive it as the on-demand skill `winthos-conduct-core`.
+## Release Pipeline & Owner Privacy Provisioning
 
-## Troubleshooting
+This section is for maintainers with the full source checkout.
 
-- **Conduct core seems absent**: in most hosts the core is an on-demand skill,
-  not always-apply. A first no-tools probe may report it not in context. Load
-  the `winthos-conduct-core` skill (read-only) and re-probe; it then quotes the
-  hard floor. OpenCode injects the core via `instructions` (always in context).
-- **Load proof (`orig-` naming)**: the `orig-*` skill names exist only in this
-  bundle. A successful load probe names `orig-*` skills (and may quote the
-  conduct core). Quoting the hard floor alone is not bundle-specific proof,
-  because that text can also arrive via a host policy; the `orig-*` names plus a
-  skill-load probe are the discriminator.
-- **Quota/auth blockers (runtime NOT_RUN)**: install/registration can succeed
-  while a runtime turn is blocked. Observed examples: Codex blocked by a ChatGPT
-  usage limit (quota reset); Gemini CLI `IneligibleTierError` (individuals tier
-  discontinued; migrate to Antigravity; enterprise account service-restricted);
-  Muse provider 503 / access-denied (resolved via enterprise/API-key auth, LOADED);
-  ZCode missing app provider bundle (resolved via an env provider override from
-  existing credentials). These are host account/quota issues, not bundle
-  defects. Registration and skill-load evidence are recorded separately from
-  runtime load.
-- **mcode PLUGIN_ROOT_SYMLINK**: the CLI rejects a symlinked plugin root. Use a
-  physical `~/.mcode-data/plugins/` directory (preserve any prior symlink as a
-  backup).
-- **Continue skills not loading**: the loader filters symlinked skill dirs.
-  Materialize real directories.
-- **Marketplace install fails for a local dir**: claude/codex/zcode install from
-  a marketplace. Register the host tree as a local marketplace first
-  (`... marketplace add <path>`), then install `<name>@winthos-oss`.
+Public OSS bundle builds (`01-winthos-skill-engine/release/`) enforce zero owner-identifier and zero local-path leakage. Private owner identifier patterns are never stored in source; instead, release scrubbing and residue checks load them from an untracked local JSON file pointed to by `WINTHOS_OWNER_IDENTIFIERS` (default `~/.winthos-release/owner-identifiers.json`, schema `winthos-owner-identifiers/1`). CI and automated tests supply synthetic identifier fixtures.
 
-## Support
+For release verification of a built bundle:
 
-Contact: winthosai@gmail.com.
+```sh
+WINTHOS_SCANCODE_RAW=/path/to/scancode-raw.json python3 -m winthos_harness.release.verify_release \
+  --root /path/to/build_root \
+  --engine-dir /path/to/build_root/engine \
+  --bundle-dir /path/to/build_root/bundle
+```
 
-## Status
+## Security & License
 
-Published with owner authorization on 2026-12-14 as the public GitHub repository
-`winsvpn/winthos-harness` (version 0.2.130, build `4e3f4e3a`). The
-marketplace manifests `claude-plugins/.claude-plugin/marketplace.json` and
-`codex-plugins/.agents/plugins/marketplace.json` register the Claude Code and
-Codex subfolders. The full 9-host bundle, root `skills/`, and
-`gemini-extension.json` ship in the release asset
-`winthos-harness-0.2.130-full.zip` (GitHub release `v0.2.130`). See
-`PUBLIC_RELEASE_NOTES.md` for the sanitized release summary.
+- Winthos-authored source code and assets are licensed under the **MIT License** (see `LICENSE`).
+- Third-party vendored skills and plugins retain their original licenses and attribution. Most are permissive; some content is under the share-alike license CC-BY-SA-4.0 (see `NOTICE` and generated `THIRD_PARTY_NOTICES.md` in OSS bundles).
+- See `SECURITY.md` for security reporting, trust boundaries, and hook/gate guarantees.

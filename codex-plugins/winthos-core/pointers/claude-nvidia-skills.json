@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 3",
+  "canonical_name": "nvidia-skills",
+  "capability_id": "claude-nvidia-skills",
+  "domain": "winthos-core",
+  "homepage": "https://build.nvidia.com/skills/",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'nvidia-skills' version 2.0.0 from Claude desktop (Cowork plugin), or from https://github.com/NVIDIA/skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "6a0117be6e75b1299fc8db25a01f309dbdbea881a221bbc5854de051a572eda6",
+  "plugin": "nvidia-skills",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/NVIDIA/skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/NVIDIA/skills",
+  "verified": false,
+  "version": "2.0.0"
+}

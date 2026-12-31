@@ -1,6 +1,6 @@
 ---
 name: winthos-bizops-router
-description: Proactively use without waiting to be named when a task involves CRM, product/GTM, startups, and operations. Routes on demand to 101 library capabilities and 2 shards for winthos-bizops.
+description: Proactively use without waiting to be named when a task involves CRM, product/GTM, startups, and operations. Routes on demand to 1 library capabilities and 1 shards for winthos-bizops.
 ---
 
 # Winthos domain router
@@ -10,9 +10,8 @@ Consult this router automatically whenever the user's task matches this domain, 
 ## Listed in this domain
 
 - winthos-superset
-- orig-product-management-prd-generation
-- orig-product-management-metrics-review
-- revenuecat
+- X-MCP-guide
+- paypal-routing
 
 ## Tool Search Modes
 
@@ -20,5 +19,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- 01: 55 (winthos-orig-product-management-ideation+)
-- 02: 46 (cursor-revenuecat-play-billing+)
+- 01: 1 (zcode-paypal+)

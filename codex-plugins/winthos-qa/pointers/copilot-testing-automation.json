@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "testing-automation",
+  "capability_id": "copilot-testing-automation",
+  "domain": "winthos-qa",
+  "homepage": null,
+  "host": "GitHub Copilot",
+  "install": "Install 'testing-automation' version 1.0.0 from the 'awesome-copilot' marketplace in GitHub Copilot, or from https://github.com/github/awesome-copilot. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "awesome-copilot",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "4695a88fa3c079646aab92e695d8ed20faa71643329c1dcfef087caeabcd73f9",
+  "plugin": "testing-automation",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/github/awesome-copilot",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/github/awesome-copilot",
+  "verified": false,
+  "version": "1.0.0"
+}

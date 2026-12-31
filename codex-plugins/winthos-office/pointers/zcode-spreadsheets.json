@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/xlsx/SKILL.md:7",
+  "canonical_name": "spreadsheets",
+  "capability_id": "zcode-spreadsheets",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'spreadsheets' version 0.2.10 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "441c312584300e11a0ead083a545c97b07ad2fe40a20a45d29eba55fd12ea738",
+  "plugin": "spreadsheets",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'spreadsheets'",
+  "verified": false,
+  "version": "0.2.10"
+}

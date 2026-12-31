@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "better-harness",
+  "capability_id": "qoder-better-harness",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Qoder",
+  "install": "Install 'better-harness' version 0.2.21 from the 'qoder-marketplace' marketplace in Qoder. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "qoder-marketplace",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "199c91e18f27aa49f8645bf4220979e8c78a77c6c6614b9e902170a454ead7c1",
+  "plugin": "better-harness",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Qoder marketplace 'qoder-marketplace', plugin 'better-harness'",
+  "verified": false,
+  "version": "0.2.21"
+}

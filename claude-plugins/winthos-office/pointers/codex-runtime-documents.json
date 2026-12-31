@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present; license blockers: 1",
+  "canonical_name": "documents",
+  "capability_id": "codex-runtime-documents",
+  "domain": "winthos-office",
+  "homepage": "https://openai.com/",
+  "host": "Codex (runtime plugins)",
+  "install": "Install 'documents' version 26.1130.10127 from the 'openai-primary-runtime' marketplace in Codex (runtime plugins), or from https://github.com/openai/openai. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-primary-runtime",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "8ac7676c9920f6e8d7192e25248be374fcdde0f57c49dd61d276a9aa097ea884",
+  "plugin": "documents",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/openai/openai",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/openai/openai",
+  "verified": false,
+  "version": "26.1130.10127"
+}

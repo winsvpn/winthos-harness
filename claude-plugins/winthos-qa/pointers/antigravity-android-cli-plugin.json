@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "android-cli-plugin",
+  "capability_id": "antigravity-android-cli-plugin",
+  "domain": "winthos-qa",
+  "homepage": null,
+  "host": "Antigravity",
+  "install": "Install 'android-cli-plugin' version 1.0.16625370 from Antigravity. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "c2fdb038c04063329f09f0eec1d16952bcc5cc33a4db6ed4a331bdce34a702bc",
+  "plugin": "android-cli-plugin",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Antigravity, 'android-cli-plugin'",
+  "verified": false,
+  "version": "1.0.16625370"
+}

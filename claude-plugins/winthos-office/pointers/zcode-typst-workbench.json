@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 3",
+  "canonical_name": "typst-workbench",
+  "capability_id": "zcode-typst-workbench",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'typst-workbench' version 0.2.0 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "25e49b7e456b0a36fb96b89d1e91c98193a4f2478e88fdcf273b75eca5fffe0f",
+  "plugin": "typst-workbench",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'typst-workbench'",
+  "verified": false,
+  "version": "0.2.0"
+}

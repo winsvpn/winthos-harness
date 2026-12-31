@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "snyk-secure-development",
+  "capability_id": "cursor-snyk-secure-development",
+  "domain": "winthos-sec-defense",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'snyk-secure-development' version 1.0.0 from the 'cursor-public' marketplace in Cursor. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "38898c9f9e6214ea5e11f0dda476eef3aa2c7f84d509e398f1cb8b734edb3849",
+  "plugin": "snyk-secure-development",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Cursor marketplace 'cursor-public', plugin 'snyk-secure-development'",
+  "verified": false,
+  "version": "1.0.0"
+}

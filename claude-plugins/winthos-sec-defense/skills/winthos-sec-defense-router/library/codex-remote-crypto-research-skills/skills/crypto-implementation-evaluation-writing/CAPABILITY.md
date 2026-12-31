@@ -21,9 +21,9 @@ A component benchmark, ideal-resource fixture or modeled cost is valid evidence 
 
 ## References by task
 
-- [Evaluation method](references/evaluation-method.md): result records, measurement semantics, evidence labels and final checks; read the relevant sections when these are uncertain.
-- [Argument and experiments](references/argument-and-experiments.md): substantial sections, comparison design and evidence gaps.
-- [Setup, phases and amortization](references/setup-phases-and-amortization.md): role topology, correlation consumption, proof-system setup and reuse.
-- [Evidence sources](references/evidence-sources.md): optional historical examples and their provenance; select entries rather than loading the corpus.
+- [Evaluation method](references/evaluation.md): result records, measurement semantics, evidence labels and final checks; read the relevant sections when these are uncertain.
+- [Argument and experiments](references/argument-and.md): substantial sections, comparison design and evidence gaps.
+- [Setup, phases and amortization](references/setup-phases.md): role topology, correlation consumption, proof-system setup and reuse.
+- [Evidence sources](references/evidence.md): optional historical examples and their provenance; select entries rather than loading the corpus.
 
 Match the deliverable: findings for a review, a scoped edit for revision, or a supported section for drafting. Preserve existing notation, wrapping and unrelated prose. Missing evidence calls for a narrower claim or a specific follow-up; run experiments or change code only when the user's task authorizes that work.

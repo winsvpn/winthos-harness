@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): SKILL.md:4",
+  "canonical_name": "pdf",
+  "capability_id": "claude-synced-skill-pdf",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'pdf' version pdf from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "I6b deciding location NONE (no dependency line found in the folder's text files):",
+  "paid_status": "FREE",
+  "payload_sha256": "c1b89444bd46f2d04e524551e0c04588143fbe10a19342d139a0de8db3035fdc",
+  "plugin": "pdf",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude (account-synced skill), 'pdf'",
+  "verified": false,
+  "version": "pdf"
+}

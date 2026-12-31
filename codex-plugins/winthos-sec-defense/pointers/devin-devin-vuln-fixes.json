@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "devin-vuln-fixes",
+  "capability_id": "devin-devin-vuln-fixes",
+  "domain": "winthos-sec-defense",
+  "homepage": null,
+  "host": "Devin CLI",
+  "install": "Install 'devin-vuln-fixes' version 1cdf1ae1e52896e2a5a30bab67886488a61bd951 from the 'github.com/CognitionAI/devin-marketplace' marketplace in Devin CLI. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "github.com/CognitionAI/devin-marketplace",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "4ac8a7fd580605c81e55194ee0ba4b9a258f8f53bf276ae7cb934ccc2b1cbaff",
+  "plugin": "devin-vuln-fixes",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Devin CLI marketplace 'github.com/CognitionAI/devin-marketplace', plugin 'devin-vuln-fixes'",
+  "verified": false,
+  "version": "1cdf1ae1e52896e2a5a30bab67886488a61bd951"
+}

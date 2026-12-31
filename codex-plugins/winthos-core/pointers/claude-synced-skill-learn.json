@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): SKILL.md:17",
+  "canonical_name": "learn",
+  "capability_id": "claude-synced-skill-learn",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'learn' version learn from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "I6b deciding location NONE (no dependency line found in the folder's text files):",
+  "paid_status": "FREE",
+  "payload_sha256": "3381b075886aae4d121ae331626fbe43bd9e860b9093e852aa9100410ef83e4e",
+  "plugin": "learn",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude (account-synced skill), 'learn'",
+  "verified": false,
+  "version": "learn"
+}

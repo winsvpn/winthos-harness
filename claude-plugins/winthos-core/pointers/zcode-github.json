@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "github",
+  "capability_id": "zcode-github",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'github' version 0.1.4 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "02ca0cb772c6e8763ad566537be18a4af08376f1fb8ba9b46f9ffcb6239ea3dd",
+  "plugin": "github",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'github'",
+  "verified": false,
+  "version": "0.1.4"
+}

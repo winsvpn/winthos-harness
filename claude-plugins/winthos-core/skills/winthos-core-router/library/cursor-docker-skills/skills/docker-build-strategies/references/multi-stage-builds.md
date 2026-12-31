@@ -1,3 +1,5 @@
+> Notice of modification (Winthos distribution, 2026-12-21): Modified from upstream Apache-2.0 source to replace local credential and SSH directory paths with placeholders. See MODIFICATIONS.md (Apache-2.0 section 4(b)).
+
 # Multi-Stage Build Patterns
 
 Multi-stage builds separate build-time toolchains from the runtime image. Every language has a common pattern.
@@ -60,8 +62,8 @@ Key points:
   ```dockerfile
   RUN --mount=type=ssh \
       --mount=type=cache,target=/go/pkg/mod \
-      mkdir -p -m 0700 /root/.ssh && \
-      ssh-keyscan -t ed25519 github.com >> /root/.ssh/known_hosts && \
+      mkdir -p -m 0700 <ROOT_SSH_DIR> && \
+      ssh-keyscan -t ed25519 github.com >> <ROOT_SSH_DIR>/known_hosts && \
       git config --global url."git@github.com:".insteadOf "https://github.com/" && \
       GOPRIVATE="github.com/your-org/*" go mod download
   ```

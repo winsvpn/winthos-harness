@@ -1,6 +1,6 @@
 ---
 name: winthos-qa-router
-description: Proactively use without waiting to be named for accessibility checks, mobile Android/iOS testing, and web performance. Do not start computer-use, desktop control, or Playwright until the user names the target and authorizes that run. Routes on demand to 192 library capabilities and 4 shards for winthos-qa.
+description: Proactively use without waiting to be named for accessibility checks, mobile Android/iOS testing, and web performance. Do not start computer-use, desktop control, or Playwright until the user names the target and authorizes that run. Routes on demand to 138 library capabilities and 3 shards for winthos-qa.
 ---
 
 # Winthos domain router
@@ -21,5 +21,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 - 01: 55 (winthos-wrapper-mobile-mcp+)
 - 02: 55 (copilot-accessibility-agents+)
-- 03: 55 (copilot-accessibility-agents+)
-- 04: 27 (cursor-browser-use+)
+- 03: 28 (copilot-accessibility-agents+)

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "setup-audit",
+  "capability_id": "claude-setup-audit",
+  "domain": "winthos-sec-defense",
+  "homepage": "https://github.com/senzelden/claude-setup-audit",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'setup-audit' version 0.10.0 from Claude desktop (Cowork plugin), or from https://github.com/senzelden/claude-setup-audit. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "b9c6fc5217948cc9118b1f466828119d08638335eeb461d5c428d33b40537b9c",
+  "plugin": "setup-audit",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/senzelden/claude-setup-audit",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/senzelden/claude-setup-audit",
+  "verified": false,
+  "version": "0.10.0"
+}

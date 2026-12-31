@@ -1,6 +1,6 @@
 ---
 name: winthos-core-router
-description: Proactively use without waiting to be named when a task involves web/mobile (Flutter, web), local-first science, architecture, and dev workflows. Routes on demand to 457 library capabilities and 9 shards for winthos-core.
+description: Proactively use without waiting to be named when a task involves web/mobile (Flutter), local-first science, architecture, updates, dev workflows. Routes on demand to 325 library capabilities and 6 shards for winthos-core.
 ---
 
 # Winthos domain router
@@ -9,12 +9,13 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 ## Listed in this domain
 
+- product-maker
+- problem-solver
+- critical-thinking
+- agent-modes
 - clarity-editor
 - winthos-security-scan
-- orig-product-design-frame
-- orig-product-design-scope
-- orig-product-design-probe
-- orig-product-design-bench
+- map-ncbi-taxonomy
 
 ## Tool Search Modes
 
@@ -22,12 +23,9 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- 01: 55 (winthos-orig-product-design-signal+)
-- 02: 55 (antigravity-gemini-api+)
-- 03: 55 (copilot-app-pr-stack+)
-- 04: 55 (cursor-cursor-team-kit+)
-- 05: 55 (cursor-nvidia-tao-toolkit+)
-- 06: 55 (cursor-nvidia-tao-toolkit+)
-- 07: 55 (mcode-mattpocock-skills+)
-- 08: 55 (zcode-aws-data-analytics+)
-- 09: 17 (zcode-mongodb+)
+- 01: 55 (winthos-stay-current+)
+- 02: 55 (antigravity-scientific-literature+)
+- 03: 55 (zcode-azure+)
+- 04: 55 (zcode-render+)
+- 05: 55 (upstream-scientific-agent-skills+)
+- 06: 50 (upstream-scientific-agent-skills+)

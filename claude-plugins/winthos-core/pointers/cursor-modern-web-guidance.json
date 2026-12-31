@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "modern-web-guidance",
+  "capability_id": "cursor-modern-web-guidance",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'modern-web-guidance' version 1dee00c2ae94d2e0c26d4a0c9fecb87c52bd82f9 from the 'cursor-public' marketplace in Cursor. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "efd7c1493373bb1cbcee68da595c79e99c98735e63c1b48e9a04f2d9bad09ad9",
+  "plugin": "modern-web-guidance",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Cursor marketplace 'cursor-public', plugin 'modern-web-guidance'",
+  "verified": false,
+  "version": "1dee00c2ae94d2e0c26d4a0c9fecb87c52bd82f9"
+}

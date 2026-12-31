@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "rust-mcp-development",
+  "capability_id": "copilot-rust-mcp-development",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "GitHub Copilot",
+  "install": "Install 'rust-mcp-development' version 1.0.0 from the 'awesome-copilot' marketplace in GitHub Copilot, or from https://github.com/github/awesome-copilot. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "awesome-copilot",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "5176c501a50324b42b2de58a4f58417156c5834bf34a3027065dd0b199ad0c6f",
+  "plugin": "rust-mcp-development",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/github/awesome-copilot",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/github/awesome-copilot",
+  "verified": false,
+  "version": "1.0.0"
+}

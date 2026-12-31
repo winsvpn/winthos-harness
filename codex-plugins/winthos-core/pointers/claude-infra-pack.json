@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "infra-pack",
+  "capability_id": "claude-infra-pack",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/spellwarden-ai/infra-pack",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'infra-pack' version 0.9.0 from Claude desktop (Cowork plugin), or from https://github.com/spellwarden-ai/infra-pack. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "0d01af453ad6d0e764be58a41e80d316270c80c8df82d808338c1d2734679c31",
+  "plugin": "infra-pack",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/spellwarden-ai/infra-pack",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/spellwarden-ai/infra-pack",
+  "verified": false,
+  "version": "0.9.0"
+}

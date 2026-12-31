@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "zcode-guide",
+  "capability_id": "zcode-zcode-guide",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'zcode-guide' version 0.3.0 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "f4308fdc83290f185437e845db9f8368f722bbba50c524829a3a49ca527a7017",
+  "plugin": "zcode-guide",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'zcode-guide'",
+  "verified": false,
+  "version": "0.3.0"
+}

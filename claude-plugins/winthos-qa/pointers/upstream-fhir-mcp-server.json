@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: Apache-2.0 (scancode confirmed); runtime is the pinned PyPI package, so no source is vendored",
+  "canonical_name": "fhir-mcp-server",
+  "capability_id": "upstream-fhir-mcp-server",
+  "domain": "winthos-qa",
+  "homepage": "https://github.com/wso2/fhir-mcp-server",
+  "host": "any MCP client (stdio)",
+  "install": "Install the exact pin as a tool: uv tool install fhir-mcp-server==0.11.0 (PyPI wheel sha256 a96e65d5a8962948fd4b68f2a997fdd0b2d797af51cd6dadc21eec8078526b6b) and run fhir-mcp-server --transport stdio with FHIR_SERVER_BASE_URL set to a test FHIR server and FHIR_SERVER_DISABLE_AUTHORIZATION=True only for public test servers.",
+  "marketplace": null,
+  "paid_detail": "INTAKE1: free; public HAPI FHIR test server or a local test FHIR server",
+  "paid_status": "FREE",
+  "payload_sha256": null,
+  "plugin": null,
+  "public_mode": "POINTER",
+  "repository": "https://github.com/wso2/fhir-mcp-server",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/wso2/fhir-mcp-server/tree/fbb3a74e2cb63eee0eaa50eebaf4887183b6e4a0",
+  "verified": false,
+  "version": "0.11.0"
+}

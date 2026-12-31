@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-agents",
+  "capability_id": "zcode-aws-agents",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/aws/agent-toolkit-for-aws",
+  "host": "ZCode",
+  "install": "Install 'aws-agents' version 1.0.0 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/aws/agent-toolkit-for-aws. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "6cae1408bb7ae69540bee9c15aaf187e1de2d65c56e84c9582403d61b8d68839",
+  "plugin": "aws-agents",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws",
+  "verified": false,
+  "version": "1.0.0"
+}

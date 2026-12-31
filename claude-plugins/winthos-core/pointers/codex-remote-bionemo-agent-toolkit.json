@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 14",
+  "canonical_name": "bionemo-agent-toolkit",
+  "capability_id": "codex-remote-bionemo-agent-toolkit",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit",
+  "host": "Codex",
+  "install": "Install 'bionemo-agent-toolkit' version 0.1.0 from the 'openai-curated-remote' marketplace in Codex, or from https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-curated-remote",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "45aa699442796282431522021df73daa51ee5fc8237278c812dc3b067795ef49",
+  "plugin": "bionemo-agent-toolkit",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit",
+  "verified": false,
+  "version": "0.1.0"
+}

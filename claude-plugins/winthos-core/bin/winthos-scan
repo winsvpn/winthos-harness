@@ -61,6 +61,106 @@ def _has_symlink_ancestor(path):
     return False
 
 
+def _accounts_all_listed():
+    """True when a full account listing shows every user and group this Linux host can know.
+
+    A network service can answer for one name and still leave it out of a full listing. Only
+    sources that list everything count. sssd is often configured but absent; without its socket
+    and its saved caches it cannot supply an account. Lookup errors go to the caller, which must
+    not trust the group.
+    """
+    import re
+
+    def present(path):
+        try:
+            os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        return True
+
+    try:
+        with open("/etc/nsswitch.conf", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except FileNotFoundError:
+        lines = []  # The C library then reads only the local files.
+    for line in lines:
+        database, _, sources = line.partition("#")[0].partition(":")
+        if database.strip() not in ("passwd", "group", "initgroups"):
+            continue
+        for source in re.sub(r"\[[^\]]*\]", " ", sources).split():
+            if source == "sss":
+                if any(present("/var/lib/sss/" + name) for name in ("pipes/nss", "mc/passwd", "mc/group", "mc/initgroups")):
+                    return False
+            elif source == "systemd":
+                if present("/run/systemd/userdb") and any(
+                        not name.startswith("io.systemd.") for name in os.listdir("/run/systemd/userdb")):
+                    return False
+            elif source not in ("files", "altfiles", "extrausers"):
+                return False
+    return True
+
+
+def _private_group_gid(euid, _cache={}):
+    """Return the gid of this Linux user's private group, or None when that is not proven.
+
+    Proven means: the user's primary group has the user's name, no other account has it as
+    primary group, no group entry with that gid has another member or a password, the account
+    listing is complete, and the gid is not remapped by a user namespace. The answer is kept
+    for the life of the process.
+    """
+    if euid not in _cache:
+        gid = None
+        try:
+            import grp
+            import pwd
+            me = pwd.getpwuid(euid)
+            users = pwd.getpwall()
+            groups = [group for group in grp.getgrall() if group.gr_gid == me.pw_gid]
+            with open("/proc/self/gid_map", encoding="ascii") as handle:
+                ranges = [[int(field) for field in line.split()] for line in handle]
+            if (
+                any(inner == outer and inner <= me.pw_gid < inner + size for inner, outer, size in ranges)
+                and any(user.pw_uid == euid and user.pw_name == me.pw_name for user in users)
+                and all(user.pw_uid == euid for user in users if user.pw_gid == me.pw_gid)
+                and groups
+                and all(
+                    group.gr_name == me.pw_name
+                    and set(group.gr_mem) <= {me.pw_name}
+                    and group.gr_passwd in ("", "x", "*", "!", "!*", "!!")
+                    for group in groups
+                )
+                and _accounts_all_listed()
+            ):
+                gid = me.pw_gid
+        except (ImportError, KeyError, OSError, ValueError):
+            gid = None
+        _cache[euid] = gid
+    return _cache[euid]
+
+
+def _unsafe_write_bits(st, where):
+    """True when the mode lets someone other than the caller or root write the object.
+
+    ``where`` is the open descriptor or the path that ``st`` describes. World write is never
+    safe. Group write is safe only on Linux, on the caller's own object, when its group is the
+    caller's private group (umask 002 is normal there) and the object has no ACL: with an ACL
+    the group bits are a mask and can hide write access for another named user. For root it is
+    never safe: a service that runs with group 0 is not root.
+    """
+    if st.st_mode & 0o002:
+        return True
+    if not st.st_mode & 0o020:
+        return False
+    if not sys.platform.startswith("linux") or not st.st_uid or st.st_uid != os.geteuid():
+        return True
+    if st.st_gid != _private_group_gid(st.st_uid):
+        return True
+    try:
+        return any(name.startswith("system.") and "acl" in name for name in os.listxattr(where))
+    except OSError:
+        return True
+
+
 def _has_writable_ancestor(path):
     cur = path
     while True:
@@ -73,7 +173,7 @@ def _has_writable_ancestor(path):
         if stat.S_ISDIR(st.st_mode) and not (st.st_mode & stat.S_ISVTX):
             if st.st_mode & 0o002:
                 return True
-            if (st.st_mode & 0o020) and not (
+            if _unsafe_write_bits(st, cur) and not (
                 sys.platform == "darwin"
                 and cur == pathlib.Path("/Applications")
                 and st.st_uid == 0
@@ -105,6 +205,232 @@ def _trusted_home():
         return None
     return pathlib.Path(os.path.abspath(os.fspath(home)))
 
+
+def _may_run(path):
+    return os.access(path, os.X_OK, follow_symlinks=False)
+
+
+def _find_program(tool):
+    return shutil.which(tool)
+
+
+# Windows. These take the place of the functions above, and only there: it has no owner numbers, no mode bits
+# and no folder handles. winthos_windows.py reads the access lists and ends a process with its children.
+
+# A name with one of these cannot be in a folder of Windows. "x:y" would be a hidden stream of x.
+_NT_IMPOSSIBLE_NAME = re.compile(r'[\x00-\x1f<>:"/\\|?*]')
+# Windows cuts the dot or space at the end off, and the other names are devices, with an extension too.
+_NT_CHANGED_NAME = re.compile(
+    r"(?i)[. ]\Z|\A(?:con|prn|aux|nul|conin\$|conout\$|(?:com|lpt)[0-9\u00b9\u00b2\u00b3]) *(?:\.|\Z)")
+
+
+# The answer to winthos-scan.cmd, and only to it, when its arguments did not arrive as they were written.
+_NT_CHANGED = 9
+_NT_WHY = " (not on PATH, below the current folder, changeable by other accounts, or its file in the tools folder does not fit)"
+
+
+def _nt_shared():
+    import importlib.util
+    path = pathlib.Path(__file__).absolute().with_name("winthos_windows.py")
+    spec = importlib.util.spec_from_file_location("winthos_windows", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _nt_chain(path):
+    """The path and the folders above it, inside the profile only up to the profile."""
+    path = pathlib.Path(os.path.abspath(path))
+    chain = [path, *path.parents]
+    try:
+        home = pathlib.Path.home()
+    except (RuntimeError, OSError):
+        return chain
+    return chain[:chain.index(home) + 1] if home in chain else chain
+
+
+def _nt_leads_elsewhere(st, every=True):
+    """True for a symbolic link or a junction. every: for all other reparse points too."""
+    return bool(st.st_file_attributes & 0x400) and (every or bool(st.st_reparse_tag & 0x20000000))
+
+
+def _nt_has_symlink_ancestor(path):
+    """The profile folder itself and what is above it, or the drive, are the choice of the administrator."""
+    for entry in _nt_chain(path)[:-1]:
+        try:
+            if _nt_leads_elsewhere(os.lstat(entry)):
+                return True
+        except (FileNotFoundError, NotADirectoryError):
+            continue
+        except OSError:
+            return True
+    return False
+
+
+def _nt_unsafe_write_bits(st, where):
+    return _WIN.unsafe(os.fspath(where))
+
+
+def _nt_unsafe_above(path, _seen={}):
+    """One answer for the life of the program: with 2,000 rule files the same few folders are asked about 7,000 times."""
+    if path not in _seen:
+        _seen[path] = _WIN.unsafe(path, above=True)
+    return _seen[path]
+
+
+def _nt_has_writable_ancestor(path):
+    """Nobody else may write into the folder itself, or, for a file, into its folder: a program loads the DLLs beside it.
+
+    In the folders further up a new entry of somebody else harms nothing, but nobody else may replace what is there.
+    """
+    chain = _nt_chain(path)
+    own = 1 if chain[0].is_dir() else 2
+    return any(_WIN.unsafe(os.fspath(entry)) for entry in chain[:own]) or any(_nt_unsafe_above(os.fspath(entry)) for entry in chain[own:])
+
+
+def _nt_may_run(path):
+    """Only .exe: cmd.exe starts a .cmd or .bat and reads the file names in its arguments as commands."""
+    return pathlib.PureWindowsPath(path).suffix.lower() == ".exe"
+
+
+def _nt_find_program(tool):
+    """shutil.which looks into the current folder first. Here only the full paths in PATH count."""
+    for folder in os.environ.get("PATH", "").split(";"):
+        folder = pathlib.PureWindowsPath(folder.strip().strip('"'))
+        candidate = os.path.join(str(folder), tool + ".exe")
+        if folder.is_absolute() and os.path.isfile(candidate):
+            return candidate
+    return None
+
+
+def _nt_open_checked(path, check):
+    """Open a file for reading, as bytes. `check` refuses a link on the way, before the opening and after it."""
+    check()
+    descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOINHERIT", 0))
+    try:
+        check()
+        if not os.path.samestat(os.fstat(descriptor), os.lstat(path)):
+            raise OSError("the file was exchanged while it was opened")
+    except BaseException:
+        os.close(descriptor)
+        raise
+    return descriptor
+
+
+def _nt_open_payload_nofollow(path):
+    raw = os.fsdecode(os.fspath(path))
+    if not raw or "\x00" in raw or any(
+        part in (".", "..") for part in raw.replace("\\", "/").split("/") if part
+    ):
+        raise OSError("payload path contains dot segments or is empty")
+
+    def check():
+        if _has_symlink_ancestor(pathlib.Path(os.path.abspath(raw))):
+            raise OSError("payload path leads over a link")
+
+    return _nt_open_checked(os.path.abspath(raw), check)
+
+
+def _nt_worktree_path(root, p):
+    """The entry of a git name in the work folder as (path, stat), or (None, None) when it is not there.
+
+    The long form of the path (\\\\?\\) keeps each name as it is: without it "nul" is a device, "a." is "a",
+    and more than 259 characters do not open.
+    """
+    names = p.split("/")
+    if any(_NT_IMPOSSIBLE_NAME.search(name) for name in names):
+        return None, None
+    path = os.fspath(root).rstrip("\\")
+    if not path.startswith("\\\\?\\"):
+        path = "\\\\?\\UNC" + path[1:] if path.startswith("\\\\") else "\\\\?\\" + path
+    st = None
+    for number, name in enumerate(names, 1):
+        path += "\\" + name
+        try:
+            st = os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return None, None
+        except OSError as exc:
+            raise RuntimeError(f"cannot inspect git path {p}: {exc}") from exc
+        if _nt_leads_elsewhere(st, every=False):
+            raise RuntimeError(f"git path is not a regular file: {p}" if number == len(names)
+                               else f"git path escapes repository root: {p}")
+    return path, st
+
+
+def _nt_open_worktree(root, p):
+    path, _ = _nt_worktree_path(root, p)
+    if path is None:
+        raise OSError("file is missing")
+    return _nt_open_checked(path, lambda: _nt_worktree_path(root, p))
+
+
+def _unreadable(path):
+    """Why this file, or something in this folder, cannot be read, or None. gitleaks passes over such a file and says clean."""
+    def fault(place, at_all):
+        try:
+            if os.name == "nt":  # only an open shows a lock of another program
+                os.close(os.open(place, os.O_RDONLY | os.O_BINARY | os.O_NOINHERIT))
+            elif not os.access(place, os.R_OK):  # an open would wait at a pipe
+                os.stat(place)
+                return f"cannot read {place}"
+        except OSError as exc:
+            # A file that went away while its folder was read is no gap, but one that the caller named and that is not there is.
+            return None if isinstance(exc, FileNotFoundError) and not at_all else f"cannot read {place}: {exc.strerror}"
+        return None
+
+    if not os.path.isdir(path):
+        return fault(path, True)
+    faults = []
+    for folder, _, names in os.walk(path, onerror=lambda exc: faults.append(f"cannot read {exc.filename}: {exc.strerror}")):
+        for name in names:
+            place = os.path.join(folder, name)
+            if not os.path.islink(place):
+                faults.append(fault(place, False))
+        found = next(filter(None, faults), None)
+        if found:
+            return found
+        faults.clear()
+    return next(filter(None, faults), None)
+
+
+def _nt_command_line():
+    import ctypes
+    function = ctypes.WinDLL("kernel32").GetCommandLineW
+    function.restype = ctypes.c_wchar_p
+    return function()
+
+
+def _nt_arguments_changed(line, mine):
+    """True when cmd.exe did not hand on what was written behind winthos-scan.cmd.
+
+    Outside quotes it takes & for the end of the command and drops ^, and everywhere it writes the value in the place of %NAME%.
+    line: the command line of cmd.exe. mine: that of this program, which ends with the arguments that arrived.
+    """
+    mine = mine.partition('winthos-scan"')[2].strip()
+    names = not mine.startswith(("l2 ", "l3 "))
+    # What a shell may write behind the command. A file can have the name "&", so not that one where names are given.
+    # The space is needed, because a branch can have the name "x>y" or "x&y".
+    rest = r'\s*"?\s*|\s*\).*|\s[0-9]?[<>|].*' + ("" if names else r"|\s&&?\s.*")
+    seen = [line[found.end():].lstrip() for found in re.finditer(r'(?i)(?<![^\\/"\s(&|@])winthos-scan(?:\.cmd)?"?(?=\s|"?\Z)', line)]
+    return bool(seen) and not any(text.startswith(mine) and re.fullmatch(rest, text[len(mine):], re.S)
+                                  for text in (seen[:1] if names else seen))  # a file can have the name "a&winthos-scan" too
+
+
+def _is_worktree_file(root, p):
+    if os.name != "nt":
+        return (root / p).is_file()
+    path, st = _nt_worktree_path(root, p)
+    return path is not None and stat.S_ISREG(st.st_mode)
+
+
+if os.name == "nt":
+    _WIN = _nt_shared()
+    _has_symlink_ancestor = _nt_has_symlink_ancestor
+    _unsafe_write_bits = _nt_unsafe_write_bits
+    _has_writable_ancestor = _nt_has_writable_ancestor
+    _may_run = _nt_may_run
+    _find_program = _nt_find_program
 
 HOME = _trusted_home()
 
@@ -179,6 +505,10 @@ def _open_payload_nofollow(path):
         os.close(descriptor)
 
 
+if os.name == "nt":
+    _open_payload_nofollow = _nt_open_payload_nofollow
+
+
 def _stream_file_sha256(path, max_bytes=None):
     fd = _open_payload_nofollow(path)
     try:
@@ -241,7 +571,7 @@ def _read_manifest(tool):
     if manifest.is_symlink():
         return None
     try:
-        if manifest.lstat().st_mode & 0o022 or _has_writable_ancestor(manifest):
+        if _unsafe_write_bits(manifest.lstat(), manifest) or _has_writable_ancestor(manifest):
             return None
         payload = json.loads(_read_regular_nofollow_text(manifest))
         if not isinstance(payload, dict):
@@ -255,13 +585,13 @@ def _read_manifest(tool):
             or _has_symlink_ancestor(binary)
             or _has_writable_ancestor(binary)
             or not binary.is_file()
-            or (binary.stat().st_mode & 0o022)
-            or not os.access(executable, os.X_OK, follow_symlinks=False)
+            or _unsafe_write_bits(binary.stat(), binary)
+            or not _may_run(executable)
         ):
             return None
         resolved_binary = binary.resolve(strict=True)
         cwd_resolved = _tool_workspace_root(pathlib.Path.cwd())
-        if cwd_resolved != pathlib.Path("/") and (
+        if cwd_resolved != pathlib.Path(cwd_resolved.anchor) and (
             resolved_binary == cwd_resolved or cwd_resolved in resolved_binary.parents
         ):
             return None
@@ -290,7 +620,7 @@ def _resolve_tool_path(tool):
     if os.path.lexists(mf):
         payload = _read_manifest(tool)
         return payload["executable"] if payload else None
-    found = shutil.which(tool)
+    found = _find_program(tool)
     if not found:
         return None
     cand = pathlib.Path(found)
@@ -304,11 +634,11 @@ def _resolve_tool_path(tool):
         return None
     if _has_symlink_ancestor(resolved.parent) or _has_writable_ancestor(resolved):
         return None
-    if cwd_resolved != pathlib.Path("/") and (
+    if cwd_resolved != pathlib.Path(cwd_resolved.anchor) and (
         resolved == cwd_resolved or cwd_resolved in resolved.parents
     ):
         return None
-    if not stat.S_ISREG(st.st_mode) or (st.st_mode & 0o022) or not os.access(resolved, os.X_OK, follow_symlinks=False):
+    if not stat.S_ISREG(st.st_mode) or _unsafe_write_bits(st, resolved) or not _may_run(resolved):
         return None
     # Execute the canonical path that was actually validated, not the PATH entry, which may be
     # a symlink. This removes a symlink hop between validation and execution.
@@ -374,37 +704,94 @@ def _git_executable():
 _git_executable.cache_clear = _GIT_EXEC_CACHE.clear
 
 
-def _git_read_command(executable, *arguments):
+# What "git lfs install" and "git lfs install --skip-smudge" write.
+_GIT_LFS_SETTINGS = {
+    "filter.lfs.clean": ("git-lfs clean -- %f",),
+    "filter.lfs.smudge": ("git-lfs smudge -- %f", "git-lfs smudge --skip -- %f"),
+    "filter.lfs.process": ("git-lfs filter-process", "git-lfs filter-process --skip"),
+    "filter.lfs.required": ("true", "false"),
+}
+# With these git starts no git-lfs and compares the bytes of the work folder as they are. The last
+# one is needed, because git stops when a required filter has no command.
+_GIT_LFS_OFF = (
+    "-c", "filter.lfs.clean=",
+    "-c", "filter.lfs.smudge=",
+    "-c", "filter.lfs.process=",
+    "-c", "filter.lfs.required=false",
+)
+
+
+# On Windows /dev/null is a folder of the drive that others may be able to make, and so is "nul" with a name behind it.
+# This program is a file, so nothing can be below it.
+_NO_HOOKS = os.path.abspath(__file__) if os.name == "nt" else "/dev/null"
+
+
+def _git_read_command(executable, *arguments, lfs_off=_GIT_LFS_OFF):
     return [
         executable,
         "--no-replace-objects",
         "--no-optional-locks",
         "-c",
         "core.fsmonitor=false",
+        "-c",
+        "core.hooksPath=" + _NO_HOOKS,  # git diff can write the index and then starts the hook post-index-change
+        *(("-c", "core.longpaths=true") if os.name == "nt" else ()),  # without it git leaves out what is deeper than 260 characters
+        *lfs_off,
         *arguments,
     ]
 
 
+def _hooks_off(executable, root, deadline=None):
+    """The options that switch off each hook that the settings name (git 2.54 and newer). core.hooksPath stops only hook files."""
+    command = _git_read_command(executable, "-C", str(root), "config", "--includes", "--null", "--name-only", "--get-regexp", r"^hook\..*\.command$")
+    code, out, err = run(command, 30) if deadline is None else run(command, 30, deadline)
+    if code == 1 and not out and not err:
+        return ()
+    *keys, end = out.split("\0")
+    # git reads "-c a=b" up to the first "=", and a name that is not UTF-8 cannot be given to it.
+    if code != 0 or end or not all(re.fullmatch(r"hook\.[^=\x00-\x1f\ud800-\udfff]*\.command", key) for key in keys):
+        raise RuntimeError("cannot switch off the hooks of the Git configuration")
+    return tuple(word for key in dict.fromkeys(keys) for word in ("-c", key.removesuffix("command") + "enabled=false"))
+
+
 def _reject_git_execution_filters(executable, root, deadline=None):
+    """Refuse every clean or process filter except git-lfs as "git lfs install" sets it up.
+
+    That one counts only in the settings of the user or the system, never in those of the
+    repository, and _git_read_command switches it off in every other call.
+    """
     command = _git_read_command(
-        executable, "-C", str(root), "config", "--includes", "--null",
-        "--get-regexp", r"^filter\..*\.(clean|process)$",
+        executable, "-C", str(root), "config", "--includes", "--show-scope", "--null",
+        "--get-regexp", r"^filter\.(.*\.(clean|process)|lfs\.(smudge|required))$", lfs_off=(),
     )
     code, out, err = run(command, 30) if deadline is None else run(command, 30, deadline)
     if code == 1 and not out and not err:
         return
     if code != 0:
         raise RuntimeError("cannot verify Git execution-filter configuration")
-    for record in out.split("\0"):
-        if not record:
-            continue
+    *records, end = out.split("\0")
+    if end or len(records) % 2:
+        raise RuntimeError("malformed Git execution-filter configuration")
+    starts_program = unknown = False
+    for scope, record in zip(records[::2], records[1::2]):
         key, separator, value = record.partition("\n")
-        if not separator or not re.fullmatch(r"filter\..*\.(clean|process)", key):
+        if not separator or not re.fullmatch(r"filter\.(.*\.(clean|process)|lfs\.(smudge|required))", key):
             raise RuntimeError("malformed Git execution-filter configuration")
         if value.strip():
-            raise RuntimeError(
-                "Git clean/process filters are unsupported during deterministic scanning"
-            )
+            starts_program |= key.endswith((".clean", ".process"))
+            unknown |= scope not in ("system", "global") or value not in _GIT_LFS_SETTINGS.get(key, ())
+    if starts_program and unknown:
+        raise RuntimeError(
+            "Git clean/process filters are unsupported during deterministic scanning"
+        )
+
+
+def _may_be_git_lfs_pointer(content):
+    """True when git-lfs could take this blob for a pointer, so that the real content is elsewhere.
+
+    It is the test that git-lfs makes first, so a text that only names git-lfs counts too.
+    """
+    return re.search(rb"git-media|hawser|git-lfs", content[:1024]) is not None
 
 
 def _decode_stream(data, codec, err_mode):
@@ -516,9 +903,87 @@ def _run_process(command, capture_output=False, text=False, encoding=None, error
         command, process.returncode, stdout, stderr)
 
 
+def _nt_run_process(command, capture_output=False, text=False, encoding=None, errors=None,
+                    timeout=None, discard_stdout=False):
+    """_run_process for Windows. A selector sees no pipes there, so a thread reads each one, with the same limits."""
+    import threading
+
+    deadline = None if timeout is None else time.monotonic() + timeout
+    codec, err_mode = encoding or "utf-8", errors or "strict"
+    buffers = {"stdout": bytearray() if capture_output and not discard_stdout else None,
+               "stderr": bytearray() if capture_output else None}
+    problems = []
+
+    def read(descriptor, buffer, limit, label):
+        try:
+            while chunk := os.read(descriptor, min(65536, limit - len(buffer) + 1)):
+                if len(buffer) + len(chunk) > limit:
+                    raise RuntimeError(f"subprocess {label} exceeds capture limit ({limit} bytes)")
+                buffer.extend(chunk)
+        except (OSError, RuntimeError) as exc:
+            problems.append(exc)
+
+    def captured():
+        found = [None if buffer is None else bytes(buffer) for buffer in buffers.values()]
+        return [_decode_stream(data, codec, err_mode) for data in found] if text or encoding or errors else found
+
+    process = _subprocess.Popen(
+        command,
+        stdin=_subprocess.DEVNULL,
+        stdout=(_subprocess.DEVNULL if discard_stdout else (_subprocess.PIPE if capture_output else None)),
+        stderr=_subprocess.PIPE if capture_output else None,
+        creationflags=getattr(_subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    readers = []
+    try:
+        for stream, label, limit in ((process.stdout, "stdout", MAX_STDOUT_BYTES), (process.stderr, "stderr", MAX_STDERR_BYTES)):
+            if stream is not None:
+                reader = threading.Thread(target=read, args=(stream.fileno(), buffers[label], limit, label), daemon=True)
+                readers.append((reader, stream))
+                reader.start()
+        # Short waits, so that Ctrl+C and a problem in the other thread are seen.
+        while True:
+            busy = [reader for reader, _ in readers if reader.is_alive()]
+            if problems:
+                raise problems[0]
+            if not busy and process.poll() is not None:
+                break
+            left = 0.1 if deadline is None else min(0.1, deadline - time.monotonic())
+            if left <= 0:
+                raise _subprocess.TimeoutExpired(command, timeout)
+            if busy:
+                busy[0].join(left)
+            else:
+                try:
+                    process.wait(timeout=left)
+                except _subprocess.TimeoutExpired:
+                    pass
+    except BaseException as exc:
+        try:
+            _WIN.stop_tree(process)
+        except (OSError, _subprocess.SubprocessError):
+            process.kill()
+        for reader, _ in readers:
+            reader.join(1)
+        try:
+            process.wait(timeout=1)
+        except _subprocess.TimeoutExpired:
+            pass
+        if isinstance(exc, _subprocess.TimeoutExpired):
+            stdout, stderr = captured()
+            raise _subprocess.TimeoutExpired(command, timeout, output=stdout, stderr=stderr) from None
+        raise
+    finally:
+        for reader, stream in readers:
+            if not reader.is_alive():  # closing under a reader would wait for it
+                stream.close()
+    stdout, stderr = captured()
+    return _subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
+
+
 class _SubprocessAdapter:
     TimeoutExpired = _subprocess.TimeoutExpired
-    run = staticmethod(_run_process)
+    run = staticmethod(_nt_run_process if os.name == "nt" else _run_process)
 
 
 # Keep the established injection seam while using group cleanup for real processes.
@@ -552,7 +1017,7 @@ def _safe_cli_target(path_value):
 def scan_gitleaks(paths, trusted_config, empty_ignore, timeout, deadline=None):
     exe = resolve("gitleaks")
     if not exe:
-        return ERROR, "gitleaks unavailable"
+        return ERROR, "gitleaks unavailable" + (_NT_WHY if os.name == "nt" else "")
     if (
         not _is_clean_nonroot_abs(trusted_config)
         or not _is_clean_nonroot_abs(empty_ignore)
@@ -561,8 +1026,8 @@ def scan_gitleaks(paths, trusted_config, empty_ignore, timeout, deadline=None):
         or not (trusted_config.is_file() and empty_ignore.is_file())
         or _has_writable_ancestor(trusted_config)
         or _has_writable_ancestor(empty_ignore)
-        or (trusted_config.stat().st_mode & 0o022)
-        or (empty_ignore.stat().st_mode & 0o022)
+        or _unsafe_write_bits(trusted_config.stat(), trusted_config)
+        or _unsafe_write_bits(empty_ignore.stat(), empty_ignore)
     ):
         return ERROR, "trusted config or empty ignore missing"
     targets = paths
@@ -571,6 +1036,11 @@ def scan_gitleaks(paths, trusted_config, empty_ignore, timeout, deadline=None):
         targets = [_ACTIVE_SCAN_DIR]
     statuses, notes = [], []
     for p in targets:
+        unreadable = _unreadable(p)
+        if unreadable:
+            statuses.append(ERROR)
+            notes.append(unreadable)
+            continue
         code, _, err = run([exe, "dir", "--config", str(trusted_config),
                             "--gitleaks-ignore-path", str(empty_ignore),
                             "--ignore-gitleaks-allow", "--redact=100", "--no-banner",
@@ -615,7 +1085,7 @@ def _lang_for_path(p):
     if direct:
         return direct
     try:
-        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
         fd = os.open(path, flags)
         try:
             if not stat.S_ISREG(os.fstat(fd).st_mode):
@@ -691,6 +1161,9 @@ def _safe_blob_filename(rel_path_bytes, suffix=""):
         or len(raw_name) > 255
     ):
         return f"blob{suffix}"
+    if os.name == "nt" and (_NT_IMPOSSIBLE_NAME.search(name) or _NT_CHANGED_NAME.search(name)
+                            or len(name.encode("utf-16-le")) > 240):  # the whole path must stay below 260 characters
+        return f"blob{suffix}"
     return name
 
 
@@ -706,8 +1179,11 @@ def verify_opengrep_rules(deadline=None):
     except RuntimeError as exc:
         return ERROR, str(exc)
     pin_path = RULES_DIR / "cpp" / "manifest.json"
+    # A symlink is refused before its own mode is read: Linux reports every symlink as 0777.
+    if pin_path.is_symlink():
+        return ERROR, "opengrep rules pin missing or unparseable"
     try:
-        if pin_path.lstat().st_mode & 0o022 or _has_writable_ancestor(pin_path):
+        if _unsafe_write_bits(pin_path.lstat(), pin_path) or _has_writable_ancestor(pin_path):
             return ERROR, "opengrep rules pin is writable by another user"
         pin = json.loads(_read_regular_nofollow_text(pin_path))
     except (OSError, ValueError):
@@ -779,7 +1255,7 @@ def verify_opengrep_rules(deadline=None):
         candidate = RULES_DIR.joinpath(*relative.split("/"))
         try:
             info = candidate.lstat()
-            if not stat.S_ISREG(info.st_mode) or info.st_mode & 0o022 or \
+            if not stat.S_ISREG(info.st_mode) or _unsafe_write_bits(info, candidate) or \
                     _has_symlink_ancestor(candidate) or \
                     _has_writable_ancestor(candidate) or \
                     not candidate.resolve(strict=True).is_relative_to(rules_root):
@@ -811,12 +1287,13 @@ def verify_opengrep_rules(deadline=None):
         if item[2:].lower().endswith((".yaml", ".yml")) and item[:2] != "H ":
             return ERROR, f"opengrep tracked rule has hidden index state: {item[2:]}"
     try:
+        hooks_off = _hooks_off(git_exe, RULES_DIR, deadline)
         _reject_git_execution_filters(git_exe, RULES_DIR, deadline)
     except RuntimeError as exc:
         return ERROR, str(exc)
     code, out, err = run(
         _git_read_command(
-            git_exe, "-C", str(RULES_DIR), "diff", "--name-only", "HEAD", "--",
+            git_exe, *hooks_off, "-C", str(RULES_DIR), "diff", "--name-only", "--ignore-submodules=dirty", "HEAD", "--",
             ":(icase)*.yaml", ":(icase)*.yml",
         ),
         30, deadline)
@@ -839,7 +1316,7 @@ def verify_opengrep_rules(deadline=None):
 def scan_opengrep(paths, timeout, deadline=None, batch_by_lang=False):
     exe = resolve("opengrep")
     if not exe:
-        return ERROR, "opengrep unavailable"
+        return ERROR, "opengrep unavailable" + (_NT_WHY if os.name == "nt" else "")
     if not _is_clean_nonroot_abs(RULES_DIR) or _has_symlink_ancestor(RULES_DIR):
         return ERROR, "opengrep rules directory cannot be a symlink or relative path"
     if not RULES_DIR.is_dir():
@@ -881,7 +1358,7 @@ def scan_opengrep(paths, timeout, deadline=None, batch_by_lang=False):
         if c.is_symlink():
             return ERROR, f"refusing symlinked opengrep rule subdir: {lang}"
         if c.is_dir():
-            if c.lstat().st_mode & 0o022 or _has_writable_ancestor(c):
+            if _unsafe_write_bits(c.lstat(), c) or _has_writable_ancestor(c):
                 return ERROR, f"opengrep rule directory is writable: {lang}"
             entries = list(c.rglob("*"))
             if any(entry.is_symlink() for entry in entries):
@@ -890,7 +1367,9 @@ def scan_opengrep(paths, timeout, deadline=None, batch_by_lang=False):
                 if (
                     rule_node.is_dir()
                     or rule_node.suffix.lower() in (".yaml", ".yml")
-                ) and (rule_node.lstat().st_mode & 0o022 or _has_writable_ancestor(rule_node)):
+                ) and (
+                    _unsafe_write_bits(rule_node.lstat(), rule_node) or _has_writable_ancestor(rule_node)
+                ):
                     return ERROR, f"opengrep rule or nested directory is writable: {lang}"
             files = [
                 entry for entry in entries
@@ -905,6 +1384,9 @@ def scan_opengrep(paths, timeout, deadline=None, batch_by_lang=False):
     finding_locations = []
     finding_count = 0
 
+    # Windows takes 32,767 characters for the whole command line.
+    argument_limit = 24000 if os.name == "nt" else 32768
+
     def work_items():
         if not batch_by_lang:
             for lang, path in path_langs:
@@ -915,7 +1397,7 @@ def scan_opengrep(paths, timeout, deadline=None, batch_by_lang=False):
             argument_bytes = 0
             for path in by_lang[lang]:
                 size = len(os.fsencode(_safe_cli_target(path))) + 1
-                if batch and (len(batch) >= 128 or argument_bytes + size > 32768):
+                if batch and (len(batch) >= 128 or argument_bytes + size > argument_limit):
                     yield lang, batch
                     batch = []
                     argument_bytes = 0
@@ -1083,14 +1565,29 @@ def _open_directory_nofollow(path):
         raise
 
 
+def _nt_name_batches(names, limit=24000):
+    """At most 200 names for one git call and no more than fits on a command line of Windows."""
+    batch, used = [], 0
+    for name in names:
+        size = len(_subprocess.list2cmdline([name]).encode("utf-16-le", "surrogatepass")) // 2 + 1
+        if batch and (len(batch) >= 200 or used + size > limit):
+            yield batch
+            batch, used = [], 0
+        batch.append(name)
+        used += size
+    if batch:
+        yield batch
+
+
 def git_paths(base, scan_dir=None, deadline=None):
     """Discover Git content; optionally bind committed/index blobs to separate scan files."""
     if base and base.startswith("-"):
         raise RuntimeError("git comparison base cannot start with '-'")
     committed, staged, worktree = set(), set(), set()
+    hooks_off = ()
 
     def git(args, root=None, nul=False, raw=False, literal_pathspecs=False):
-        cmd = _git_read_command(_git_executable())
+        cmd = _git_read_command(_git_executable(), *hooks_off)
         if literal_pathspecs:
             cmd.append("--literal-pathspecs")
         if root is not None:
@@ -1098,11 +1595,28 @@ def git_paths(base, scan_dir=None, deadline=None):
         code, out, err = run(cmd + args, 30) if deadline is None else run(cmd + args, 30, deadline)
         if code != 0:
             raise RuntimeError(f"git {args[0]} failed: {err[:120]}")
+        if os.name == "nt" and "--others" in args and err:  # git only warns about a folder that it cannot open, and leaves it out
+            raise RuntimeError(f"git {args[0]} is not complete: {err[:512]}")
         if raw:
             return out
         if nul:
             return [item for item in out.split("\0") if item]
         return out.splitlines()
+
+    def listed(options, names):
+        """What git lists for these names, in as many calls as needed."""
+        if os.name != "nt":
+            for idx in range(0, len(names), 200):
+                yield from git([*options, "--", *names[idx:idx + 200]], root, nul=True, literal_pathspecs=True)
+            return
+        # Git for Windows takes "x:y" for a drive and "\\" for "/", and a name that is not UTF-8 cannot be given to it at all.
+        odd = {name for name in names if re.search(r'["\\:\x00-\x1f\ud800-\udfff]', name)}
+        for batch in _nt_name_batches([name for name in names if name not in odd]):
+            yield from git([*options, "--", *batch], root, nul=True, literal_pathspecs=True)
+        if odd:
+            for entry in git(options, root, nul=True):
+                if entry.partition("\t")[2] in odd:
+                    yield entry
 
     roots = git(["rev-parse", "--show-toplevel"])
     if len(roots) != 1 or not roots[0]:
@@ -1110,6 +1624,7 @@ def git_paths(base, scan_dir=None, deadline=None):
     root = pathlib.Path(roots[0]).resolve()
     if not root.is_dir():
         raise RuntimeError("git repository root is unavailable")
+    hooks_off = _hooks_off(_git_executable(), root, deadline)
     _reject_git_execution_filters(_git_executable(), root, deadline)
     for entry in git(["ls-files", "-v", "-z"], root, nul=True):
         if len(entry) < 3 or entry[1] != " ":
@@ -1120,64 +1635,60 @@ def git_paths(base, scan_dir=None, deadline=None):
         mb = git(["merge-base", base, "HEAD"], root)
         if len(mb) != 1 or not mb[0]:
             raise RuntimeError("git merge-base did not resolve comparison history")
-        committed.update(git(["diff", "--name-only", "-z", "--diff-filter=ACMRT", f"{mb[0]}..HEAD"],
+        committed.update(git(["diff", "--name-only", "-z", "--diff-filter=ACMRT", "--no-renames", f"{mb[0]}..HEAD"],
                              root, nul=True))
-    staged.update(git(["diff", "--name-only", "-z", "--diff-filter=ACMRT", "--cached"],
+    staged.update(git(["diff", "--name-only", "-z", "--diff-filter=ACMRT", "--no-renames", "--cached"],
                       root, nul=True))
-    tracked_worktree = set(git(["diff", "--name-only", "-z", "--diff-filter=ACMRT"], root, nul=True))
+    # Without this option git runs "git status" in a submodule, with the filters of its settings.
+    tracked_worktree = set(git(["diff", "--name-only", "-z", "--diff-filter=ACMRT", "--ignore-submodules=dirty"],
+                               root, nul=True))
     untracked_worktree = set(git(["ls-files", "-z", "--others", "--exclude-standard"], root, nul=True))
 
+    blob_ids = {}  # Windows only: there a blob is read by its number, because git cannot be given each name
     head_gitlinks = set()
     committed_sizes = {}
-    committed_list = sorted(committed)
-    for idx in range(0, len(committed_list), 200):
-        entries = git(
-            ["ls-tree", "-r", "-l", "-z", "HEAD", "--", *committed_list[idx:idx + 200]],
-            root,
-            nul=True,
-            literal_pathspecs=True,
-        )
-        for entry in entries:
-            meta, sep, epath = entry.partition("\t")
-            if not sep:
-                continue
-            if meta.startswith("160000 "):
-                head_gitlinks.add(epath)
-            elif meta.startswith("120000 "):
-                raise RuntimeError(f"git path is not a regular file: {epath}")
-            else:
-                mparts = meta.split()
-                if len(mparts) >= 4 and mparts[3].isdigit():
-                    committed_sizes[epath] = int(mparts[3])
+    for entry in listed(["ls-tree", "-r", "-l", "-z", "HEAD"], sorted(committed)):
+        meta, sep, epath = entry.partition("\t")
+        if not sep:
+            continue
+        if meta.startswith("160000 "):
+            head_gitlinks.add(epath)
+        elif meta.startswith("120000 "):
+            raise RuntimeError(f"git path is not a regular file: {epath}")
+        else:
+            mparts = meta.split()
+            if len(mparts) >= 4 and mparts[3].isdigit():
+                committed_sizes[epath] = int(mparts[3])
+                if os.name == "nt":
+                    blob_ids["HEAD", epath] = mparts[2]
     committed -= head_gitlinks
 
     index_gitlinks = set()
     staged_sizes = {}
-    index_candidates = sorted(staged | tracked_worktree)
-    for idx in range(0, len(index_candidates), 200):
-        entries = git(
-            ["ls-files", "--cached", "--format=%(objectmode) %(objectsize)\t%(path)", "-z", "--", *index_candidates[idx:idx + 200]],
-            root,
-            nul=True,
-            literal_pathspecs=True,
-        )
-        for entry in entries:
-            meta, sep, epath = entry.partition("\t")
-            if not sep:
-                continue
-            if meta.startswith("160000 "):
-                index_gitlinks.add(epath)
-            elif meta.startswith("120000 ") and epath in staged:
-                raise RuntimeError(f"git path is not a regular file: {epath}")
-            else:
-                mparts = meta.split()
-                if len(mparts) >= 2 and mparts[1].isdigit():
-                    staged_sizes[epath] = int(mparts[1])
+    index_format = "--format=%(objectmode) %(objectsize)" + (" %(objectname)" if os.name == "nt" else "") + "\t%(path)"
+    for entry in listed(["ls-files", "--cached", index_format, "-z"], sorted(staged | tracked_worktree)):
+        meta, sep, epath = entry.partition("\t")
+        if not sep:
+            continue
+        if meta.startswith("160000 "):
+            index_gitlinks.add(epath)
+        elif meta.startswith("120000 ") and epath in staged:
+            raise RuntimeError(f"git path is not a regular file: {epath}")
+        else:
+            mparts = meta.split()
+            if len(mparts) >= 2 and mparts[1].isdigit():
+                staged_sizes[epath] = int(mparts[1])
+                if os.name == "nt":
+                    blob_ids[":0", epath] = mparts[2]
     staged -= index_gitlinks
-    tracked_worktree -= index_gitlinks
+    # An ordinary file in the place of a submodule folder is new content.
+    tracked_worktree -= {p for p in index_gitlinks if not _is_worktree_file(root, p)}
     worktree.update(tracked_worktree | untracked_worktree)
 
     for gpath in sorted(head_gitlinks | index_gitlinks):
+        if os.name == "nt":
+            _nt_worktree_path(root, gpath)  # refuses a link
+            continue
         gcandidate = root / gpath
         if gcandidate.is_symlink():
             raise RuntimeError(f"git path is not a regular file: {gpath}")
@@ -1191,6 +1702,20 @@ def git_paths(base, scan_dir=None, deadline=None):
         raw_parts = p.encode("utf-8", "surrogateescape").split(b"/")
         if not p or any(seg in (b"", b".", b"..") for seg in raw_parts):
             raise RuntimeError(f"git path escapes repository root: {p}")
+        blob_only = (
+            scan_dir is not None and p not in worktree
+            and (p in committed or p in staged)
+        )
+        if os.name == "nt":
+            found, found_stat = _nt_worktree_path(root, p)
+            if blob_only and (found is None or stat.S_ISDIR(found_stat.st_mode)):
+                continue
+            if found is None:
+                raise RuntimeError(f"cannot inspect git path {p}: file is missing")
+            if not stat.S_ISREG(found_stat.st_mode):
+                raise RuntimeError(f"git path is not a regular file: {p}")
+            regular[p] = found
+            continue
         cur = root
         for seg in raw_parts[:-1]:
             cur = cur / os.fsdecode(seg)
@@ -1199,10 +1724,6 @@ def git_paths(base, scan_dir=None, deadline=None):
         candidate = cur / os.fsdecode(raw_parts[-1])
         if candidate.is_symlink():
             raise RuntimeError(f"git path is not a regular file: {p}")
-        blob_only = (
-            scan_dir is not None and p not in worktree
-            and (p in committed or p in staged)
-        )
         if blob_only:
             if not candidate.exists() or candidate.is_dir():
                 continue
@@ -1239,16 +1760,17 @@ def git_paths(base, scan_dir=None, deadline=None):
         ("index", staged, ":0", staged_sizes),
     ):
         for p in sorted(discovered):
+            blob = blob_ids.get((revision, p), f"{revision}:{p}")
             known_bytes = size_map.get(p)
             if known_bytes is None:
-                size_lines = git(["cat-file", "-s", f"{revision}:{p}"], root)
+                size_lines = git(["cat-file", "-s", blob], root)
                 if len(size_lines) != 1 or not size_lines[0].strip().isdigit():
                     raise RuntimeError(f"cannot pre-size {label} blob {p}")
                 known_bytes = int(size_lines[0].strip())
             if known_bytes > MAX_BLOB_BYTES:
                 raise RuntimeError(f"{label} blob {p} exceeds size limit ({MAX_BLOB_BYTES} bytes)")
             check_snapshot_capacity(known_bytes)
-            content = git(["cat-file", "blob", f"{revision}:{p}"], root, raw=True)
+            content = git(["cat-file", "blob", blob], root, raw=True)
             raw_content = content.encode("utf-8", "surrogateescape")
             if len(raw_content) > MAX_BLOB_BYTES:
                 raise RuntimeError(f"{label} blob {p} exceeds size limit ({MAX_BLOB_BYTES} bytes)")
@@ -1267,12 +1789,14 @@ def git_paths(base, scan_dir=None, deadline=None):
                 raise RuntimeError(f"cannot materialize {label} blob {p}: {exc}") from exc
             units.append(str(target))
             snapshot_bytes += len(raw_content)
+            if p in regular and _may_be_git_lfs_pointer(raw_content):
+                worktree.add(p)  # Git may call the file unchanged, and the blob does not hold its content.
     if worktree:
         dir_flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
         file_flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-        dst_flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+        dst_flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
         try:
-            root_fd = _open_directory_nofollow(root)
+            root_fd = _open_directory_nofollow(root) if os.name != "nt" else None  # Windows opens no folder
         except OSError as exc:
             raise RuntimeError(f"cannot open repository root: {exc}") from exc
         try:
@@ -1284,12 +1808,15 @@ def git_paths(base, scan_dir=None, deadline=None):
                 cur_fd = root_fd
                 src_fd = -1
                 try:
-                    for seg in raw_parts[:-1]:
-                        next_fd = os.open(seg, dir_flags, dir_fd=cur_fd)
-                        if cur_fd != root_fd:
-                            os.close(cur_fd)
-                        cur_fd = next_fd
-                    src_fd = os.open(raw_parts[-1], file_flags, dir_fd=cur_fd)
+                    if os.name == "nt":
+                        src_fd = _nt_open_worktree(root, p)
+                    else:
+                        for seg in raw_parts[:-1]:
+                            next_fd = os.open(seg, dir_flags, dir_fd=cur_fd)
+                            if cur_fd != root_fd:
+                                os.close(cur_fd)
+                            cur_fd = next_fd
+                        src_fd = os.open(raw_parts[-1], file_flags, dir_fd=cur_fd)
                     st = os.fstat(src_fd)
                     if not stat.S_ISREG(st.st_mode):
                         raise RuntimeError(f"git path is not a regular file: {p}")
@@ -1312,7 +1839,8 @@ def git_paths(base, scan_dir=None, deadline=None):
                         raise
                     total = 0
                     with dst_stream:
-                        os.fchmod(dst_stream.fileno(), 0o600)
+                        if os.name != "nt":
+                            os.fchmod(dst_stream.fileno(), 0o600)
                         while True:
                             chunk = os.read(src_fd, 65536)
                             if not chunk:
@@ -1336,7 +1864,8 @@ def git_paths(base, scan_dir=None, deadline=None):
                     if cur_fd != root_fd:
                         os.close(cur_fd)
         finally:
-            os.close(root_fd)
+            if root_fd is not None:
+                os.close(root_fd)
     return units
 
 
@@ -1347,6 +1876,16 @@ class _ScanArgumentParser(argparse.ArgumentParser):
 
 
 def main():
+    if os.name == "nt" and _nt_arguments_changed(os.environ.pop("WINTHOS_SCAN_LINE", ""), _nt_command_line()):
+        return _NT_CHANGED
+    # Group write off, whatever the login default is. A stricter umask stays.
+    os.umask(os.umask(0o077) | 0o022)
+    # In a partial clone git fetches a missing blob by itself, with the program that the repository names for it.
+    # Windows does not hand on a variable without a value, and then git would allow each protocol. No protocol has the name ":".
+    os.environ["GIT_ALLOW_PROTOCOL"] = ":" if os.name == "nt" else ""
+    if os.name == "nt":
+        os.environ["NoDefaultCurrentDirectoryInExePath"] = "1"  # for the programs that git and the scanners start
+        sys.stdout.reconfigure(errors="backslashreplace")  # a name that the code page of the screen does not have
     ap = _ScanArgumentParser(prog="winthos-scan")
     ap.add_argument("tier", choices=["l1", "l2", "l3", "deep"])
     ap.add_argument("paths", nargs="*")
@@ -1355,7 +1894,9 @@ def main():
     ap.add_argument("--config", type=pathlib.Path)
     ap.add_argument("--empty-ignore", type=pathlib.Path)
     ap.add_argument("--json", action="store_true")
-    args = ap.parse_args()
+    # Older argparse (seen on 3.11.x and 3.12.3) gives "paths" its empty match as soon as "tier" is read,
+    # so "l1 --config FILE PATH" is refused as an unrecognized argument. 3.14 parses it.
+    args = ap.parse_args() if sys.version_info >= (3, 14) else ap.parse_intermixed_args()
 
     if args.tier == "deep":
         print("winthos-scan deep: cross-file semantic review runs IN SESSION on the session's "
@@ -1365,13 +1906,26 @@ def main():
 
     global _ACTIVE_SCAN_DIR
     if args.tier in ("l2", "l3"):
-        with tempfile.TemporaryDirectory(prefix="winthos-scan-") as scan_dir:
+        # Windows deletes no file that a scanner or a virus scanner still holds open.
+        with tempfile.TemporaryDirectory(prefix="winthos-scan-", ignore_cleanup_errors=os.name == "nt") as scan_dir:
+            if os.name == "nt" and _WIN.unsafe(scan_dir):  # an older Python makes the folder with the rights of the one above it
+                print(f"winthos-scan: ERROR other accounts could change the copies of the scanned files in {tempfile.gettempdir()}, "
+                      "set TEMP to a folder in your profile", file=sys.stderr)
+                return ERROR
             scan_path = pathlib.Path(scan_dir)
             _ACTIVE_SCAN_DIR = scan_path
             try:
-                return _main(args, scan_path)
+                result = _main(args, scan_path)
             finally:
                 _ACTIVE_SCAN_DIR = None
+        for _ in range(20 if os.name == "nt" else 0):
+            if not os.path.lexists(scan_dir):
+                break
+            time.sleep(0.1)
+            shutil.rmtree(scan_dir, ignore_errors=True)
+        if os.name == "nt" and os.path.lexists(scan_dir):
+            print(f"winthos-scan: please delete {scan_dir}, copies of the scanned files are left there", file=sys.stderr)
+        return result
     return _main(args, None)
 
 
@@ -1464,7 +2018,130 @@ def _main(args, scan_dir):
     return result
 
 
+def _trusted_python_311_candidate(raw):
+    if not raw:
+        return None
+    text = os.fspath(raw).strip()
+    if not text or not os.path.isabs(text):
+        return None
+    parts = [seg for seg in text.replace("\\", "/").split("/") if seg]
+    if any(seg in (".", "..") for seg in parts):
+        return None
+    euid = os.geteuid()
+
+    def _safe_dir_chain(dir_path):
+        cur = os.path.abspath(dir_path)
+        while True:
+            try:
+                st = os.stat(cur)
+            except OSError:
+                return False
+            if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0, euid):
+                return False
+            if _unsafe_write_bits(st, cur) and not (
+                sys.platform == "darwin"
+                and cur == "/Applications"
+                and st.st_uid == 0
+                and st.st_gid == 80
+                and not st.st_mode & 0o002
+            ):
+                return False
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                return True
+            cur = parent
+
+    if not _safe_dir_chain(os.path.dirname(text)):
+        return None
+    try:
+        cand_lst = os.lstat(text)
+    except OSError:
+        return None
+    # Linux gives every symlink mode 0777 and ignores it. The checked folder protects the link.
+    linux_link = sys.platform.startswith("linux") and stat.S_ISLNK(cand_lst.st_mode)
+    if cand_lst.st_uid not in (0, euid) or (not linux_link and _unsafe_write_bits(cand_lst, text)):
+        return None
+    real = os.path.realpath(text)
+    if not _safe_dir_chain(os.path.dirname(real)):
+        return None
+    try:
+        real_st = os.stat(real)
+    except OSError:
+        return None
+    if (
+        not stat.S_ISREG(real_st.st_mode)
+        or real_st.st_uid not in (0, euid)
+        or _unsafe_write_bits(real_st, real)
+        or not os.access(real, os.X_OK)
+    ):
+        return None
+    try:
+        probe = _subprocess.run(
+            [text, "-I", "-B", "-S", "-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"],
+            stdout=_subprocess.DEVNULL,
+            stderr=_subprocess.DEVNULL,
+            timeout=5,
+        )
+    except (OSError, _subprocess.SubprocessError):
+        return None
+    return text if probe.returncode == 0 else None
+
+
+def _ensure_python_311():
+    if sys.version_info >= (3, 11):
+        return
+    if os.name == "nt":
+        print("winthos-scan: ERROR Python 3.11 or newer is required, winthos-scan.cmd looks for one", file=sys.stderr)
+        raise SystemExit(2)
+    if os.environ.get("_WINTHOS_PY_REEXEC") == "1":
+        print(
+            f"winthos-scan: ERROR Python >= 3.11 required (running {sys.version.split()[0]})",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    override = os.environ.get("WINTHOS_PYTHON", "").strip()
+    if override:
+        chosen = _trusted_python_311_candidate(override)
+        if not chosen:
+            print(
+                f"winthos-scan: ERROR untrusted or unsupported WINTHOS_PYTHON (< 3.11): {override}",
+                file=sys.stderr,
+            )
+            raise SystemExit(2)
+    else:
+        candidates = []
+        for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+            found = shutil.which(name)
+            if found:
+                candidates.append(found)
+        for prefix in ("/opt/homebrew/bin", "/usr/local/bin"):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(prefix, name))
+        home_raw = os.environ.get("HOME", "").strip()
+        if home_raw and os.path.isabs(home_raw):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(home_raw, ".homebrew", "Homebrew", "bin", name))
+        chosen = None
+        seen = set()
+        for raw in candidates:
+            if raw in seen:
+                continue
+            seen.add(raw)
+            chosen = _trusted_python_311_candidate(raw)
+            if chosen:
+                break
+    if not chosen:
+        print(
+            f"winthos-scan: ERROR Python >= 3.11 not found (current {sys.version.split()[0]}; set WINTHOS_PYTHON)",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
+    os.environ["_WINTHOS_PY_REEXEC"] = "1"
+    os.execv(chosen, [chosen, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+
+
 if __name__ == "__main__":
+    _ensure_python_311()
     signal.signal(signal.SIGTERM, _cancel_scan)
     try:
         sys.exit(main())

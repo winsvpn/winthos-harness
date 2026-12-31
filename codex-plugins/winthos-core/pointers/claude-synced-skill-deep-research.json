@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "deep-research",
+  "capability_id": "claude-synced-skill-deep-research",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'deep-research' version deep-research from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "d6943c7fd642f749eab7399c07f1f2fe4272fed33cf34bd7219bfaad1c3ea89f",
+  "plugin": "deep-research",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude (account-synced skill), 'deep-research'",
+  "verified": false,
+  "version": "deep-research"
+}

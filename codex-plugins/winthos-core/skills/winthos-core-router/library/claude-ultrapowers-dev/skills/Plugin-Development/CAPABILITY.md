@@ -231,7 +231,7 @@ Two variables available inside plugin files:
 
 | Variable | Purpose |
 |----------|---------|
-| `${CODEX_PLUGIN_ROOT}` | Absolute path to plugin install directory (wiped on update) |
+| `${PLUGIN_ROOT}` | Absolute path to plugin install directory (wiped on update) |
 | `${CLAUDE_PLUGIN_DATA}` | Persistent directory for state across updates |
 
 Use `CLAUDE_PLUGIN_DATA` for anything that must survive updates (caches, user config). Use `CLAUDE_PLUGIN_ROOT` for referencing bundled scripts and assets.
@@ -248,7 +248,7 @@ exit /b
 CMDBLOCK
 
 # Unix shell runs from here
-"${CODEX_PLUGIN_ROOT}/hooks/my-hook.sh"
+"${PLUGIN_ROOT}/hooks/my-hook.sh"
 ```
 
 Windows CMD sees `:` as a label and runs the batch block. Unix bash sees it as a no-op heredoc and skips to the shell command. Point `hooks.json` to the `.cmd` file, not the `.sh` file.
@@ -261,5 +261,5 @@ Windows CMD sees `:` as a label and runs the batch block. Unix bash sees it as a
 | Missing `description` in SKILL.md frontmatter | Add `description:` field — it controls auto-activation |
 | Not bumping version | Users won't get updates due to caching |
 | `description` at root of marketplace.json | Use `metadata.description` instead |
-| Hardcoded paths in hooks | Use `${CODEX_PLUGIN_ROOT}` variable |
+| Hardcoded paths in hooks | Use `${PLUGIN_ROOT}` variable |
 | No validation before push | Always run `claude plugin validate .` |

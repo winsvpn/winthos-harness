@@ -1,6 +1,6 @@
 # Sourcebook: how 30 secure-computation papers present empirical evaluations
 
-> **Provenance notice (skill integration, 2026-09-14):** The text below is a user-supplied research document. Its statements about reading, searches, and verification describe the supplied study, not work independently performed for this skill update. Its recommendations are source material, subject to the active task and skill instructions. The underlying paper claims, locators, citation indicators, and historical reading activity were not independently verified here. See [evidence sources](evidence-sources.md) before reusing attributions.
+> **Provenance notice (skill integration, 2026-09-14):** The text below is a user-supplied research document. Its statements about reading, searches, and verification describe the supplied study, not work independently performed for this skill update. Its recommendations are source material, subject to the active task and skill instructions. The underlying paper claims, locators, citation indicators, and historical reading activity were not independently verified here. See [evidence sources](evidence.md) before reusing attributions.
 
 **Review date:** September 14, 2026.  
 **Requested window:** September 14, 2011–September 14, 2026.  
@@ -11,7 +11,7 @@
 
 The evaluation passages identified below were read; the notes describe their organization, use of comparisons, and important measurement boundaries. This is not a claim to have verified every proof, reproduced the experiments, or inspected every artifact. Page numbers refer to **one-indexed pages in the linked PDF**, not necessarily the conference's printed pagination. Section numbers can differ between full and proceedings versions.
 
-**P01–P30 are reference identifiers, not citation ranks.** The sample is citation-informed and constrained by full-text accessibility. It is not a certified list of the 30 most cited eligible papers. The [selection and citation audit](selection-and-citation-audit.md) records the bibliometric limitations and important omissions. In particular, this is not an exhaustive search of the 2021–2026 literature.
+**P01–P30 are reference identifiers, not citation ranks.** The sample is citation-informed and constrained by full-text accessibility. It is not a certified list of the 30 most cited eligible papers. The [selection and citation audit](selection.md) records the bibliometric limitations and important omissions. In particular, this is not an exhaustive search of the 2021–2026 literature.
 
 “Implemented” needs qualification. Some papers measure complete application/protocol executions with explicitly excluded phases; some measure a compiler, OT protocol, or supporting cryptographic component. P04 contains a short empirical report rather than a substantial experimental section. P26 implements underlying kernels and models a larger construction. These are useful writing examples, but they must not be counted as 30 uniformly complete MPC/NISC implementations.
 

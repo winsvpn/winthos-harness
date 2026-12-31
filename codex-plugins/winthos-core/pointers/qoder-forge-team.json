@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "forge-team",
+  "capability_id": "qoder-forge-team",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Qoder",
+  "install": "Install 'forge-team' version 0.2.6 from the 'qoderapp-bundler' marketplace in Qoder. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "qoderapp-bundler",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "e096f05dcc6928fbbd89bf55ed8ff27fd48b28ee1f9b5af72011d2aaa6899947",
+  "plugin": "forge-team",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Qoder marketplace 'qoderapp-bundler', plugin 'forge-team'",
+  "verified": false,
+  "version": "0.2.6"
+}

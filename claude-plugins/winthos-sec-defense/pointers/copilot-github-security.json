@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "github-security",
+  "capability_id": "copilot-github-security",
+  "domain": "winthos-sec-defense",
+  "homepage": null,
+  "host": "GitHub Copilot",
+  "install": "Install 'github-security' version 0.2.2 from the 'awesome-copilot' marketplace in GitHub Copilot. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "awesome-copilot",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "e791443b7bb46b1cc16616619691c52d108989c9127a4b6072f0ec9b830165dd",
+  "plugin": "github-security",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "GitHub Copilot marketplace 'awesome-copilot', plugin 'github-security'",
+  "verified": false,
+  "version": "0.2.2"
+}

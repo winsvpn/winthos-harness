@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "firecrawl",
+  "capability_id": "qoder-firecrawl",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/firecrawl/firecrawl-cursor-plugin",
+  "host": "Qoder",
+  "install": "Install 'firecrawl' version 0.1.0 from the 'qoder-marketplace' marketplace in Qoder, or from https://github.com/firecrawl/firecrawl-cursor-plugin. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "qoder-marketplace",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "ba13c206706607ad051e9e7ab54bbebb4bab04f05a8645b0529f9c4e2eb021bc",
+  "plugin": "firecrawl",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/firecrawl/firecrawl-cursor-plugin",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://github.com/firecrawl/firecrawl-cursor-plugin",
+  "verified": false,
+  "version": "0.1.0"
+}

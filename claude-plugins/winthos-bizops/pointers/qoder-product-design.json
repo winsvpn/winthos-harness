@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "product-design",
+  "capability_id": "qoder-product-design",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Qoder",
+  "install": "Install 'product-design' version 0.5.10 from the 'qoder-marketplace' marketplace in Qoder. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "qoder-marketplace",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "86193ac1829eb7e6541b7a98f21d0f768aecd6d2a55fec767e5e6aa02b6c996c",
+  "plugin": "product-design",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Qoder marketplace 'qoder-marketplace', plugin 'product-design'",
+  "verified": false,
+  "version": "0.5.10"
+}

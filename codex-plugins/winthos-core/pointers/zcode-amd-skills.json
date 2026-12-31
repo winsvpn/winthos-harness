@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "amd-skills",
+  "capability_id": "zcode-amd-skills",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'amd-skills' version 0.0.0 from the 'claude-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "ee89a9fd0e3d1304a06d2d63108bc83893d40d4d9fa083ff1b30a0f1f78d3ab3",
+  "plugin": "amd-skills",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "ZCode marketplace 'claude-plugins-official', plugin 'amd-skills'",
+  "verified": false,
+  "version": "0.0.0"
+}

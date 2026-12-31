@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx PROPRIETARY is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "codex-app-tools",
+  "capability_id": "codex-bundled-codex-app-tools",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Codex (bundled marketplace)",
+  "install": "Install 'codex-app-tools' version 26.1120.50957 from the 'openai-bundled' marketplace in Codex (bundled marketplace). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-bundled",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "39f75ef1f5028a6a41f25a971c960598ed0eee9198a57a6939323408d4ae7f79",
+  "plugin": "codex-app-tools",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "PROPRIETARY",
+  "upstream": "Codex (bundled marketplace) marketplace 'openai-bundled', plugin 'codex-app-tools'",
+  "verified": false,
+  "version": "26.1120.50957"
+}

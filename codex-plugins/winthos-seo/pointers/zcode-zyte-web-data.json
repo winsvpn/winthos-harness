@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "zyte-web-data",
+  "capability_id": "zcode-zyte-web-data",
+  "domain": "winthos-seo",
+  "homepage": "https://github.com/zytedata/claude-skills",
+  "host": "ZCode",
+  "install": "Install 'zyte-web-data' version 0.3.1 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/zytedata/claude-skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "8da93358b7305ffaa58da130a608fa62b34ae96540bfd0179d156ac094678f00",
+  "plugin": "zyte-web-data",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/zytedata/claude-skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://github.com/zytedata/claude-skills",
+  "verified": false,
+  "version": "0.3.1"
+}

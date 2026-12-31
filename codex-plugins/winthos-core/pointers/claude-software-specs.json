@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "software-specs",
+  "capability_id": "claude-software-specs",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/Vaneeza-7/software-specs-skills",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'software-specs' version 1.1.0 from Claude desktop (Cowork plugin), or from https://github.com/Vaneeza-7/software-specs-skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "a5a74f2072ff5be60c5be8f473bec3984b204aaeb449547fb76e69fd87ff4dd3",
+  "plugin": "software-specs",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/Vaneeza-7/software-specs-skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/Vaneeza-7/software-specs-skills",
+  "verified": false,
+  "version": "1.1.0"
+}

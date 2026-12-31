@@ -18,7 +18,7 @@ Default is local project state or chat note. Never collect transcripts, source/p
 After tool/help check:
 
 ```sh
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" feedback PROJECT --input feedback-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" feedback PROJECT --input feedback-input.json
 ```
 
 Input: `{id, product: "builder"|"extension", package_version, host, task_category, outcome: "useful"|"partly-useful"|"blocked", issue_category: "reproducible-defect"|"confusing-experience"|"context-failure"|"inaccurate-claim"|"feature-request", note?}`. Use actual observations or explicit unknown values permitted by live help. Absent denominators mean unknown, not zero interest.
@@ -26,7 +26,7 @@ Input: `{id, product: "builder"|"extension", package_version, host, task_categor
 For a minimized aggregate **builder-only** local export, the dedicated helper is:
 
 ```sh
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" feedback-export PROJECT --output builder-feedback
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" feedback-export PROJECT --output builder-feedback
 ```
 
 It creates local JSON/Markdown, not an upload. Review output before any expressly requested sharing. A normal project/feedback report can contain project-local context and is not the aggregate export. The builder export selects builder feedback metadata, including recorded feedback dates, while omitting extension feedback, project identity, and raw notes. Inspect actual output, consider date granularity and re-identification risk for the intended audience, and do not add private project details back.

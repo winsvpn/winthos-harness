@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx PROPRIETARY is not a listed redistributable license; no license text present; license blockers: 2",
+  "canonical_name": "product-design",
+  "capability_id": "codex-remote-product-design",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Codex (remote plugin)",
+  "install": "Install 'product-design' version 0.1.56 from Codex (remote plugin). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "6d991ccd5d934ee8a8127304e7a5a74c2daefe55dec4b526cc5da880578e750c",
+  "plugin": "product-design",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "PROPRIETARY",
+  "upstream": "Codex (remote plugin), 'product-design'",
+  "verified": false,
+  "version": "0.1.56"
+}

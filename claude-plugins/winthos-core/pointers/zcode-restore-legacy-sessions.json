@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "restore-legacy-sessions",
+  "capability_id": "zcode-restore-legacy-sessions",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'restore-legacy-sessions' version 0.1.0 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "52d0b09f2ed744f12b8cf4932ec5bf08d4e1817b0394351c39369e49d1d52e91",
+  "plugin": "restore-legacy-sessions",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'restore-legacy-sessions'",
+  "verified": false,
+  "version": "0.1.0"
+}

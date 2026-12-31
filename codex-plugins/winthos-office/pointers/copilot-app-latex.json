@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "latex",
+  "capability_id": "copilot-app-latex",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "GitHub Copilot app (built-in skill)",
+  "install": "Install 'latex' version latex from GitHub Copilot app (built-in skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "a498abcc73f7686d80b8cc21053390f4b47f32d0f04ce8ed919d322f6dd6ec77",
+  "plugin": "latex",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "GitHub Copilot app (built-in skill), 'latex'",
+  "verified": false,
+  "version": "latex"
+}

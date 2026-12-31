@@ -249,9 +249,9 @@ function hookScriptTokenFrom(command) {
 //                            dir at hook time), so we EXPAND it against `root`.
 //                            Not doing so was the #402 bug: the literal
 //                            `${CLAUDE_PROJECT_DIR}/...` string never exists.
-//   ${CODEX_PLUGIN_ROOT}  → plugin-package install dir, set by the harness to
-//   ${CODEX_PLUGIN_ROOT}           wherever the plugin/codex/grok bundle was unpacked
-//   ${CODEX_PLUGIN_ROOT}      (grok aliases CLAUDE_PLUGIN_ROOT). The doctor has no
+//   ${PLUGIN_ROOT}  → plugin-package install dir, set by the harness to
+//   ${PLUGIN_ROOT}           wherever the plugin/codex/grok bundle was unpacked
+//   ${PLUGIN_ROOT}      (grok aliases CLAUDE_PLUGIN_ROOT). The doctor has no
 //                            way to know that location → SKIP (return null).
 //   $(...) / backticks     → command substitution, e.g. GitHub's
 //                            `$(git rev-parse --show-toplevel)`. Not statically

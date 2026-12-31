@@ -29,10 +29,10 @@ Allow inspection, correction, export, and removal under host/file permissions. P
 Check availability and live help first; `scripts/intelligence.py` is relative to the main skill. Inputs are sanitized project-relative JSON. Its credential guard does not make arbitrary inputs safe.
 
 ```sh
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" show PROJECT
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" context PROJECT --input context-input.json
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" decision PROJECT --input decision-input.json
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" evidence PROJECT --input evidence-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" show PROJECT
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" context PROJECT --input context-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" decision PROJECT --input decision-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" evidence PROJECT --input evidence-input.json
 ```
 
 Context: `{goal, audience, acceptance_journey: [], constraints: [], current_task, next_action}`.

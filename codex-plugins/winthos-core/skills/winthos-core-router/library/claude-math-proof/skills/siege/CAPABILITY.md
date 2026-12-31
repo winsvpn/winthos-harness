@@ -4,7 +4,7 @@ description: "Work on one hard mathematics problem in rounds: each round a judge
 argument-hint: "[NAME=value ...] [DIR=run-directory] <problem statement | problem-file>"
 disable-model-invocation: true
 disallowed-tools: WebSearch, WebFetch, AskUserQuestion
-allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/ledger.py *), Bash(python3 ${CODEX_PLUGIN_ROOT}/skills/siege/scripts/ledger.py *), Bash(python ${CLAUDE_SKILL_DIR}/scripts/ledger.py *), Bash(python ${CODEX_PLUGIN_ROOT}/skills/siege/scripts/ledger.py *), Bash(mkdir *), Bash(cp *), Bash(mv *), Bash(cat *), Bash(test *), Bash(ls *), Bash(wc *), Bash(cmp *), Bash(grep *), Bash(printf *), Bash(echo *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Bash(python3 ${CLAUDE_SKILL_DIR}/scripts/ledger.py *), Bash(python3 ${PLUGIN_ROOT}/skills/siege/scripts/ledger.py *), Bash(python ${CLAUDE_SKILL_DIR}/scripts/ledger.py *), Bash(python ${PLUGIN_ROOT}/skills/siege/scripts/ledger.py *), Bash(mkdir *), Bash(cp *), Bash(mv *), Bash(cat *), Bash(test *), Bash(ls *), Bash(wc *), Bash(cmp *), Bash(grep *), Bash(printf *), Bash(echo *)
 ---
 
 > Notice of modification (Winthos distribution, 2026-12-14): Modified from upstream Apache-2.0 source for the Winthos free-only distribution (generator content rewrite). See MODIFICATIONS.md and THIRD_PARTY_NOTICES.md (Apache-2.0 section 4(b)).
@@ -72,7 +72,7 @@ left-hand side is a single letter or not all capitals, or whose right-hand side 
 Wherever a setting is named below, it means the value in force.
 The bookkeeping script is scripts/ledger.py in this skill's own folder: `python3 ${CLAUDE_SKILL_DIR}/scripts/ledger.py`
 (called SCRIPT below). If that placeholder was not filled in — the path before /scripts does not exist — use
-`${CODEX_PLUGIN_ROOT}/skills/siege/scripts/ledger.py`, and if that one is unfilled too, Glob for
+`${PLUGIN_ROOT}/skills/siege/scripts/ledger.py`, and if that one is unfilled too, Glob for
 `**/skills/siege/scripts/ledger.py` under ~/.claude and use its absolute path (if several match, the newest); in
 every case quote the script path in the command if it contains spaces. Before Setup, run SCRIPT once with no
 further arguments: it should print a line beginning "usage:". If instead Python runs but says it cannot open the

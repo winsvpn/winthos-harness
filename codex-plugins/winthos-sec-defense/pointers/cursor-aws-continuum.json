@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-continuum",
+  "capability_id": "cursor-aws-continuum",
+  "domain": "winthos-sec-defense",
+  "homepage": "https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/",
+  "host": "Cursor",
+  "install": "Install 'aws-continuum' version 1.0.1 from the 'cursor-public' marketplace in Cursor, or from https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-continuum. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "9dce51542318da023b27b015c7542570a917d137bfd8554652d8933cb1b8994c",
+  "plugin": "aws-continuum",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-continuum",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-continuum",
+  "verified": false,
+  "version": "1.0.1"
+}

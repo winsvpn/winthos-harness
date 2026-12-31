@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): SKILL.md:4",
+  "canonical_name": "pptx",
+  "capability_id": "claude-synced-skill-pptx",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'pptx' version pptx from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "I6b deciding location NONE (no dependency line found in the folder's text files):",
+  "paid_status": "FREE",
+  "payload_sha256": "18025ec20de29ff6c3c53758d519ba92e379e59180111e2497ef98bbe6878b0a",
+  "plugin": "pptx",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude (account-synced skill), 'pptx'",
+  "verified": false,
+  "version": "pptx"
+}

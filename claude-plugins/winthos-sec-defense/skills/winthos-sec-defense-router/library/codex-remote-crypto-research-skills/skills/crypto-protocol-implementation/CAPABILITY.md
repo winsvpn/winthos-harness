@@ -18,10 +18,10 @@ For MPC, track party-local views and correlation ownership. For proof systems, t
 
 ## References by task
 
-- [Specification and distributions](references/specification-and-distributions.md): reproductions, variants, samplers, correlations and setup.
+- [Specification and distributions](references/specification-and.md): reproductions, variants, samplers, correlations and setup.
 - [State and validation](references/state-and-validation.md): peer messages, secret lifetimes, arithmetic preconditions and tests.
-- [Optimization strategy and execution](references/optimization-strategy-and-execution.md): bottlenecks and tradeoffs, with selective MPC and ZK routes.
+- [Optimization strategy and execution](references/optimization-strategy.md): bottlenecks and tradeoffs, with selective MPC and ZK routes.
 - [Security preservation and proof reuse](references/security-preservation.md): changed components, parameters or schedules and affected proof obligations.
-- [Verification scope and trust](references/verification-scope-and-trust.md): formal evidence, verified code and verification-tool selection.
+- [Verification scope and trust](references/verification-scope-and.md): formal evidence, verified code and verification-tool selection.
 
 Load only the implicated references. Return the implemented/reviewed scope, source-to-code mapping, variant/setup qualifications, validation results and unresolved dependencies. For optimizations, state the preserved or changed contract and whether the claimed gain is measured or still hypothetical.

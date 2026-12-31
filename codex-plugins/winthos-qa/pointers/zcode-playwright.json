@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "playwright",
+  "capability_id": "zcode-playwright",
+  "domain": "winthos-qa",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'playwright' version 0.0.0 from the 'claude-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "02733e5e79048a21e74296ae97d5655ac2be81808a36acbb77327490e82059e3",
+  "plugin": "playwright",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "ZCode marketplace 'claude-plugins-official', plugin 'playwright'",
+  "verified": false,
+  "version": "0.0.0"
+}

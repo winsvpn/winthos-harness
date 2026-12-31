@@ -1,6 +1,6 @@
 ---
 name: winthos-legal-router
-description: Proactively use without waiting to be named when a task involves case law search, court dockets, legal citation extraction, and document assembly. Routes on demand to 0 library capabilities and 0 shards for winthos-legal.
+description: Proactively use without waiting to be named when a task involves case law search, court dockets, legal citation extraction, and document assembly. Routes on demand to 138 library capabilities and 3 shards for winthos-legal.
 ---
 
 # Winthos domain router
@@ -11,6 +11,7 @@ Consult this router automatically whenever the user's task matches this domain, 
 
 - winthos-courtlistener
 - winthos-eyecite
+- matter-workspace
 
 ## Tool Search Modes
 
@@ -18,4 +19,6 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- none
+- 01: 55 (upstream-claude-for-legal+)
+- 02: 55 (upstream-claude-for-legal+)
+- 03: 28 (upstream-claude-for-legal+)

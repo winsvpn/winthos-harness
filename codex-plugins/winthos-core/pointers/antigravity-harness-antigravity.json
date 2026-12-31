@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "harness-antigravity",
+  "capability_id": "antigravity-harness-antigravity",
+  "domain": "winthos-core",
+  "homepage": "https://developer.harness.io",
+  "host": "Antigravity",
+  "install": "Install 'harness-antigravity' version 1.0.0 from Antigravity, or from https://github.com/harness/harness-antigravity. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "R4: Harness.io CI/CD platform (fork paid-excluded.json; informational, not an exclusion)",
+  "paid_status": "PAID_OR_ACCOUNT_REQUIRED",
+  "payload_sha256": "1de22029478235b0a7269caaa2544a3859be73fe17734f02c17aea7ff15c5d93",
+  "plugin": "harness-antigravity",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/harness/harness-antigravity",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/harness/harness-antigravity",
+  "verified": false,
+  "version": "1.0.0"
+}

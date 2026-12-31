@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/frontend-design/SKILL.md:4",
+  "canonical_name": "frontend-design",
+  "capability_id": "zcode-frontend-design",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'frontend-design' version 0.0.0 from the 'claude-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "I6b deciding location NONE (no dependency line found in the folder's text files):",
+  "paid_status": "FREE",
+  "payload_sha256": "c9f46eda823916239bdb03c5d0ff13948891c14442ee4bf8c259781c8ec686c2",
+  "plugin": "frontend-design",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "ZCode marketplace 'claude-plugins-official', plugin 'frontend-design'",
+  "verified": false,
+  "version": "0.0.0"
+}

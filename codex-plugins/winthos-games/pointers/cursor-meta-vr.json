@@ -1,0 +1,21 @@
+{
+  "basis": "LIC1 coordinator ruling 2026-12-18 (register event lic1-verified-and-ruled, owner rule \"Link, don't copy\"): two reference files (skills/hz-unity-face-tracking/references/ARKitEyeGazeBlendshapeDriver.cs, ARKitOVRCustomFace.cs) say \"Confidential and proprietary.\" (Meta); public track ships a pointer",
+  "canonical_name": "meta-vr",
+  "capability_id": "cursor-meta-vr",
+  "domain": "winthos-games",
+  "homepage": "https://developers.meta.com/horizon/discover/ai-tools/",
+  "host": "Cursor",
+  "install": "Install 'meta-vr' version 1.2.2 from the 'cursor-public' marketplace in Cursor, or from https://github.com/meta-quest/agentic-tools. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "I6b deciding location skills/hz-new-project-creation/SKILL.md:26",
+  "paid_status": "FREE_TIER_ACCOUNT",
+  "payload_sha256": "094c4e8d68e80307b2d15afc4912cbf2e66f43237adba0e13b1133e60d194d8a",
+  "plugin": "meta-vr",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/meta-quest/agentic-tools",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/meta-quest/agentic-tools",
+  "verified": false,
+  "version": "1.2.2"
+}

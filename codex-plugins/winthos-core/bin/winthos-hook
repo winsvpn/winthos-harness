@@ -2,6 +2,25 @@
 # Winthos host-neutral hook dispatcher. Deterministic local checks only. Never calls a model.
 # Hosts invoke: sh "$PLUGIN_ROOT/bin/winthos-hook" <host> <event>
 set -eu
+if [ "${2:-}" = start ]; then
+  # The start text is an extra: whatever is missing or broken, the session begins without an error.
+  exec 2>/dev/null
+  trap 'echo "{}"; exit 0' EXIT
+fi
+# A host can call this with a short or empty PATH. Without dirname the folder below would be a wrong one:
+# dash takes the current folder then, and a winthos_hook.py of the project would run. An empty or relative
+# entry in PATH is the current folder too: a dirname or python3 of the project would run. So it goes out.
+clean= rest=${PATH:-}:
+while [ -n "$rest" ]; do
+  case $rest in /*) clean=$clean${rest%%:*}: ;; esac
+  rest=${rest#*:}
+done
+PATH=$clean/usr/bin:/bin
+export PATH
+if ! command -v dirname >/dev/null; then
+  echo "winthos-hook: dirname not found" >&2
+  exit 1
+fi
 script=$0
 hops=0
 while [ -L "$script" ]; do
@@ -19,7 +38,7 @@ done
 # Resolve the interpreter directory physically so a symlinked dispatcher cannot select a
 # decoy sibling script, while preserving the logical invocation root for winthos_hook.py's
 # symlink-ancestor checks when invoked via a symlinked package or bin directory.
-bin_dir=$(CDPATH= cd -P -- "$(dirname -- "$script")" && pwd -P) || exit 1
+bin_dir=$(folder=$(dirname -- "$script") && [ -n "$folder" ] && CDPATH= cd -P -- "$folder" && pwd -P) || exit 1
 if [ "$hops" -gt 0 ]; then
   root=$(CDPATH= cd -P -- "$bin_dir/.." && pwd -P) || exit 1
 else
@@ -29,4 +48,23 @@ fi
 # break inventory-guarded reinstall and rollback.
 PYTHONDONTWRITEBYTECODE=1
 export PYTHONDONTWRITEBYTECODE
-exec python3 -I -B "$bin_dir/winthos_hook.py" "${1:-unknown}" "${2:-unknown}" "$root"
+py_bin=$(command -v python3 || true)
+if [ -z "$py_bin" ]; then
+  for cand in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+    if [ -x "$cand" ]; then
+      py_bin=$cand
+      break
+    fi
+  done
+fi
+if [ -z "$py_bin" ]; then
+  echo "winthos-hook: python3 not found" >&2
+  exit 2
+fi
+if [ "${2:-}" = start ]; then
+  answer=$("$py_bin" -I -B "$bin_dir/winthos_hook.py" "$1" start "$root") || exit
+  trap - EXIT
+  printf '%s\n' "$answer"
+  exit 0
+fi
+exec "$py_bin" -I -B "$bin_dir/winthos_hook.py" "${1:-unknown}" "${2:-unknown}" "$root"

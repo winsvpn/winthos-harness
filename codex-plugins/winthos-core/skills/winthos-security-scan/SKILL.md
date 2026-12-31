@@ -1,6 +1,6 @@
 ---
 name: winthos-security-scan
-description: Run Winthos L1 post-write, L2 task-end, and L3 pre-push security scanning with a shared exit contract and snapshot receipts. Use when the user asks to scan code for secrets or vulnerabilities, review a diff for security, or check before pushing. Not equivalent to Qoder's engine.
+description: Run Winthos L1 post-write, L2 task-end, and L3 pre-push security scanning with a shared exit contract and snapshot receipts. Use when the user asks to scan code for secrets or vulnerabilities, review a diff for security, or check before pushing.
 ---
 
 # Winthos security scan
@@ -26,6 +26,19 @@ it does not exhaustively enumerate paths, and results vary between runs.
 
 Aggregate multiple scanners as FINDINGS first, then ERROR or INCOMPLETE, then CLEAN. A scanner
 error never erases another scanner's finding. Apply the fail-open-on-error rule to the aggregate.
+
+## On Windows
+
+In PowerShell write `winthos-scan.cmd` where this text says `winthos-scan`. It needs Python 3.11 or newer,
+and L2 and L3 need Git for Windows. There is no push check: run L3 by hand before a push.
+Start it in the project folder, not in your profile folder: a scanner below the current folder is not used.
+
+cmd.exe reads the arguments first, and what it would change is refused with exit 2. So put each path in both
+kinds of quotes: `winthos-scan.cmd l1 '"<path>"'`, in a loop `('"' + $_.FullName + '"')`. Write `HEAD~1`, not `HEAD^`.
+A file with `^` or `%NAME%` in its name goes only through L2 and L3.
+
+- gitleaks: `winget install --id Gitleaks.Gitleaks -e`, then open a new terminal.
+- opengrep: unpack all of `opengrep_windows_x86.zip` from https://github.com/opengrep/opengrep/releases into a folder of its own in the user profile, and add exactly this folder to PATH.
 
 ## L1, after a write
 

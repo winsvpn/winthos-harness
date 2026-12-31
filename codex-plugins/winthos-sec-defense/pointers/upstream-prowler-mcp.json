@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: Apache-2.0 (scancode confirmed); runtime is the pinned PyPI package, so no source is vendored",
+  "canonical_name": "prowler-mcp",
+  "capability_id": "upstream-prowler-mcp",
+  "domain": "winthos-sec-defense",
+  "homepage": "https://github.com/prowler-cloud/prowler",
+  "host": "any MCP client (stdio)",
+  "install": "Run locally over stdio with the exact pin and no PROWLER_API_KEY: uvx --from prowler-mcp==0.9.0 prowler-mcp (PyPI wheel sha256 8e7ffd179d2e565dd0b2e8c92c4c3420a817fb647b7e2982079e18d8d8c66dcd; source prowler 5.55.0, commit 1fe7b9bfb5836b03cb3ad7a2b9f8b00f425a5c9b, mcp_server/).",
+  "marketplace": null,
+  "paid_detail": "INTAKE1: Hub and documentation tools free with no key; prowler_* and prowler_cloud_* tools need a Prowler API key or Prowler Cloud and stay unused",
+  "paid_status": "OPTIONAL_PAID",
+  "payload_sha256": null,
+  "plugin": null,
+  "public_mode": "POINTER",
+  "repository": "https://github.com/prowler-cloud/prowler",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/prowler-cloud/prowler/tree/1fe7b9bfb5836b03cb3ad7a2b9f8b00f425a5c9b",
+  "verified": false,
+  "version": "5.55.0 (prowler-mcp 0.9.0)"
+}

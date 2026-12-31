@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "amazon-location-service",
+  "capability_id": "zcode-amazon-location-service",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'amazon-location-service' version 1.1.0 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/awslabs/agent-plugins. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "34f5cf949570255cf570c4e874d0f5deda2bd2997faf1d9a4edb257bcda8ed33",
+  "plugin": "amazon-location-service",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/awslabs/agent-plugins",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/awslabs/agent-plugins",
+  "verified": false,
+  "version": "1.1.0"
+}

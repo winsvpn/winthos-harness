@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Windows\\System32\\cmd.exe /d /c if 1==1 \"${PLUGIN_ROOT}\\bin\\in quotes\\..\\winthos-hook.cmd\" codex gate; exit (2,$LASTEXITCODE)[$LASTEXITCODE -is [int]]",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|apply_patch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Windows\\System32\\cmd.exe /d /c if 1==1 \"${PLUGIN_ROOT}\\bin\\in quotes\\..\\winthos-hook.cmd\" codex post-write; exit (1,$LASTEXITCODE)[$LASTEXITCODE -is [int]]",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Windows\\System32\\cmd.exe /d /c if 1==1 \"${PLUGIN_ROOT}\\bin\\in quotes\\..\\winthos-hook.cmd\" codex stop; exit (1,$LASTEXITCODE)[$LASTEXITCODE -is [int]]",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

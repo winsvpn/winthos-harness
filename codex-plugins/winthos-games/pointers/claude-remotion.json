@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "remotion",
+  "capability_id": "claude-remotion",
+  "domain": "winthos-games",
+  "homepage": "https://www.remotion.dev/docs/ai/claude-code-plugin",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'remotion' version 4.0.528 from Claude desktop (Cowork plugin), or from https://github.com/remotion-dev/claude-code-plugin. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "59a63faa217715de3d8fec4759d30b834241ddb201738868b5d9f153a08163c5",
+  "plugin": "remotion",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/remotion-dev/claude-code-plugin",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/remotion-dev/claude-code-plugin",
+  "verified": false,
+  "version": "4.0.528"
+}

@@ -1,147 +1,26 @@
-# Security policy (Winthos Harness 0.2.130)
+# Security Policy
 
-Build `26a71927a17c1d06`. This document describes the shipped gating model, the
-immutable sensitive-path guards, the opt-in owner hardening, and the paid-gated
-exclusion policy. It is descriptive; it grants no permission.
+## Supported Versions
 
-## Gating model: offensive and live-action fail-closed
+| Version | Supported |
+|---|---|
+| `0.2.138` | Yes |
+| `< 0.2.138` | No |
 
-The bundle ships a deterministic PreToolUse gate, `winthos-gate`, in every
-emitted host tree (`trees/oss/<host>/winthos-core/bin/winthos-gate`; mcode
-partitions it under `winthos-core-1/bin/`). It gates offensive and live-mode
-tool calls. **Wiring is not uniform:** a `PreToolUse` hook invoking the gate is
-wired only in the Claude and Codex `hooks/hooks.json`. Antigravity ships the
-gate (with its `block` / `force_ask` output contract) but its `hooks.json`
-wires only `PostToolUse` / `Stop` (`winthos-hook`), so no `PreToolUse` gate hook
-is active there. The mcode, muse, qoder, and zcode hook files likewise wire
-only `winthos-hook` (post-write / stop); cursor and opencode ship the gate
-binary with no hooks file. On hosts without a wired gate hook, rely on the
-host's own approval controls.
+## Trust Boundaries & Fail-Closed Guarantees
 
-- **Per-run target and authorization.** The conduct core requires an explicit
-  per-run target and authorization for any offensive or live-action capability.
-  Routing never grants permission. In a normal (prompting) session Claude
-  returns an **ask** decision: "confirm the exact target and authorization for
-  this run," and the host's human approval step is the authorization gate.
-  Antigravity's contract returns `force_ask` in prompting mode when the gate is
-  invoked, but no `PreToolUse` hook invokes it there (see above). Codex emits
-  `{}` (no decision) outside full-access, so no prompting-mode ask is produced
-  on Codex.
-- **Full-access sessions fail closed.** Full access is chosen per session, so an
-  argv wrapper cannot enforce user origin. When the hook payload reports a
-  full-access mode (for example bypassPermissions, yolo, full-access,
-  dangerously-skip-permissions, auto, dontask), the gate **denies/blocks**
-  offensive and live-mode calls, because no human approval gate can be
-  presented. The reason instructs the user to re-run in a mode that prompts.
-- **Gated classes.** Offensive tools (strix, redamon, shannon, pentestgpt,
-  artex, garak, pyrit, promptfoo); nuclei with a target flag; cloud CLIs (aws,
-  gcloud, az, kubectl, doctl); GUI-automation / sensitive-control tools
-  (winthos-computer-use, playwright, cliclick, xdotool, ydotool, pyautogui,
-  pynput, screencapture, and related launchers); live-mode flags (`--mode live`,
-  `--live`, `--real-money`, `--mainnet`, `--production`, `--no-dry-run`,
-  `--dry-run=false`, and equivalents); and the `winthos-offensive-run` /
-  `winthos-gated-run` wrappers. Inline code, shell compounds, heredocs, env
-  assignments, and execution wrappers are normalized before classification.
-- **Host output contracts (verified against the shipped gate source).** Claude:
-  PreToolUse `permissionDecision` deny (full-access) / ask (otherwise); wired in
-  `hooks/hooks.json`. Antigravity: `block` (full-access) / `force_ask`
-  (otherwise); contract present in the shipped gate but not wired to a
-  `PreToolUse` hook. Codex: `block` in full-access only; outside full-access the
-  gate emits `{}` (no decision); wired in `hooks/hooks.json`. **Other hosts are
-  UNVERIFIED**: the gate emits no decision for them and the domain stays
-  UNSUPPORTED there (it does not invent a decision schema).
-- **Fail-closed errors.** On any internal error or deadline, the gate denies
-  (Claude) or blocks (Antigravity, Codex) the gated call on supported hosts.
-  Empty/oversized/non-object payloads are rejected. The MCP launcher
-  `winthos-computer-use-mcp-launch` fails closed (rc=2) on a missing manifest,
-  unknown server, or unopted override.
+When the gate makes no decision it prints `{}`. That is neither an "allow" nor a question: the host's own permission rules still apply. The gate never prints an "allow".
 
-## Immutable generic sensitive-path guards
+- **Pre-Tool Security Gate (`assets/winthos-gate`)**: Protection for offensive or live-action tool calls depends on the host. Claude Code and Qoder ask for confirmation in normal modes and deny the call in the modes that do not ask you (`bypassPermissions`, `yolo`, `auto`, `dontAsk`). Codex blocks the call in full-access mode only (`approval_policy: never`); in other modes the gate makes no decision and Codex's own approval flow applies. Antigravity registers `PreToolUse` (`./bin/winthos-gate antigravity`) and returns `deny` for gated calls. On Cursor, Muse, ZCode, OpenCode, and MiniMax Code (`mcode`), `PreToolUse` is not enforced (on `mcode`, the hooks load since `0.2.133`, but the gate makes no decision there, because MiniMax Code documents no way for a hook to block a call), so do not rely on the gate there. If the gate itself fails, it emits a deny decision on Claude Code and Antigravity, and exits 2 on Cursor, Muse, Qoder, and ZCode; on Codex, fail-closed behavior on hook errors is not guaranteed across all failure modes (live isolated testing on Codex `0.179.0` blocked on exit code `2` only under `--dangerously-bypass-hook-trust` with `approval_policy: never` and `sandbox: danger-full-access`, whereas a `PreToolUse Failed` failure on the test host still ran the command, and internal gate error JSON was not live-tested on Codex). Codex `${PLUGIN_ROOT}` expansion in `.mcp.json` launcher paths (`winthos-computer-use-mcp-launch`) is unproven live. The gate also asks before a change of its own files: `~/.config/winthos`, `~/.agents/winthos`, and the copy of `winthos-core` that an app keeps in its own folder, such as `~/.claude/plugins`. Not in its scope, on every system, are ordinary installs and publishing of packages, programs that erase or format a disk (`mkfs`, `diskutil eraseDisk`, `Format-Volume`), network and password tools other than the offensive ones that it knows by name, and the commands of an app that switch a plugin off or remove it. There the permission rules of the app decide. The gate is a best-effort PreToolUse command classifier, not an OS sandbox or security boundary against arbitrary command wrappers or untrusted code execution.
+- **Plain git without a question**: git can start other programs through its settings, hooks, submodules, and environment, so the gate treats it as a call that needs confirmation. Since `0.2.133` a plain git command runs without that question, but only when the gate can prove from the command text and the repository files that git starts no other program than `cat`, `less`, `more`, the standard `pager` of Debian and Ubuntu, `ssh-keygen`, or `git-lfs` in its standard form. Anything that is not proven keeps the question. The gate looks for git in the command text like for every other program. A call that a shell trick hides from it, for example in `eval`, in a name that is put together from variables, or in a program such as `python3 -c` with `os.system`, gets no question, as in earlier versions. An empty or relative entry in `PATH`, or a relative `XDG_CONFIG_HOME` or `DEVELOPER_DIR`, keeps the question too, because it can lead into the repository, and so does a git program or a listed program that lies inside the repository itself, for example in its `.venv/bin`, or that is found through a link of the repository. The proof is made for `sh`, `bash`, `zsh`, `dash`, and `ksh`, so with another shell in `SHELL`, such as fish, every git call keeps the question. `git commit` also keeps it on a disk that has no links of its own, such as ExFAT or FAT, because macOS reads some text files there as links. The proof has limits: it cannot see an alias, a changed `PATH`, or a `GIT_` variable that was set earlier in a shell session that stays open, it does not know whether a network disk keeps its links as text files in the same way, it does not look at a program that `PATH` takes from another repository or at variables that act on every shell command (such as `BASH_ENV`, `ENV`, or `ZDOTDIR`), and it cannot see a repository file that another running program changes between the check and the run. With git-lfs set up, `git add` or `git commit` may install the standard git-lfs hook scripts, and git may run them without a question. They run in a shell and call git and git-lfs. A hook that was there before the command still asks. Some hosts type the text line by line into an open terminal. There a program or a pager can read or act on the next lines, long lines can be cut, an old shell without UTF-8 can take bytes for editing keys, and a quote that an earlier command left open can change later input. The gate does not cover that. A repository whose settings or hooks another account can write keeps the question, and so does a call that does not say in which folder it runs.
+- **Git filters during a scan**: a git setting can name a filter, a program that git starts when it compares files. `winthos-scan` lets git start no filter. When it finds a `clean` or `process` filter, the levels `l2` and `l3` end with `INCOMPLETE`. When it finds one for the opengrep rules folder, the opengrep part ends with `ERROR`. The exit code is 1 in both cases, unless gitleaks has a finding. The one exception is git-lfs with exactly the values that `git lfs install` writes, with or without `--skip-smudge`, and only in the settings of the user or of the system. Then the scan goes on, and git-lfs is switched off in every git call of the scanner. A changed value, a value in the settings of the repository itself (also from `git lfs install --local`), or any other filter is refused. A `smudge` setting alone does not stop a scan, because git uses it only when it writes files. Git keeps only a short pointer for a git-lfs file, so the scan reads the pointer and also the real content in the work folder. A file that holds only the pointer there is read as it is. The scan does not open the store of git-lfs: when the staged or committed content of a git-lfs file is another one than the content in the work folder, or when the file is deleted there, that staged or committed content is not read, and the scan can still say `CLEAN`. Because git-lfs is off, a git-lfs file with a new date counts as changed until `git status` has looked at it again. A changed git-lfs file over 64 MiB leaves the scan `INCOMPLETE`, like every other file of that size. The push hook reads what the pushed commits hold. For a git-lfs file that is the pointer, so it does not see the real content.
+- **No-Symlink File Access**: Engine scanners, builders, checkers, and installers open payloads and state directories through `O_NOFOLLOW` descriptor walks and reject symlink escapes. Release tools check file types and reject or skip symlinks before opening files; run them only on a build folder that no other process can modify.
+- **Native Windows 11**: the same apps ask or refuse as on macOS, and only when the hook files for Windows are in place (see the README). The gate reads the text of a call as PowerShell and as cmd, and what it cannot read counts as dangerous. It is a reader of text and no sandbox: a command that calculates a name while it runs can get past it, as on the other systems. The state folder must lie below your own profile, no link or junction may be on the way, and no other normal account may have the right to write there or to the folder with your own rules for the gate. For `git` without a question the gate reads the folders in `PATH` in their order, and a folder on another computer that comes before the first git of this one keeps the question. Winthos itself starts no program such as gitleaks from a folder that other accounts can change, for example a new folder directly in `C:\`. What the AI starts there is for the gate a command like every other. There is no check before `git push`.
+- **Write Permission Checks**: Winthos refuses files and folders that another account can write. There are two exceptions, both only for a folder above them. The first is a folder with the sticky bit, such as `/tmp`, because another account cannot rename or replace your entries there: a state folder and a program such as git are accepted below it when every folder in between is safe. The daily sync, the installer, and `winthos-harness` accept a state folder there only when root owns the sticky folder, and the cache cleaner never keeps its quarantine in a temporary folder. As the state folder itself, all four refuse a folder such as `/tmp`; only `winthos-cache-prune plan`, which writes nothing, still runs with it. `winthos-scan`, `winthos-build`, and `winthos-skills` refuse it too. The installed commands also write nothing into any other state folder that another account can write, and they run no code from it. `winthos-skills` makes the same check for the shared skill folders below `~/.agents`. When the scanner, the hooks, the gate, the launcher of the computer-use server, or `winthos-harness` starts with a Python older than 3.11 and looks for a newer one, it does not take one below a sticky folder that others can write. It does not check the folder of the Python that it was started with. The launcher and `winthos-harness` refuse the program of that server there too, and the launcher also refuses its tools folder. `tool_manifests.py`, which asks that program only for its version, accepts it there like git. With `--materialize-runtime` it writes the manifests that the other programs read, and only where no account but you and root owns or can write the folder or one above it, except a sticky one above. Its reports in `out/tools` have no such check. The second exception is `/Applications` on macOS: it is group writable for administrators on every Mac, so a program inside it is accepted when the folders below it are safe. Everywhere else world write is refused, and on macOS every group write too, except for the cache folders named at the end of this paragraph. On Linux, because Ubuntu 24.04 uses umask 002 with one private group per user, group write is accepted only on the caller's own files and only when the group is proven private: it is the caller's primary group and has the caller's name, no other account or member uses it, every account source in `/etc/nsswitch.conf` is a local one (a configured `sss` source counts as absent only when neither its socket nor any of its saved caches for accounts, groups, and group members exists, because a cache can answer without the service; the `systemd` source counts as local while only systemd's own services answer in it), the gid is not remapped by a user namespace, and the file has no ACL. A lookup error, an active network directory service, or a root-owned group-writable file means refusal. Root never gets this exception. Three cases cannot be seen from an ordinary account: a group password set in `/etc/gshadow`, other accounts on another machine or outside the container that share the same storage, and a service or container that an administrator started with your group id. If one applies, use umask 022 and remove group write. Every Winthos command switches group write off for the files that it creates, and keeps a stricter umask. A copied or restored file keeps the mode of its original, but group write stays only when the group of the copy is proven private too, and the copies that `winthos-daily-sync`, `winthos-skills`, the release tools, and the Cursor settings merge make are never writable for others. The cache cleaner only deletes, so it checks the owner of a cache folder but not its write permission.
+- **Sensitive MCP Server Policy**: Sensitive MCP declarations require exact package version pins and explicit boolean `sensitive` metadata, rejecting unpinned packages, shell wrappers, and Unicode format/homoglyph obfuscation.
+- **Secret & PII Hygiene**: Packaged OSS bundles and release receipts omit raw matched secret lines, mask private home paths, and filter owner-private identifiers via `WINTHOS_OWNER_IDENTIFIERS`. The catalog of paid services quotes one line of evidence for each entry, with secrets masked. The masking knows the usual forms and can miss an unusual one, such as a password of letters only that follows its name without `=` or `:`.
+- **Compare-and-Swap Installation**: `winthos-install` binds every installation plan to pre-state SHA-256 digests and aborts without partial mutations if target state drifts.
 
-The gate carries an inline, immutable master regex (`SENSITIVE_PATH`) plus
-home-relative probes (`HOME_SENSITIVE_PROBES`) that guard generic credential
-locations regardless of owner config:
+## Reporting a Vulnerability
 
-- `~/.ssh`, `~/.aws`, `~/.gnupg` (and `$HOME` / `/Users/<user>` / `/home/<user>`
-  / `/root` equivalents).
-- `~/.ssh/id_*`, `~/.ssh/config`, `~/.ssh/authorized_keys`.
-- `~/.aws/credentials`, `~/.aws/config`.
-- `/etc/passwd`, `/etc/master.passwd`, `/etc/shadow`, `/etc/gshadow`,
-  `/etc/sudoers` (including `/private/etc` aliases).
-
-Path text is normalized (quote/parameter expansion, brace expansion,
-single-char bracket collapse, `file:` URI extraction, relative-to-home
-resolution) before matching. Pathological wildcard tokens fail closed. These
-built-in guards are **immutable**: owner config can only add independent
-compiled guards alongside them; it can never splice into, break out of, or
-weaken the master regex. Verified under hostile configs (bad JSON, invalid or
-breakout regex, non-UTF-8, symlink, world-writable, oversize) and unopted env
-override: the built-in guards stay fully in force.
-
-## Opt-in owner config hardening
-
-Owner-specific protections are not hardcoded in the distributed edition. They
-load optionally at runtime from a local user config so the shipped source
-carries no owner memory-store names:
-
-- Path: `~/.config/winthos/gate-sensitive.json`.
-- Keys: `sensitive_path_regexes` (extra independent guards),
-  `home_sensitive_probes` (extra home-relative dir/file probes),
-  `memory_stems` (owner memory-store filename stems for wildcard matching).
-- **Fail-closed load.** The file is opened with `O_NOFOLLOW` through pinned
-  directory descriptors (symlink parents rejected); it must be a regular file
-  owned by root or the effective uid, with no group/other write bit, and at most
-  64 KiB. Any violation or parse error yields `{}`, so the built-in guards stay
-  fully in force and import never crashes. An invalid individual pattern is
-  dropped independently; it can neither crash import nor disable a built-in
-  guard.
-- **Env override is opt-in.** `WINTHOS_GATE_SENSITIVE_CONFIG` is honored only
-  when `WINTHOS_GATE_SENSITIVE_CONFIG_OPTIN=1`, so a stray or host-set variable
-  cannot redirect the gate to an attacker-chosen file.
-
-This hardening is additive and optional. The bundle is safe-by-default without
-any owner config.
-
-## Paid-gated exclusion policy
-
-- 71 paid/account-gated capabilities are excluded (`catalog/paid-excluded.json`)
-  and ship nothing. Excluded Winthos wrappers (`winthos-open-seo`,
-  `winthos-mcp-gsc`, `winthos-courtlistener`) and paid sub-skills (`agentcore`,
-  `vercel-sandbox`) are absent.
-- Paid-gated capabilities are never auto-invoked. Tool search never calls a
-  paid or account-gated backend. Copied skill text never carries credentials or
-  instructs calling a metered service without fresh approval.
-- The metered OpenAI image-generation script was removed from
-  `copilot-app-impeccable`; paid cloud pointers were removed from
-  `qoder-agent-browser`. Modified Apache-2.0 files carry section 4(b) notices.
-- The only shipped MCP launchers are local (`winthos-computer-use`,
-  `playwright`) in claude/codex/cursor `winthos-qa`. No paid or account-gated
-  MCP server ships.
-
-## Privacy
-
-No telemetry, no network calls by the bundle itself, local-only execution. The
-distributed allowlist is scrubbed of owner paths, owner identifiers,
-memory-store names, workspace/session identifiers, example JWTs, and
-credentials. See `PRODUCTION_README.md` (Privacy) and the conduct core.
-
-## Reporting a vulnerability
-
-Report suspected vulnerabilities to: winthosai@gmail.com. Include the bundle
-version and build id, the affected file or gate behavior, a minimal
-reproduction, and impact. Do not include credentials or private memory in a
-report. This is a free, local-only skill bundle; the primary attack surface is
-the gate/launcher behavior and any shipped script, not a hosted service.
-
-## Scope and limits
-
-- The gate's output contracts are verified for Claude, Antigravity, and Codex
-  only, and a `PreToolUse` gate hook is wired only in Claude and Codex
-  `hooks/hooks.json`. Antigravity ships the gate without a wired `PreToolUse`
-  hook. On all other hosts the gated domain is UNSUPPORTED (no decision
-  emitted, no gate hook wired); rely on the host's own approval controls there.
-- Runtime behavioral compliance of a host model with the conduct core is not
-  guaranteed by the bundle; the core sets obligations, and the host's mandatory
-  safety rules outrank it.
-- Review consensus is not deployment approval. Publication requires separate
-  owner authorization.
+Please report security vulnerabilities privately: open the Security tab of the repository on GitHub and choose "Report a vulnerability" (GitHub Security Advisories). If that button is missing, open an issue that only asks for a private contact, without any detail of the problem. Include reproduction steps, affected component/version, and impact.

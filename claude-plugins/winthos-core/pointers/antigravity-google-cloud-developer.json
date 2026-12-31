@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "google-cloud-developer",
+  "capability_id": "antigravity-google-cloud-developer",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer",
+  "host": "Antigravity",
+  "install": "Install 'google-cloud-developer' version 1.1.20 from Antigravity, or from https://github.com/google/skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "b22aeaf0d792707aa63c7418cb1084e5c7d89e3ba27d1a1b9090c18b5035268c",
+  "plugin": "google-cloud-developer",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/google/skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/google/skills",
+  "verified": false,
+  "version": "1.1.20"
+}

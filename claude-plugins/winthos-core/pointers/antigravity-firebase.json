@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "firebase",
+  "capability_id": "antigravity-firebase",
+  "domain": "winthos-core",
+  "homepage": "https://firebase.google.com",
+  "host": "Antigravity",
+  "install": "Install 'firebase' version 1.0.3 from Antigravity, or from https://github.com/firebase/agent-skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "c401382359c6d2e1407a217c2aa6f76d07ceebe50948c445d1b4159bed27efd5",
+  "plugin": "firebase",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/firebase/agent-skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/firebase/agent-skills",
+  "verified": false,
+  "version": "1.0.3"
+}

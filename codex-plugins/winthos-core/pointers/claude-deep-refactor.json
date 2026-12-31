@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "deep-refactor",
+  "capability_id": "claude-deep-refactor",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/cedricfarinazzo/agile-skills",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'deep-refactor' version 0.11.3 from Claude desktop (Cowork plugin), or from https://github.com/cedricfarinazzo/agile-skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "4a4a4145f787b7b0f7d16748af1c8e3dab8034a1f3de177f6640ea96dada3b2c",
+  "plugin": "deep-refactor",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/cedricfarinazzo/agile-skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/cedricfarinazzo/agile-skills",
+  "verified": false,
+  "version": "0.11.3"
+}

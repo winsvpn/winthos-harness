@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "terraform",
+  "capability_id": "claude-terraform",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'terraform' version 9555ab2ea7f8 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "3e4c91248f6514bce77684a842fbfcf1be7513171d0b7bb862ad30c2cba0c6f0",
+  "plugin": "terraform",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'terraform'",
+  "verified": false,
+  "version": "9555ab2ea7f8"
+}

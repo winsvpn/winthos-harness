@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 3",
+  "canonical_name": "zotero",
+  "capability_id": "zcode-zotero",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'zotero' version 0.2.1 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "864a2877b7eda8aaf8762b2e15ee1ca3648fe032a52f706d418f1306736959af",
+  "plugin": "zotero",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'zotero'",
+  "verified": false,
+  "version": "0.2.1"
+}

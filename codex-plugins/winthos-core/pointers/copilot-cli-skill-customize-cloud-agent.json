@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "customize-cloud-agent",
+  "capability_id": "copilot-cli-skill-customize-cloud-agent",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "GitHub Copilot CLI (built-in skill)",
+  "install": "Install 'customize-cloud-agent' version customize-cloud-agent from GitHub Copilot CLI (built-in skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "c4de57e50d5e46849e2493a45eeef27b2be52a846118dec9779f92bac95dcc13",
+  "plugin": "customize-cloud-agent",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "GitHub Copilot CLI (built-in skill), 'customize-cloud-agent'",
+  "verified": false,
+  "version": "customize-cloud-agent"
+}

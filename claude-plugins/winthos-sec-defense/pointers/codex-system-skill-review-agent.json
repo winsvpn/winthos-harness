@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "review-agent",
+  "capability_id": "codex-system-skill-review-agent",
+  "domain": "winthos-sec-defense",
+  "homepage": null,
+  "host": "Codex (built-in system skill)",
+  "install": "Install 'review-agent' version review-agent from Codex (built-in system skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "70759462f483eea28abe0f5603830a7c2951a604c97b4061dad20c18df5164a5",
+  "plugin": "review-agent",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Codex (built-in system skill), 'review-agent'",
+  "verified": false,
+  "version": "review-agent"
+}

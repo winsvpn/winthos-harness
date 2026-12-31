@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "docs",
+  "capability_id": "claude-synced-skill-docs",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'docs' version docs from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "cca7d63ca2c18c2dc50fa3e68183e924bbedbddb38a7b3dd1a7bfbc1f06414e5",
+  "plugin": "docs",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude (account-synced skill), 'docs'",
+  "verified": false,
+  "version": "docs"
+}

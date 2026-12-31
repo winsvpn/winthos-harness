@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: Apache-2.0 (scancode confirmed) but the runtime is a Go release binary; no source is vendored",
+  "canonical_name": "osv-scanner-mcp",
+  "capability_id": "upstream-osv-scanner-mcp",
+  "domain": "winthos-qa",
+  "homepage": "https://github.com/google/osv-scanner",
+  "host": "any MCP client (stdio)",
+  "install": "Install the osv-scanner v2.8.1 release binary for darwin arm64 from https://github.com/google/osv-scanner/releases/tag/v2.8.1 (asset osv-scanner_darwin_arm64, sha256 93c32a5854767fe0d99a5065ee082d9d9f62a20499b3dae2d0d7d21e62d84fe5) and run it as an MCP server with: osv-scanner experimental-mcp",
+  "marketplace": null,
+  "paid_detail": "INTAKE1: free; sends package names and versions to osv.dev",
+  "paid_status": "FREE",
+  "payload_sha256": null,
+  "plugin": null,
+  "public_mode": "POINTER",
+  "repository": "https://github.com/google/osv-scanner",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/google/osv-scanner/tree/1ee9155198d8701459969e99cf07c9520a7f2111",
+  "verified": false,
+  "version": "2.8.1"
+}

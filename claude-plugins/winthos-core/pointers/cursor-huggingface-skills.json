@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/huggingface-llm-trainer/SKILL.md:4",
+  "canonical_name": "huggingface-skills",
+  "capability_id": "cursor-huggingface-skills",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/huggingface/skills",
+  "host": "Cursor",
+  "install": "Install 'huggingface-skills' version 1.0.8 from the 'cursor-public' marketplace in Cursor, or from https://github.com/huggingface/skills. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "decfaff886e259fc73f05ca2090d8605c7d8b825161bf1b3ac146f16b8b63d8c",
+  "plugin": "huggingface-skills",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/huggingface/skills",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/huggingface/skills",
+  "verified": false,
+  "version": "1.0.8"
+}

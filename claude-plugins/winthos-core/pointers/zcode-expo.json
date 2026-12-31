@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 1",
+  "canonical_name": "expo",
+  "capability_id": "zcode-expo",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'expo' version 1.13.9 from the 'claude-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "R3: Expo EAS Observe metered service (fork paid-excluded.json; informational, not an exclusion)",
+  "paid_status": "PAID_OR_ACCOUNT_REQUIRED",
+  "payload_sha256": "968a7c3e5a8ec4c8e7b1f7a61a084cdca9fa3c39f038e4b67fb342b0fa1ad800",
+  "plugin": "expo",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'claude-plugins-official', plugin 'expo'",
+  "verified": false,
+  "version": "1.13.9"
+}

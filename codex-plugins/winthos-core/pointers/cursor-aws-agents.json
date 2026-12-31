@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-agents",
+  "capability_id": "cursor-aws-agents",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/aws/agent-toolkit-for-aws",
+  "host": "Cursor",
+  "install": "Install 'aws-agents' version 1.0.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/aws/agent-toolkit-for-aws. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "997efd8a543bf33b519838017c2b894b50a46f2fb754e185ddd7754ba8c4261c",
+  "plugin": "aws-agents",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws",
+  "verified": false,
+  "version": "1.0.0"
+}

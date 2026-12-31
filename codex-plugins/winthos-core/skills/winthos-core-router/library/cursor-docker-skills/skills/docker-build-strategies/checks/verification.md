@@ -1,3 +1,5 @@
+> Notice of modification (Winthos distribution, 2026-12-21): Modified from upstream Apache-2.0 source to replace local credential and SSH directory paths with placeholders. See MODIFICATIONS.md (Apache-2.0 section 4(b)).
+
 # Verification Runbook
 
 Use these checks to verify a generated Dockerfile meets quality standards.
@@ -110,7 +112,7 @@ grep -nE 'StrictHostKeyChecking[[:space:]=]+no' Dockerfile
 ```
 
 - `ssh-add -l` should list only the key this build needs. If it lists more, run the build from a dedicated agent (in an interactive terminal, `ssh-agent bash`, then `ssh-add <key-file>`) instead of removing keys from the user's agent.
-- The `RUN` that fetches over SSH populates `/root/.ssh/known_hosts` in the same step (for example with `ssh-keyscan`) instead of disabling host-key checking.
+- The `RUN` that fetches over SSH populates `<ROOT_SSH_DIR>/known_hosts` in the same step (for example with `ssh-keyscan`) instead of disabling host-key checking.
 - `--ssh default=<key-file>` works only with an unencrypted key file. BuildKit rejects passphrase-protected keys in this form (`this private key is passphrase protected`), so load those into an agent and pass `--ssh default`.
 
 ## 5. Layer count

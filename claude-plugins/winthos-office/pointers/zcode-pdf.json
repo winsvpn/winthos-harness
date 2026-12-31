@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/pdf/SKILL.md:7",
+  "canonical_name": "pdf",
+  "capability_id": "zcode-pdf",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'pdf' version 0.2.11 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "4c02634860c3311b74be5443a22b7dea39a6e20510a9d6c573015f9f7689e575",
+  "plugin": "pdf",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'pdf'",
+  "verified": false,
+  "version": "0.2.11"
+}

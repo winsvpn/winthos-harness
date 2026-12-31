@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "aws-startup-advisor",
+  "capability_id": "cursor-aws-startup-advisor",
+  "domain": "winthos-bizops",
+  "homepage": "https://github.com/aws/agent-toolkit-for-aws",
+  "host": "Cursor",
+  "install": "Install 'aws-startup-advisor' version 2.1.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/aws/agent-toolkit-for-aws. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "449a37743e885198e22e92e3a7941a54350efa8d24cc6c10e9edd6c6fb004378",
+  "plugin": "aws-startup-advisor",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/aws/agent-toolkit-for-aws",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/aws/agent-toolkit-for-aws",
+  "verified": false,
+  "version": "2.1.0"
+}

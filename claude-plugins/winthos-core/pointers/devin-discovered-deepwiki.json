@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "deepwiki",
+  "capability_id": "devin-discovered-deepwiki",
+  "domain": "winthos-core",
+  "homepage": "https://devin.ai",
+  "host": "Devin CLI",
+  "install": "Install 'deepwiki' version 1cdf1ae1e52896e2a5a30bab67886488a61bd951 from the 'github.com/CognitionAI/devin-marketplace' marketplace in Devin CLI, or from https://devin.ai. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "github.com/CognitionAI/devin-marketplace",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "4c7f9cd3aa4895580b78327f4d44e4cbc45b93e86b4e3d6d3ab03b96ed81a9f8",
+  "plugin": "deepwiki",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://devin.ai",
+  "verified": false,
+  "version": "1cdf1ae1e52896e2a5a30bab67886488a61bd951"
+}

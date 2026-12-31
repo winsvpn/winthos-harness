@@ -1,0 +1,21 @@
+{
+  "basis": "REG-Q2: third-party account required without dated live free-tier check; local track only",
+  "canonical_name": "enterprise-search",
+  "capability_id": "claude-enterprise-search",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'enterprise-search' version 1.3.0 from Claude desktop (Cowork plugin). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "I6b deciding location skills/search/SKILL.md:28",
+  "paid_status": "FREE_TIER_ACCOUNT",
+  "payload_sha256": "85e1c756bcf9898fe6c5b613c5840480cfd070c4c48f6e1d6e49d60f72cb914f",
+  "plugin": "enterprise-search",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude desktop (Cowork plugin), 'enterprise-search'",
+  "verified": false,
+  "version": "1.3.0"
+}

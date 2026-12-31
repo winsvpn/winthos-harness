@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx PROPRIETARY is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "template-creator",
+  "capability_id": "codex-runtime-template-creator",
+  "domain": "winthos-office",
+  "homepage": "https://openai.com/",
+  "host": "Codex (runtime plugins)",
+  "install": "Install 'template-creator' version 26.1130.10127 from the 'openai-primary-runtime' marketplace in Codex (runtime plugins), or from https://github.com/openai/openai. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-primary-runtime",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "6fa5acbb13043d34ac82bc484c694867f8285bb1170f36870b39e5137039fa4d",
+  "plugin": "template-creator",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/openai/openai",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "PROPRIETARY",
+  "upstream": "https://github.com/openai/openai",
+  "verified": false,
+  "version": "26.1130.10127"
+}

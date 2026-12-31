@@ -42,7 +42,7 @@ Distinguish local parallel evaluation from changing the distributed message sche
 
 **Changed contract or distribution.** State the proposed new contract and identify the affected callers, assumptions, simulator steps or hybrid transitions. Localize new reasoning to those dependencies without assuming that a small textual patch suffices. Record the exact compared experiments/views and classify each proposed replacement as exact, statistical or computational. Leave unsupported replacements open rather than treating a successful test as their justification.
 
-When a replacement argument is supplied, check its direction: an allowed adversary against the modified object must be converted to one covered by the existing argument. Retain the governing quantifiers, available oracle/setup interfaces, simulator dependencies, reduction overhead and query bounds. Account for every changed experiment and repeated replacement in the definition's advantage convention; do not assign a universal additive error per code edit. Use [specification and distributions](specification-and-distributions.md) for history-dependent sampling and challenge timing.
+When a replacement argument is supplied, check its direction: an allowed adversary against the modified object must be converted to one covered by the existing argument. Retain the governing quantifiers, available oracle/setup interfaces, simulator dependencies, reduction overhead and query bounds. Account for every changed experiment and repeated replacement in the definition's advantage convention; do not assign a universal additive error per code edit. Use [specification and distributions](specification-and.md) for history-dependent sampling and challenge timing.
 
 ## Keep a proportionate change record
 

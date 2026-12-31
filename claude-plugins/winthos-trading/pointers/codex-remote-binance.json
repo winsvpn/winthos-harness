@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "binance",
+  "capability_id": "codex-remote-binance",
+  "domain": "winthos-trading",
+  "homepage": null,
+  "host": "Codex",
+  "install": "Install 'binance' version 5.0.1 from the 'openai-curated-remote' marketplace in Codex. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-curated-remote",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "62810c289054f701d38ad132883975ab92d7b8c7c4db6beca8fcb07d5e3f4a03",
+  "plugin": "binance",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Codex marketplace 'openai-curated-remote', plugin 'binance'",
+  "verified": false,
+  "version": "5.0.1"
+}

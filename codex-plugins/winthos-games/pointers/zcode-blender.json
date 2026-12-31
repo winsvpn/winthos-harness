@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx AGPL-3.0 is not a listed redistributable license; no license text present; license blockers: 2",
+  "canonical_name": "blender",
+  "capability_id": "zcode-blender",
+  "domain": "winthos-games",
+  "homepage": "https://www.blender.org",
+  "host": "ZCode",
+  "install": "Install 'blender' version 0.4.1 from the 'zcode-plugins-official' marketplace in ZCode, or from https://github.com/blender/blender. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "130395466407a750509f70f48de124e442b60b57e22dfecab6833fd28c6e9e53",
+  "plugin": "blender",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/blender/blender",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "AGPL-3.0",
+  "upstream": "https://github.com/blender/blender",
+  "verified": false,
+  "version": "0.4.1"
+}

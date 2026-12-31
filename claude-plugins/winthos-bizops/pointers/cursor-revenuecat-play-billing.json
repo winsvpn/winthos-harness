@@ -1,0 +1,21 @@
+{
+  "basis": "registry: license blockers: 20",
+  "canonical_name": "revenuecat-play-billing",
+  "capability_id": "cursor-revenuecat-play-billing",
+  "domain": "winthos-bizops",
+  "homepage": "https://www.revenuecat.com/guides/revenuecat-android-sdk",
+  "host": "Cursor",
+  "install": "Install 'revenuecat-play-billing' version 1.0.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/RevenueCat/ai-toolkit. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "fbb2cb06b12954141e7e3405c017af41fa03548f1f4c26aeea7eb68d42370467",
+  "plugin": "revenuecat-play-billing",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/RevenueCat/ai-toolkit",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/RevenueCat/ai-toolkit",
+  "verified": false,
+  "version": "1.0.0"
+}

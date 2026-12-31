@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: MIT (scancode confirmed); runtime is the pinned PyPI package run locally, so no source is vendored",
+  "canonical_name": "ecfr-federal-register-mcp",
+  "capability_id": "upstream-ecfr-federal-register-mcp",
+  "domain": "winthos-legal",
+  "homepage": "https://github.com/1102tools-dev/federal-contracting-mcps",
+  "host": "any MCP client (stdio)",
+  "install": "Run locally with exact pins, never --refresh-package: uvx --from ecfr-mcp==1.1.32 ecfr-mcp and uvx --from federal-register-mcp==1.0.28 federal-register-mcp (PyPI wheel sha256 7acbca9e9c337117025041c540eede3c52bd805f2c3cc8a2b344cc7b80c19872 and 87465adf6ca2f7cc14049e29a113fd26f41838dbc6572bd8740388f5d8447475). Source tags ecfr/v1.1.32 (commit a7a69f05968ee254b6f310b5afaaaba00ef6c2f0) and v1.0.39 (commit 591a1b2484da8f05a47ae6e7289386d6222b7b1c).",
+  "marketplace": null,
+  "paid_detail": "INTAKE1: free, no key; public eCFR and Federal Register APIs",
+  "paid_status": "FREE",
+  "payload_sha256": null,
+  "plugin": null,
+  "public_mode": "POINTER",
+  "repository": "https://github.com/1102tools-dev/federal-contracting-mcps",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/1102tools-dev/federal-contracting-mcps/tree/a7a69f05968ee254b6f310b5afaaaba00ef6c2f0",
+  "verified": false,
+  "version": "ecfr-mcp 1.1.32, federal-register-mcp 1.0.28"
+}

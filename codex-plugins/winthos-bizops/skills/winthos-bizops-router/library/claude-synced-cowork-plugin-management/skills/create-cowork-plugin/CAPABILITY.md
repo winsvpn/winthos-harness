@@ -125,9 +125,9 @@ workflows in terms of categories rather than specific products.
 | Project tracker | `~~project tracker` | Linear, Asana, Jira             |
 ```
 
-### ${CODEX_PLUGIN_ROOT} Variable
+### ${PLUGIN_ROOT} Variable
 
-Use `${CODEX_PLUGIN_ROOT}` for all intra-plugin path references in hooks and MCP configs. Never hardcode absolute paths.
+Use `${PLUGIN_ROOT}` for all intra-plugin path references in hooks and MCP configs. Never hardcode absolute paths.
 
 ## Guided Workflow
 
@@ -224,8 +224,8 @@ If the user says "whatever you think is best," provide specific recommendations 
 
 - **Skills** use progressive disclosure: lean SKILL.md body (under 3,000 words), detailed content in `references/`. Frontmatter description must be third-person with specific trigger phrases. Skill bodies are instructions FOR Claude, not messages to the user — write them as directives about what to do.
 - **Agents** need a description with `<example>` blocks showing triggering conditions, plus a system prompt in the markdown body.
-- **Hooks** config goes in `hooks/hooks.json`. Use `${CODEX_PLUGIN_ROOT}` for script paths. Prefer prompt-based hooks for complex logic.
-- **MCP configs** go in `.mcp.json` at plugin root. Use `${CODEX_PLUGIN_ROOT}` for local server paths. Document required env vars in README.
+- **Hooks** config goes in `hooks/hooks.json`. Use `${PLUGIN_ROOT}` for script paths. Prefer prompt-based hooks for complex logic.
+- **MCP configs** go in `.mcp.json` at plugin root. Use `${PLUGIN_ROOT}` for local server paths. Document required env vars in README.
 
 ### Phase 5: Review & Package
 
@@ -260,7 +260,7 @@ The `.plugin` file will appear in the chat as a rich preview where the user can 
 - **Clear trigger phrases**: Skill descriptions should include specific phrases users would say. Agent descriptions should include `<example>` blocks.
 - **Skills are for Claude**: Write skill body content as instructions for Claude to follow, not documentation for the user to read.
 - **Imperative writing style**: Use verb-first instructions in skills ("Parse the config file," not "You should parse the config file").
-- **Portability**: Always use `${CODEX_PLUGIN_ROOT}` for intra-plugin paths, never hardcoded paths.
+- **Portability**: Always use `${PLUGIN_ROOT}` for intra-plugin paths, never hardcoded paths.
 - **Security**: Use environment variables for credentials, HTTPS for remote servers, least-privilege tool access.
 
 ## Additional Resources

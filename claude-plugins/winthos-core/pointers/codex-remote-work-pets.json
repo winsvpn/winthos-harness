@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx PROPRIETARY is not a listed redistributable license; no license text present; license blockers: 2",
+  "canonical_name": "work-pets",
+  "capability_id": "codex-remote-work-pets",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Codex (remote plugin)",
+  "install": "Install 'work-pets' version 0.1.6 from Codex (remote plugin). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "4d3d83b5a63a9ac9c22c844d13207d2af6a960b7bf12dd90e5bfba331ef36a30",
+  "plugin": "work-pets",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "PROPRIETARY",
+  "upstream": "Codex (remote plugin), 'work-pets'",
+  "verified": false,
+  "version": "0.1.6"
+}

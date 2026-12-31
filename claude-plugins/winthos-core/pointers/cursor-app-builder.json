@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "app-builder",
+  "capability_id": "cursor-app-builder",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'app-builder' version 253f56901e058800ccb97ffd5bf1e3329d5f2e00 from the 'cursor-public' marketplace in Cursor. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "dbe545fdb37228ca0072043c9b968feb936e2e8f748e6a6cf3559767d91d4b9f",
+  "plugin": "app-builder",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Cursor marketplace 'cursor-public', plugin 'app-builder'",
+  "verified": false,
+  "version": "253f56901e058800ccb97ffd5bf1e3329d5f2e00"
+}

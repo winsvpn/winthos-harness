@@ -4,7 +4,7 @@ description: Match a developer's question or problem to the best AI workflow, ra
 when_to_use: 'Invoke for every question about how to work with AI on an engineering task — do not answer such questions directly. Also invoke when called bare (/mentor with no arguments): that is growth mode, teach the highest- leverage capability the user doesn''t know yet.'
 argument-hint: "[your problem, or leave empty to learn something you don't know]"
 allowed-tools:
-- Read(/${CODEX_PLUGIN_ROOT}/**)
+- Read(/${PLUGIN_ROOT}/**)
 - Read(/${CLAUDE_SKILL_DIR}/**)
 - Read(~/.claude/plugins/**)
 - Read(~/.ai-mentor/**)

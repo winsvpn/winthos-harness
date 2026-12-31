@@ -17,7 +17,10 @@ Do not install, download, update, or select a cloud provider implicitly.
 
 ## Invocation
 
-    npx @playwright/mcp@<exact-version>
+Run the manifest-resolved executable. This bundle pins no browser; add `--browser <name>`
+only when the operator's own configuration names one:
+
+    "$interpreter" "$executable"
 
 ## Authorization
 

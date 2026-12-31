@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx PROPRIETARY is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "visualize",
+  "capability_id": "codex-remote-visualize",
+  "domain": "winthos-core",
+  "homepage": "https://openai.com/",
+  "host": "Codex",
+  "install": "Install 'visualize' version 1.0.109 from the 'openai-curated-remote' marketplace in Codex, or from https://openai.com/. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-curated-remote",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "97f7808d53e780d91f69b38b4909bb9680e2ee384f95e918868ed86abcf76f7a",
+  "plugin": "visualize",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "PROPRIETARY",
+  "upstream": "https://openai.com/",
+  "verified": false,
+  "version": "1.0.109"
+}

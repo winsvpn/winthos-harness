@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/docx/SKILL.md:7",
+  "canonical_name": "documents",
+  "capability_id": "zcode-documents",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'documents' version 0.2.10 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "853a79e64505c684567719b7707ff293565accfcfa1e9bc668634a64f9c074d8",
+  "plugin": "documents",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'documents'",
+  "verified": false,
+  "version": "0.2.10"
+}

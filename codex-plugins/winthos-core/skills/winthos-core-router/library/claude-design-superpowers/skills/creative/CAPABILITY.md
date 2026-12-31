@@ -9,7 +9,7 @@ Router for creative-direction sub-agents. Use when no design language exists yet
 
 ## Maturity Detection
 
-Follow `${CODEX_PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
+Follow `${PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
 
 - **L0 (Greenfield):** Full creative freedom — all options open. Output feeds into DESIGN.md via /map-design after exploration.
 - **L1 (DESIGN.md exists):** Refine the existing design language. Load DESIGN.md as a constraint. Propose additions that extend it coherently. Refresh requests route to Refresh Strategist; the refresh lands as DESIGN.md updates.
@@ -20,12 +20,12 @@ Always announce the detected level before proceeding.
 
 ## Figma inspection
 
-If a request asks you to look at, refresh, or pull references from a Figma file (e.g. "moodboard from our current file", "explore within our existing screens"), route through `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`. At L0/L1 the adapter is **always unset** — do not imply a live inspection: either fire the install pitch (`/figma-setup`) or proceed from DESIGN.md / provided images and say which. `/creative`'s core exploration does not require Figma; never block direction work on a missing bridge.
+If a request asks you to look at, refresh, or pull references from a Figma file (e.g. "moodboard from our current file", "explore within our existing screens"), route through `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`. At L0/L1 the adapter is **always unset** — do not imply a live inspection: either fire the install pitch (`/figma-setup`) or proceed from DESIGN.md / provided images and say which. `/creative`'s core exploration does not require Figma; never block direction work on a missing bridge.
 
 ## Always Load
 
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/creative-direction.md` (L2 — creative domain)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/creative-direction.md` (L2 — creative domain)
 
 ## Sub-Agent Router
 
@@ -45,15 +45,15 @@ If the request is unclear, ask: "Which aspect do you want to explore — mood/th
 
 ## Imagery in deliverables
 
-Whenever a chosen direction implies photography, illustration, or generated imagery (hero art, moodboard tiles, campaign shots), offer the production path from `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md`: generate/edit via available image tooling (ask first, label AI-drafted), or deliver an image brief + SVG/CSS placeholder when no raster tooling is available. Never leave silent gray boxes; never present placeholder imagery as final.
+Whenever a chosen direction implies photography, illustration, or generated imagery (hero art, moodboard tiles, campaign shots), offer the production path from `${PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md`: generate/edit via available image tooling (ask first, label AI-drafted), or deliver an image brief + SVG/CSS placeholder when no raster tooling is available. Never leave silent gray boxes; never present placeholder imagery as final.
 
 ---
 
 ## Sub-Agent: Moodboard Generator
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` when the exploration involves photography, illustration, or imagery direction; `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/brand-design.md` when the brief is brand-level (rebrand, identity). Otherwise none — `creative-direction.md` covers the moodboard method.
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` when the exploration involves photography, illustration, or imagery direction; `${PLUGIN_ROOT}/skills/shared/knowledge/brand-design.md` when the brief is brand-level (rebrand, identity). Otherwise none — `creative-direction.md` covers the moodboard method.
 
-**Optional L3 query:** `Grep pattern="<emotion keyword>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for emotional association backing; `Grep pattern="<style name or trait>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` for named-style recipes and caveats.
+**Optional L3 query:** `Grep pattern="<emotion keyword>" path="${PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for emotional association backing; `Grep pattern="<style name or trait>" path="${PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` for named-style recipes and caveats.
 
 ### Ask first
 
@@ -66,7 +66,7 @@ Ask **at most 3** (the shared "ask 2–3" contract):
 ### Workflow
 
 1. Confirm or derive a **theme statement** using the `<adjective> + <adjective> + <noun>` template from `creative-direction.md`.
-2. Query `style-contexts.csv` with the sector/audience keywords from the design read (`Grep pattern="<sector keyword>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/style-contexts.csv"`) — the matching row names FIT/AVOID style families plus typography and palette direction. Then identify 5–7 reference touchpoints (existing design systems, art movements, industrial design objects, domains with analogous character). Do not use brand names as final answers — extract their underlying traits.
+2. Query `style-contexts.csv` with the sector/audience keywords from the design read (`Grep pattern="<sector keyword>" path="${PLUGIN_ROOT}/skills/shared/data/style-contexts.csv"`) — the matching row names FIT/AVOID style families plus typography and palette direction. Then identify 5–7 reference touchpoints (existing design systems, art movements, industrial design objects, domains with analogous character). Do not use brand names as final answers — extract their underlying traits.
 3. Extract 3–5 design traits per reference (e.g., "high contrast ratios", "generous whitespace", "mechanical precision").
 4. Synthesize traits into 3 theme variants tuned to the creativity dial: safe, balanced, bold — drawn from *distinct* style families per the Style Library range rule (three intensities of one family is false variety). When the brief or dials suggest a recognizable style family, anchor that variant to it via a `visual-styles.csv` lookup — cite the concrete recipe and carry its when-to-avoid caveat; otherwise keep variants trait-based. Respect the context row's FIT/AVOID lists; name the constraint when it excludes a family.
 5. Present as a table:
@@ -87,9 +87,9 @@ Theme table + next-step prompt. No narrative paragraphs. Keep the table scannabl
 
 ## Sub-Agent: Palette Architect
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/color-theory.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/color-theory.md`
 
-**Optional L3 query:** `Grep pattern="color" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for color-psychology backing on key choices.
+**Optional L3 query:** `Grep pattern="color" path="${PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for color-psychology backing on key choices.
 
 ### Ask first
 
@@ -132,9 +132,9 @@ Offer to hand off to Typography Director or token-naming via /ds-make.
 
 ## Sub-Agent: Typography Director
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/typography.md`; `${CODEX_PLUGIN_ROOT}/skills/shared/font-availability.md` (availability probes + marks)
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/typography.md`; `${PLUGIN_ROOT}/skills/shared/font-availability.md` (availability probes + marks)
 
-**Optional L3 query:** `Grep pattern="readab" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for cognitive load references; `Grep pattern="<typography class or context hook>" -i path="${CODEX_PLUGIN_ROOT}/skills/shared/data/typography-styles.csv"` for ranked, sourced candidates per classification (used by the resolver).
+**Optional L3 query:** `Grep pattern="readab" path="${PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for cognitive load references; `Grep pattern="<typography class or context hook>" -i path="${PLUGIN_ROOT}/skills/shared/data/typography-styles.csv"` for ranked, sourced candidates per classification (used by the resolver).
 
 ### Ask first
 
@@ -173,9 +173,9 @@ Offer to feed into Layout Strategist or /ds-make Token Architect next.
 
 ## Sub-Agent: Layout Strategist
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/layout.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/layout.md`
 
-**Optional L3 query:** `Grep pattern="navigation\|grid\|spacing" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/usability.csv"` for layout usability anchors.
+**Optional L3 query:** `Grep pattern="navigation\|grid\|spacing" path="${PLUGIN_ROOT}/skills/shared/data/usability.csv"` for layout usability anchors.
 
 ### Ask first
 
@@ -222,9 +222,9 @@ Offer to generate DESIGN.md via /map-design, or proceed to /ds-make for token sc
 
 ## Sub-Agent: Refresh Strategist
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md` (craft tells — what reads dated vs. crafted). At L2/L3 also load `.ds-context.md` per `${CODEX_PLUGIN_ROOT}/skills/shared/ds-context-loader.md`.
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md` (craft tells — what reads dated vs. crafted). At L2/L3 also load `.ds-context.md` per `${PLUGIN_ROOT}/skills/shared/ds-context-loader.md`.
 
-**Optional L3 query:** `Grep pattern="<style name or trait>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` — style recipes carry era markers and caveats useful for dating a language and picking its evolution target.
+**Optional L3 query:** `Grep pattern="<style name or trait>" path="${PLUGIN_ROOT}/skills/shared/data/visual-styles.csv"` — style recipes carry era markers and caveats useful for dating a language and picking its evolution target.
 
 **Maturity behavior:** This sub-agent needs something to refresh. At L0, say so and hand off to Moodboard Generator (nothing exists yet — that's a first-direction task, not a refresh). At L1, the refresh lands as DESIGN.md updates. At L2/L3, every visual change must map to a token/component migration — propose the design moves here, route execution to /ds-make (never restyle ad hoc over a DS).
 
@@ -255,9 +255,9 @@ Keep/evolve/retire table + depth recommendation + migration bridge. Every "retir
 
 ## Sub-Agent: Brand Architect
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/brand-design.md` (two-layer brand knowledge: universal principles + named typologies) and `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` (imagery is a brand asset). `creative-direction.md` (already loaded) provides the theme statement method.
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/brand-design.md` (two-layer brand knowledge: universal principles + named typologies) and `${PLUGIN_ROOT}/skills/shared/knowledge/art-direction.md` (imagery is a brand asset). `creative-direction.md` (already loaded) provides the theme statement method.
 
-**Optional L3 query:** `Grep pattern="<emotion or association>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for association backing; `Grep pattern="story\|credib\|emotion" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` (SUCCES rows) for message-stickiness backing.
+**Optional L3 query:** `Grep pattern="<emotion or association>" path="${PLUGIN_ROOT}/skills/shared/data/psychological-principles.csv"` for association backing; `Grep pattern="story\|credib\|emotion" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` (SUCCES rows) for message-stickiness backing.
 
 **Maturity behavior:** Brand direction is upstream of product execution at every level. At L2/L3, brand moves that touch tokens/components route to /ds-make; this sub-agent defines the brand layer and its translation contract, never edits the DS directly.
 

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "doc-coauthoring",
+  "capability_id": "claude-synced-skill-doc-coauthoring",
+  "domain": "winthos-office",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'doc-coauthoring' version doc-coauthoring from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "80925d316a71ff9a145e79616c8d6fd8944c03125e480a5b192eb1082b3f77e8",
+  "plugin": "doc-coauthoring",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Claude (account-synced skill), 'doc-coauthoring'",
+  "verified": false,
+  "version": "doc-coauthoring"
+}

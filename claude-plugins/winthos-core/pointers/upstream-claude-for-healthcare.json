@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: README states 'Provided under Anthropic's terms of service'; no license file (scancode: no license detected), so no files are copied",
+  "canonical_name": "claude-for-healthcare",
+  "capability_id": "upstream-claude-for-healthcare",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/anthropics/healthcare",
+  "host": "Claude Code",
+  "install": "In Claude Code add the marketplace anthropics/healthcare pinned to commit d881d932bb4d0a9d6709ee0dde4e04094f0ea3c0 and install plugin healthcare (version 3.0.2). Review plugins/healthcare/.mcp.json first: it connects to hosted servers at hcls.mcp.claude.com and pubmed.mcp.claude.com and runs two local Node servers.",
+  "marketplace": "healthcare",
+  "paid_detail": "INTAKE1: free to install; access terms of the hosted CMS Coverage, ICD-10, NPI, Clinical Trials and PubMed servers not verified",
+  "paid_status": "UNCLEAR",
+  "payload_sha256": null,
+  "plugin": "healthcare",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/anthropics/healthcare",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://github.com/anthropics/healthcare/tree/d881d932bb4d0a9d6709ee0dde4e04094f0ea3c0",
+  "verified": false,
+  "version": "3.0.2"
+}

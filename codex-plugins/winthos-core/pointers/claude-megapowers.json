@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "megapowers",
+  "capability_id": "claude-megapowers",
+  "domain": "winthos-core",
+  "homepage": "https://github.com/lawzava/megapowers",
+  "host": "Claude desktop (Cowork plugin)",
+  "install": "Install 'megapowers' version 0.34.0 from Claude desktop (Cowork plugin), or from https://github.com/lawzava/megapowers. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "55fb756683668fdecbec0830e29e21da8fa237f5cb80ad41ec3526eeeab76029",
+  "plugin": "megapowers",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/lawzava/megapowers",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/lawzava/megapowers",
+  "verified": false,
+  "version": "0.34.0"
+}

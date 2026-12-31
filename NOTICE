@@ -1,0 +1,12 @@
+Winthos Harness
+Copyright (c) 2026 Winthos Contributors
+
+Winthos-authored engine scripts, CLI wrappers, hooks, security gates, and
+authored skills in this repository are distributed under the MIT License
+(see LICENSE).
+
+Third-party skills, plugins, and tool definitions distributed via Track B (OSS)
+release bundles retain their respective upstream licenses (including MIT,
+Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, CC0-1.0, Unlicense, and
+CC-BY-SA-4.0) and are accompanied by their upstream license texts and
+THIRD_PARTY_NOTICES.md in generated release archives.

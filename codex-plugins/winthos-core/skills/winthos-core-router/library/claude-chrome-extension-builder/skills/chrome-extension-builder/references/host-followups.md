@@ -22,9 +22,9 @@ Unless periodic updates requested, stay quiet unchanged/non-actionable and notif
 ## Optional record commands
 
 ```sh
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" job PROJECT --input job-input.json
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" jobs PROJECT
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" job-state PROJECT --job JOB_ID --state activation-recorded --input activation-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" job PROJECT --input job-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" jobs PROJECT
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" job-state PROJECT --job JOB_ID --state activation-recorded --input activation-input.json
 ```
 
 Job: `{id, kind: "continuation"|"feedback-triage"|"compatibility"|"release-readiness"|"post-release", source_identifier, timezone, cadence, context_pointer: ".extension-builder/project.json", allowed_actions: ["inspect","report"], allowed_tools: [], budget_minutes, notification: "actionable"|"digest"|"silent"}`. Only actual authorized tools. Activation: `{host, scheduler_reference, activation_evidence}` with real relative evidence file. Paused/stopped bookkeeping follows actual host readback. Commands cannot install/execute/wake/pause/delete schedules. Report actual outcomes separately.

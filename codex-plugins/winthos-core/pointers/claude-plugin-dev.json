@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): skills/skill-development/references/skill-creator-original.md:4",
+  "canonical_name": "plugin-dev",
+  "capability_id": "claude-plugin-dev",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Claude Code",
+  "install": "Install 'plugin-dev' version 0.1.2 from the 'claude-plugins-official' marketplace in Claude Code. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "I6b deciding location skills/mcp-integration/SKILL.md:16",
+  "paid_status": "FALSE_HIT",
+  "payload_sha256": "49dbc5e011f18db5de2143d82d6a619f9042941662d8b5ffa52526deaec00bee",
+  "plugin": "plugin-dev",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude Code marketplace 'claude-plugins-official', plugin 'plugin-dev'",
+  "verified": false,
+  "version": "0.1.2"
+}

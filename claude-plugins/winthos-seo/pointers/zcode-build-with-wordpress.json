@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx LGPL-2.1 is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "build-with-wordpress",
+  "capability_id": "zcode-build-with-wordpress",
+  "domain": "winthos-seo",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'build-with-wordpress' version 0.0.2 from the 'claude-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "8b36a3670e17765ac03d3832c924825cd70fc2eb27fb6ce7ed57fbee4bfd2e93",
+  "plugin": "build-with-wordpress",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "LGPL-2.1",
+  "upstream": "ZCode marketplace 'claude-plugins-official', plugin 'build-with-wordpress'",
+  "verified": false,
+  "version": "0.0.2"
+}

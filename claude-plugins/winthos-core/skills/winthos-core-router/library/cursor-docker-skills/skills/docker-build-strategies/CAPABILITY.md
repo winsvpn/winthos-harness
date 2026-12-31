@@ -5,6 +5,8 @@ license: Apache-2.0
 compatibility: Requires Docker 23.0+ (BuildKit default). On Docker 20.10–22.x, set DOCKER_BUILDKIT=1 before building.
 ---
 
+> Notice of modification (Winthos distribution, 2026-12-21): Modified from upstream Apache-2.0 source to replace local credential and SSH directory paths with placeholders. See MODIFICATIONS.md (Apache-2.0 section 4(b)).
+
 # Docker Build Strategies
 
 ## Overview
@@ -62,7 +64,7 @@ See `references/layer-caching.md` for detailed cache invalidation rules and cach
 Never bake credentials into the image. Use BuildKit secrets and SSH mounts so credentials are available only during the specific `RUN` step that needs them, and never persist in any layer or `docker history` output.
 
 1. **Do NOT** pass credentials through `ARG` or `ENV`. Both end up in the image layers and are inspectable via `docker history`.
-2. **Do NOT** `COPY` credential files into the build context: `.npmrc`, `.pypirc`, `.netrc`, `pip.conf`, Maven `settings.xml`, `.env`, cloud credentials (`~/.aws/credentials`, `~/.config/gcloud/`, service-account JSON files, `~/.azure/`), secret-manager tokens (`~/.vault-token`), package-registry tokens (`~/.cargo/credentials.toml`), TLS keys (`*.pem`, `*.p12`), `kubeconfig`, SSH keys (`id_rsa`, `id_dsa`, `id_ed25519`, `id_ecdsa`). Even when the final stage does not copy them forward, they live in intermediate layers and the build cache.
+2. **Do NOT** `COPY` credential files into the build context: `.npmrc`, `.pypirc`, `.netrc`, `pip.conf`, Maven `settings.xml`, `.env`, cloud credentials (`<AWS_CREDENTIALS_FILE>`, `~/.config/gcloud/`, service-account JSON files, `~/.azure/`), secret-manager tokens (`~/.vault-token`), package-registry tokens (`~/.cargo/credentials.toml`), TLS keys (`*.pem`, `*.p12`), `kubeconfig`, SSH keys (`id_rsa`, `id_dsa`, `id_ed25519`, `id_ecdsa`). Even when the final stage does not copy them forward, they live in intermediate layers and the build cache.
 3. **Do NOT** echo, write, or expand the secret value inside a `RUN` command in a way that persists it to a layer or emits it to build logs. Access the secret file (e.g., `/run/secrets/<id>`, or directly via the mount `target=`) — never `echo "$(cat /run/secrets/X)"`, never substitute it into a shell argument that will be logged with `--progress=plain`.
 4. **Use `RUN --mount=type=secret`** for package manager registry credentials:
    ```dockerfile
@@ -74,8 +76,8 @@ Never bake credentials into the image. Use BuildKit secrets and SSH mounts so cr
 5. **Use `RUN --mount=type=ssh`** for fetching private Git repositories or modules. The build container has no `known_hosts` by default — populate it inside the same `RUN`:
    ```dockerfile
    RUN --mount=type=ssh \
-       mkdir -p -m 0700 /root/.ssh && \
-       ssh-keyscan github.com >> /root/.ssh/known_hosts && \
+       mkdir -p -m 0700 <ROOT_SSH_DIR> && \
+       ssh-keyscan github.com >> <ROOT_SSH_DIR>/known_hosts && \
        git clone git@github.com:org/private-repo.git
    ```
    Do NOT use `StrictHostKeyChecking=no` as a shortcut — it disables host-key verification entirely. `ssh-keyscan` accepts whatever host key the server presents each time the step runs; nothing is pinned between builds. For stronger assurance, compare it against the provider's published host key fingerprints, or write the published key into `known_hosts` instead of scanning.

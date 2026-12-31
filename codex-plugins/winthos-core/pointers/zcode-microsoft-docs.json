@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "microsoft-docs",
+  "capability_id": "zcode-microsoft-docs",
+  "domain": "winthos-core",
+  "homepage": "https://learn.microsoft.com",
+  "host": "ZCode",
+  "install": "Install 'microsoft-docs' version 0.3.1 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/microsoftdocs/mcp. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "20895ff497d79b5e257be7cae30a7ae8fab89b337adc456e455c655f3d0a21cd",
+  "plugin": "microsoft-docs",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/microsoftdocs/mcp",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://github.com/microsoftdocs/mcp",
+  "verified": false,
+  "version": "0.3.1"
+}

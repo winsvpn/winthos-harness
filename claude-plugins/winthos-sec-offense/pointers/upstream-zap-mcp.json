@@ -1,0 +1,21 @@
+{
+  "basis": "INTAKE1: Apache-2.0 (scancode confirmed); the runtime is a ZAP add-on inside ZAP, not a file payload",
+  "canonical_name": "zap-mcp",
+  "capability_id": "upstream-zap-mcp",
+  "domain": "winthos-sec-offense",
+  "homepage": "https://github.com/zaproxy/zap-extensions",
+  "host": "any MCP client with remote HTTP support (localhost only)",
+  "install": "In ZAP install the MCP Integration add-on 0.5.0 (release mcp-v0.5.0, asset mcp-alpha-0.5.0.zap, sha256 9d20780adcc7cdee465678e161b9a8cd5afc936a4d9a63066189b40dddf9eff5). In its options enable the server on port 8282 bound to localhost, generate a security key and enable 'Require security key'. Connect the MCP client to http://localhost:8282 with header Authorization set from ZAP_MCP_KEY. Firewall the port from other hosts. Scan only owner-authorized targets.",
+  "marketplace": null,
+  "paid_detail": "INTAKE1: free; needs a local ZAP install",
+  "paid_status": "FREE",
+  "payload_sha256": null,
+  "plugin": "mcp",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/zaproxy/zap-extensions",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/zaproxy/zap-extensions/tree/56238fd2d5417369687ec8af945fe1757e1fb7ef",
+  "verified": false,
+  "version": "0.5.0"
+}

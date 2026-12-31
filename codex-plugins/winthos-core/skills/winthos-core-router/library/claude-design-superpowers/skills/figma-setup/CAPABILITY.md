@@ -20,7 +20,7 @@ Check whether `mcp__pluginos__*` tools are already available in this session.
 
 ### Step 1 — Print the install pitch
 
-> **Maintenance note:** Steps 1–3 below are verbatim-identical to the install pitch in `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`. Keep them in sync when editing — only the closing line and the placement of the "Figma integration setup" heading (this skill places it inside the displayed block; the adapter places it above the block) legitimately differ.
+> **Maintenance note:** Steps 1–3 below are verbatim-identical to the install pitch in `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`. Keep them in sync when editing — only the closing line and the placement of the "Figma integration setup" heading (this skill places it inside the displayed block; the adapter places it above the block) legitimately differ.
 
 Show the user this verbatim:
 
@@ -71,9 +71,9 @@ The Bridge plugin is what actually talks to Figma — without it, PluginOS calls
 
 - **Do not** install plugins on the user's behalf. Claude Code does not expose a way to execute slash commands programmatically; the user pastes them once.
 - **Do not** edit `.ds-context.md` until `mcp__pluginos__get_status` returns connected. Premature writes lock the user into an unverified state.
-- **Do not** present Figma MCP as an alternative during setup. This command's job is to install PluginOS. Figma MCP is a manual-override path documented in `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`, not a peer choice.
+- **Do not** present Figma MCP as an alternative during setup. This command's job is to install PluginOS. Figma MCP is a manual-override path documented in `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`, not a peer choice.
 
 ## Cross-references
 
-- Routing rules and tool mapping: `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`
-- Field reference for `.ds-context.md`: `${CODEX_PLUGIN_ROOT}/skills/shared/ds-context-schema.md`
+- Routing rules and tool mapping: `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`
+- Field reference for `.ds-context.md`: `${PLUGIN_ROOT}/skills/shared/ds-context-schema.md`

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "browser-use",
+  "capability_id": "cursor-browser-use",
+  "domain": "winthos-qa",
+  "homepage": "https://browser-use.com",
+  "host": "Cursor",
+  "install": "Install 'browser-use' version 0.1.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/browser-use/plugins. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "0038710ecb7328c2d76e23a6679fe3c63686a51223912526171acbd22cb0c220",
+  "plugin": "browser-use",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/browser-use/plugins",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/browser-use/plugins",
+  "verified": false,
+  "version": "0.1.0"
+}

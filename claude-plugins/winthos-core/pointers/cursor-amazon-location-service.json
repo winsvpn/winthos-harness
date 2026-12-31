@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "amazon-location-service",
+  "capability_id": "cursor-amazon-location-service",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "Cursor",
+  "install": "Install 'amazon-location-service' version 1.1.0 from the 'cursor-public' marketplace in Cursor, or from https://github.com/awslabs/agent-plugins. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "cursor-public",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "fb35f68ee7af0bac36d1983586c12c90238bf8f5ee37953251728843988c67d1",
+  "plugin": "amazon-location-service",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/awslabs/agent-plugins",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "https://github.com/awslabs/agent-plugins",
+  "verified": false,
+  "version": "1.1.0"
+}

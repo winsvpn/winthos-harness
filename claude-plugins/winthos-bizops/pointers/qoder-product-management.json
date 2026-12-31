@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present",
+  "canonical_name": "product-management",
+  "capability_id": "qoder-product-management",
+  "domain": "winthos-bizops",
+  "homepage": null,
+  "host": "Qoder",
+  "install": "Install 'product-management' version 1.1.1 from the 'qoder-marketplace' marketplace in Qoder. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "qoder-marketplace",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "057a5040e3a59b958cecd99226743ba10927b6b444866db29466ab03dd1427d6",
+  "plugin": "product-management",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "Qoder marketplace 'qoder-marketplace', plugin 'product-management'",
+  "verified": false,
+  "version": "1.1.1"
+}

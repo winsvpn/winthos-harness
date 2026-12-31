@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "godot",
+  "capability_id": "zcode-godot",
+  "domain": "winthos-games",
+  "homepage": "https://godotengine.org",
+  "host": "ZCode",
+  "install": "Install 'godot' version 0.4.0 from the 'zcode-plugins-official' marketplace in ZCode, or from https://godotengine.org. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "abeddc97e5616257b9a2dae4fde16757d057a937df7c83ffb7409e1dc7c7b5fb",
+  "plugin": "godot",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://godotengine.org",
+  "verified": false,
+  "version": "0.4.0"
+}

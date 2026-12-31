@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "zcode-mcp-app-dev",
+  "capability_id": "zcode-zcode-mcp-app-dev",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'zcode-mcp-app-dev' version 0.1.1 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "9302ac707ff9b5fa7bf0ae9fd49db899e7bec34c44cfb33606e03e47d6e5a760",
+  "plugin": "zcode-mcp-app-dev",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'zcode-mcp-app-dev'",
+  "verified": false,
+  "version": "0.1.1"
+}

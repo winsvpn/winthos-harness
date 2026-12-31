@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "mcp-apps",
+  "capability_id": "zcode-mcp-apps",
+  "domain": "winthos-core",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'mcp-apps' version 0.1.0 from the 'claude-plugins-official' marketplace in ZCode, or from https://github.com/modelcontextprotocol/ext-apps. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "claude-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "99b96a24c69806d79a94c6991a2e00808af2eb8ddadf49344db67b76dae3b5a7",
+  "plugin": "mcp-apps",
+  "public_mode": "POINTER",
+  "repository": "https://github.com/modelcontextprotocol/ext-apps",
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "https://github.com/modelcontextprotocol/ext-apps",
+  "verified": false,
+  "version": "0.1.0"
+}

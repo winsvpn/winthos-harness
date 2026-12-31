@@ -1,0 +1,12 @@
+{
+  "build_id": "8f31c69660ff0c45",
+  "bundle_version": "0.2.138",
+  "content_excludes": [
+    "WINTHOS_TRACK.json"
+  ],
+  "content_sha256": "805be3f25a7b990554f7a566b402eb66314c9588818ecc5ca319e6eb55f8d6b0",
+  "domain": "winthos-qa",
+  "host": "claude",
+  "schema": "winthos-track-marker/1",
+  "track": "oss"
+}

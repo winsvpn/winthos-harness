@@ -1,6 +1,6 @@
 ---
 name: winthos-games-router
-description: Proactively use without waiting to be named when a task involves Unity, Godot, Unreal, Blender, 3D/CAD/glTF, robotics, creative media, and video. Routes on demand to 182 library capabilities and 4 shards for winthos-games.
+description: Proactively use without waiting to be named when a task involves Unity, Godot, Unreal, Blender, 3D/CAD/glTF, robotics, creative media, and video. Routes on demand to 32 library capabilities and 1 shards for winthos-games.
 ---
 
 # Winthos domain router
@@ -19,7 +19,4 @@ Modes: auto (default), local, off. auto searches the bundled capability index pl
 
 ## Library shards
 
-- 01: 55 (winthos-wrapper-gltf-transform+)
-- 02: 55 (claude-unity+)
-- 03: 55 (mcode-minimax-video+)
-- 04: 17 (zcode-unity+)
+- 01: 32 (winthos-wrapper-gltf-transform+)

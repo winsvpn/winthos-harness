@@ -1,0 +1,21 @@
+{
+  "basis": "registry: no license text present",
+  "canonical_name": "ios-simulator",
+  "capability_id": "zcode-ios-simulator",
+  "domain": "winthos-qa",
+  "homepage": null,
+  "host": "ZCode",
+  "install": "Install 'ios-simulator' version 0.1.0 from the 'zcode-plugins-official' marketplace in ZCode. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "zcode-plugins-official",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "c767c7e2c9dc47f9421d44356d1e94006ae72393036f6c6b95e161d53fb04dd5",
+  "plugin": "ios-simulator",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "MIT",
+  "upstream": "ZCode marketplace 'zcode-plugins-official', plugin 'ios-simulator'",
+  "verified": false,
+  "version": "0.1.0"
+}

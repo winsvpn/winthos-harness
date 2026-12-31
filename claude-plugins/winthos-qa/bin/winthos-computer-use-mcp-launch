@@ -93,6 +93,121 @@ def _normalize_platform_components(candidate: pathlib.Path) -> tuple[str, ...]:
     return components
 
 
+def _accounts_all_listed():
+    """True when a full account listing shows every user and group this Linux host can know.
+
+    A network service can answer for one name and still leave it out of a full listing. Only
+    sources that list everything count. sssd is often configured but absent; without its socket
+    and its saved caches it cannot supply an account. Lookup errors go to the caller, which must
+    not trust the group.
+    """
+    import re
+
+    def present(path):
+        try:
+            os.lstat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return False
+        return True
+
+    try:
+        with open("/etc/nsswitch.conf", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except FileNotFoundError:
+        lines = []  # The C library then reads only the local files.
+    for line in lines:
+        database, _, sources = line.partition("#")[0].partition(":")
+        if database.strip() not in ("passwd", "group", "initgroups"):
+            continue
+        for source in re.sub(r"\[[^\]]*\]", " ", sources).split():
+            if source == "sss":
+                if any(present("/var/lib/sss/" + name) for name in ("pipes/nss", "mc/passwd", "mc/group", "mc/initgroups")):
+                    return False
+            elif source == "systemd":
+                if present("/run/systemd/userdb") and any(
+                        not name.startswith("io.systemd.") for name in os.listdir("/run/systemd/userdb")):
+                    return False
+            elif source not in ("files", "altfiles", "extrausers"):
+                return False
+    return True
+
+
+def _private_group_gid(euid, _cache={}):
+    """Return the gid of this Linux user's private group, or None when that is not proven.
+
+    Proven means: the user's primary group has the user's name, no other account has it as
+    primary group, no group entry with that gid has another member or a password, the account
+    listing is complete, and the gid is not remapped by a user namespace. The answer is kept
+    for the life of the process.
+    """
+    if euid not in _cache:
+        gid = None
+        try:
+            import grp
+            import pwd
+            me = pwd.getpwuid(euid)
+            users = pwd.getpwall()
+            groups = [group for group in grp.getgrall() if group.gr_gid == me.pw_gid]
+            with open("/proc/self/gid_map", encoding="ascii") as handle:
+                ranges = [[int(field) for field in line.split()] for line in handle]
+            if (
+                any(inner == outer and inner <= me.pw_gid < inner + size for inner, outer, size in ranges)
+                and any(user.pw_uid == euid and user.pw_name == me.pw_name for user in users)
+                and all(user.pw_uid == euid for user in users if user.pw_gid == me.pw_gid)
+                and groups
+                and all(
+                    group.gr_name == me.pw_name
+                    and set(group.gr_mem) <= {me.pw_name}
+                    and group.gr_passwd in ("", "x", "*", "!", "!*", "!!")
+                    for group in groups
+                )
+                and _accounts_all_listed()
+            ):
+                gid = me.pw_gid
+        except (ImportError, KeyError, OSError, ValueError):
+            gid = None
+        _cache[euid] = gid
+    return _cache[euid]
+
+
+def _unsafe_write_bits(st, where):
+    """True when the mode lets someone other than the caller or root write the object.
+
+    ``where`` is the open descriptor or the path that ``st`` describes. World write is never
+    safe. Group write is safe only on Linux, on the caller's own object, when its group is the
+    caller's private group (umask 002 is normal there) and the object has no ACL: with an ACL
+    the group bits are a mask and can hide write access for another named user. For root it is
+    never safe: a service that runs with group 0 is not root.
+    """
+    if st.st_mode & 0o002:
+        return True
+    if not st.st_mode & 0o020:
+        return False
+    if not sys.platform.startswith("linux") or not st.st_uid or st.st_uid != os.geteuid():
+        return True
+    if st.st_gid != _private_group_gid(st.st_uid):
+        return True
+    try:
+        return any(name.startswith("system.") and "acl" in name for name in os.listxattr(where))
+    except OSError:
+        return True
+
+
+def _unsafe_program_parent(parts: tuple[str, ...], st: os.stat_result, fd: int) -> bool:
+    """Like _unsafe_write_bits, but accept the usual group write of /Applications itself on a Mac.
+
+    ``parts`` is the path of the folder without the root. The other Winthos commands trust a
+    program below /Applications in the same way.
+    """
+    return _unsafe_write_bits(st, fd) and not (
+        sys.platform == "darwin"
+        and parts == ("Applications",)
+        and st.st_uid == 0
+        and st.st_gid == 80
+        and not st.st_mode & 0o002
+    )
+
+
 def _validate_clean_abs_path(raw: str, label: str) -> pathlib.Path:
     if not isinstance(raw, str) or not raw or "\x00" in raw:
         raise LaunchError(f"{label} must be a non-empty string")
@@ -145,7 +260,7 @@ def _open_regular_nofollow(
     dfd = os.open(path.anchor, dir_flags)
     ffd = -1
     try:
-        for comp in components[:-1]:
+        for depth, comp in enumerate(components[:-1], 1):
             try:
                 child = os.open(comp, dir_flags, dir_fd=dfd)
             except OSError as exc:
@@ -160,7 +275,9 @@ def _open_regular_nofollow(
                     raise LaunchError(f"non-directory ancestor rejected: {path}")
                 if dst.st_uid not in (0, euid):
                     raise LaunchError(f"untrusted ancestor owner rejected: {path}")
-                if dst.st_mode & 0o022:
+                # Only a program may lie below /Applications. The manifest that names it may not.
+                if (_unsafe_program_parent(components[:depth], dst, dfd) if check_executable
+                        else _unsafe_write_bits(dst, dfd)):
                     raise LaunchError(f"group/world-writable ancestor rejected: {path}")
         try:
             ffd = os.open(components[-1], file_flags, dir_fd=dfd)
@@ -174,7 +291,7 @@ def _open_regular_nofollow(
         if check_unwritable:
             if st.st_uid not in (0, euid):
                 raise LaunchError(f"untrusted file owner rejected: {path}")
-            if st.st_mode & 0o022:
+            if _unsafe_write_bits(st, ffd):
                 raise LaunchError(f"group/world-writable file rejected: {path}")
         if check_executable:
             if not (st.st_mode & 0o111):
@@ -358,7 +475,7 @@ def _dirfd_lstat_leaf(path: pathlib.Path) -> os.stat_result:
     euid = os.geteuid()
     dfd = os.open(path.anchor, dir_flags)
     try:
-        for comp in components[:-1]:
+        for depth, comp in enumerate(components[:-1], 1):
             try:
                 child = os.open(comp, dir_flags, dir_fd=dfd)
             except OSError as exc:
@@ -372,7 +489,7 @@ def _dirfd_lstat_leaf(path: pathlib.Path) -> os.stat_result:
                 raise LaunchError(f"non-directory ancestor rejected: {path}")
             if dst.st_uid not in (0, euid):
                 raise LaunchError(f"untrusted ancestor owner rejected: {path}")
-            if dst.st_mode & 0o022:
+            if _unsafe_program_parent(components[:depth], dst, dfd):
                 raise LaunchError(f"group/world-writable ancestor rejected: {path}")
         try:
             return os.lstat(components[-1], dir_fd=dfd)
@@ -390,7 +507,7 @@ def _assert_unchanged_regular_leaf(target: str, verified: os.stat_result) -> Non
         raise LaunchError(f"executable inode changed after verification: {target}")
     if leaf.st_uid not in (0, os.geteuid()):
         raise LaunchError(f"untrusted file owner rejected: {target}")
-    if leaf.st_mode & 0o022:
+    if _unsafe_write_bits(leaf, target):
         raise LaunchError(f"group/world-writable file rejected: {target}")
 
 
@@ -442,7 +559,7 @@ def _open_trusted_dir_nofollow(path: pathlib.Path) -> int:
                 raise LaunchError(f"non-directory rejected: {path}")
             if dst.st_uid not in (0, euid):
                 raise LaunchError(f"untrusted directory owner rejected: {path}")
-            if dst.st_mode & 0o022:
+            if _unsafe_write_bits(dst, dfd):
                 raise LaunchError(f"group/world-writable directory rejected: {path}")
         return dfd
     except BaseException:
@@ -707,6 +824,8 @@ def _exec_verified_fd(
 
 def main(argv: list[str] | None = None) -> int:
     _require_isolated_mode()
+    # Group write off, whatever the login default is. A stricter umask stays.
+    os.umask(os.umask(0o077) | 0o022)
     args = list(sys.argv[1:] if argv is None else argv)
     if args:
         server_id = args[0]
@@ -741,7 +860,129 @@ def main(argv: list[str] | None = None) -> int:
         _close_fds(opened)
 
 
+def _trusted_python_311_candidate(raw):
+    import subprocess
+    if not raw:
+        return None
+    text = os.fspath(raw).strip()
+    if not text or not os.path.isabs(text):
+        return None
+    parts = [seg for seg in text.replace("\\", "/").split("/") if seg]
+    if any(seg in (".", "..") for seg in parts):
+        return None
+    euid = os.geteuid()
+
+    def _safe_dir_chain(dir_path):
+        cur = os.path.abspath(dir_path)
+        while True:
+            try:
+                st = os.stat(cur)
+            except OSError:
+                return False
+            if not stat.S_ISDIR(st.st_mode) or st.st_uid not in (0, euid):
+                return False
+            if _unsafe_write_bits(st, cur) and not (
+                sys.platform == "darwin"
+                and cur == "/Applications"
+                and st.st_uid == 0
+                and st.st_gid == 80
+                and not st.st_mode & 0o002
+            ):
+                return False
+            parent = os.path.dirname(cur)
+            if parent == cur:
+                return True
+            cur = parent
+
+    if not _safe_dir_chain(os.path.dirname(text)):
+        return None
+    try:
+        cand_lst = os.lstat(text)
+    except OSError:
+        return None
+    # Linux gives every symlink mode 0777 and ignores it. The checked folder protects the link.
+    linux_link = sys.platform.startswith("linux") and stat.S_ISLNK(cand_lst.st_mode)
+    if cand_lst.st_uid not in (0, euid) or (not linux_link and _unsafe_write_bits(cand_lst, text)):
+        return None
+    real = os.path.realpath(text)
+    if not _safe_dir_chain(os.path.dirname(real)):
+        return None
+    try:
+        real_st = os.stat(real)
+    except OSError:
+        return None
+    if (
+        not stat.S_ISREG(real_st.st_mode)
+        or real_st.st_uid not in (0, euid)
+        or _unsafe_write_bits(real_st, real)
+        or not os.access(real, os.X_OK)
+    ):
+        return None
+    try:
+        probe = subprocess.run(
+            [text, "-I", "-B", "-S", "-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return text if probe.returncode == 0 else None
+
+
+def _ensure_python_311():
+    if sys.version_info >= (3, 11):
+        return
+    import shutil
+    if os.environ.get("_WINTHOS_PY_REEXEC") == "1":
+        sys.stderr.write(
+            f"winthos-computer-use-mcp-launch error: Python >= 3.11 required (running {sys.version.split()[0]})\n"
+        )
+        raise SystemExit(2)
+    override = os.environ.get("WINTHOS_PYTHON", "").strip()
+    if override:
+        chosen = _trusted_python_311_candidate(override)
+        if not chosen:
+            sys.stderr.write(
+                f"winthos-computer-use-mcp-launch error: untrusted or unsupported WINTHOS_PYTHON (< 3.11): {override}\n"
+            )
+            raise SystemExit(2)
+    else:
+        candidates = []
+        for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+            found = shutil.which(name)
+            if found:
+                candidates.append(found)
+        for prefix in ("/opt/homebrew/bin", "/usr/local/bin"):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(prefix, name))
+        home_raw = os.environ.get("HOME", "").strip()
+        if home_raw and os.path.isabs(home_raw):
+            for name in ("python3", "python3.15", "python3.14", "python3.13", "python3.12", "python3.11"):
+                candidates.append(os.path.join(home_raw, ".homebrew", "Homebrew", "bin", name))
+        chosen = None
+        seen = set()
+        for raw in candidates:
+            if raw in seen:
+                continue
+            seen.add(raw)
+            chosen = _trusted_python_311_candidate(raw)
+            if chosen:
+                break
+    if not chosen:
+        sys.stderr.write(
+            f"winthos-computer-use-mcp-launch error: Python >= 3.11 not found (current {sys.version.split()[0]}; set WINTHOS_PYTHON)\n"
+        )
+        raise SystemExit(2)
+    os.environ["_WINTHOS_PY_REEXEC"] = "1"
+    _EXECV(chosen, [chosen, "-I", "-B", os.path.abspath(__file__), *sys.argv[1:]])
+
+
 if __name__ == "__main__":
+    if os.name == "nt":
+        print("winthos-computer-use-mcp-launch: this server is not available on Windows", file=sys.stderr)
+        sys.exit(2)
+    _ensure_python_311()
     if not sys.flags.isolated:
         _EXECV(sys.executable, [sys.executable, "-I", "-B", *sys.argv])
     sys.exit(main())

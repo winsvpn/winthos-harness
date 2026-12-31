@@ -1,0 +1,21 @@
+{
+  "basis": "license wording 'complete terms' (not a clear license): SKILL.md:4",
+  "canonical_name": "canvas-design",
+  "capability_id": "claude-synced-skill-canvas-design",
+  "domain": "winthos-games",
+  "homepage": null,
+  "host": "Claude (account-synced skill)",
+  "install": "Install 'canvas-design' version canvas-design from Claude (account-synced skill). Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": null,
+  "paid_detail": "I6b deciding location NONE (no dependency line found in the folder's text files):",
+  "paid_status": "FREE",
+  "payload_sha256": "a22ef35fcee465299a4c0f672be9f02a8e6ebfe043038989617218f0291a643c",
+  "plugin": "canvas-design",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "Apache-2.0",
+  "upstream": "Claude (account-synced skill), 'canvas-design'",
+  "verified": false,
+  "version": "canvas-design"
+}

@@ -1,0 +1,21 @@
+{
+  "basis": "registry: spdx NOASSERTION is not a listed redistributable license; no license text present; license blockers: 1",
+  "canonical_name": "app-6a98e9a5e17c8191abdb5f764ebf44bc",
+  "capability_id": "codex-remote-app-6a98e9a5e17c8191abdb5f764ebf44bc",
+  "domain": "winthos-core",
+  "homepage": "https://stackoverflow.co/internal/",
+  "host": "Codex",
+  "install": "Install 'app-6a98e9a5e17c8191abdb5f764ebf44bc' version 1.0.2 from the 'openai-curated-remote' marketplace in Codex, or from https://stackoverflow.co/internal/. Compare the installed files with payload_sha256 before use. This entry was not fetched or verified offline.",
+  "marketplace": "openai-curated-remote",
+  "paid_detail": "no paid review on record",
+  "paid_status": "UNREVIEWED",
+  "payload_sha256": "6f91ba93339cd177c92eeed437f58f3684b0cb34f71150f11d0df79a98298035",
+  "plugin": "app-6a98e9a5e17c8191abdb5f764ebf44bc",
+  "public_mode": "POINTER",
+  "repository": null,
+  "schema": "winthos-public-pointer/1",
+  "spdx": "NOASSERTION",
+  "upstream": "https://stackoverflow.co/internal/",
+  "verified": false,
+  "version": "1.0.2"
+}

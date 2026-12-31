@@ -9,10 +9,10 @@ Router for design extraction sub-agents. Crawls existing designs — screenshots
 
 ## Maturity Detection
 
-Follow `${CODEX_PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
+Follow `${PLUGIN_ROOT}/skills/shared/maturity-detection.md`. Run detection before routing.
 
 - **L0 (Greenfield):** Primary use case. Extract from reference artifacts or screenshots to bootstrap a `DESIGN.md` from scratch. No constraints — extract freely.
-- **L1 (DESIGN.md exists):** Enrich mode. Read the existing `DESIGN.md` first (this is a **router pre-step — do it before any Figma crawl**, so updates are diff-driven, not read-after-crawl), then extract from the new artifact and propose additions or corrections to each section. There is **no `.ds-context.md`, so the Figma adapter is always unset** — if the source is a Figma file or live URL, either pitch PluginOS (`/figma-setup`) or proceed from screenshots/DOM and state that extraction is not backed by a live variable read (per `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`).
+- **L1 (DESIGN.md exists):** Enrich mode. Read the existing `DESIGN.md` first (this is a **router pre-step — do it before any Figma crawl**, so updates are diff-driven, not read-after-crawl), then extract from the new artifact and propose additions or corrections to each section. There is **no `.ds-context.md`, so the Figma adapter is always unset** — if the source is a Figma file or live URL, either pitch PluginOS (`/figma-setup`) or proceed from screenshots/DOM and state that extraction is not backed by a live variable read (per `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`).
 - **L2 (DS exists):** Refresh mode. Extract a snapshot of the current DS state from the DS library (via the configured Figma adapter) to update `DESIGN.md` to reflect the current truth.
 - **L3 (Enterprise DS):** Limited. The enterprise DS already maintains a full design language; `/map-design` here is scoped to specific sections (e.g., regenerating the Agent Prompt Guide, or documenting a new squad library).
 
@@ -20,8 +20,8 @@ Always announce the detected level before routing.
 
 ## Always Load
 
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/design-md-schema.md` (L2 — DESIGN.md structure and field guide)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/core-principles.md` (L1 — always)
+- `${PLUGIN_ROOT}/skills/shared/knowledge/design-md-schema.md` (L2 — DESIGN.md structure and field guide)
 
 ## Execution Chain
 
@@ -67,7 +67,7 @@ Triggers: "what changed since we wrote this", "clean up DESIGN.md against curren
 
 ### Drift Audit mode (L3 — enterprise health)
 Triggers: "audit the enterprise DS for drift", "where is the library being violated".
-1. Run the adapter drift sequence: `lint_detached` + `analyze_overrides` + `find_non_style_colors` + `lint_naming` (via `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). Cross-reference known uSpec exceptions before flagging.
+1. Run the adapter drift sequence: `lint_detached` + `analyze_overrides` + `find_non_style_colors` + `lint_naming` (via `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`). Cross-reference known uSpec exceptions before flagging.
 2. Group findings by owner/squad and by rule type; produce a **Top-N interventions** section (impact-ranked) rather than an exhaustive dump.
 3. Distinguish **systemic** drift (recurring across squads → governance/tooling fix) from **local** one-offs.
 
@@ -75,7 +75,7 @@ Triggers: "audit the enterprise DS for drift", "where is the library being viola
 
 ## Sub-Agent: Visual Parser
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/visual-quality.md`
 
 **Optional L3 query:** Not applicable at this stage — this is an observational pass.
 
@@ -89,7 +89,7 @@ Triggers: "audit the enterprise DS for drift", "where is the library being viola
 
 1. **Obtain the artifact**:
    - Screenshot / image file: Use Read tool on the file path.
-   - Figma file or node: Fetch the document tree via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`), passing the file key and node ID parsed from the URL. Request specific pages or frames, not the full file.
+   - Figma file or node: Fetch the document tree via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`), passing the file key and node ID parsed from the URL. Request specific pages or frames, not the full file.
    - Live URL: **do not stop at a screenshot.** A screenshot loses the authored design tokens. Where a browser/devtools tool is available, also read the live DOM and computed styles: `getComputedStyle` on representative elements, and the `:root` / stylesheet **CSS custom properties** (`--color-*`, `--space-*`, etc.) — these are the authored tokens. Distinguish **authored** CSS values (custom properties, source rules) from **computed** values where possible, and note any styles injected late by scripts that a static read may miss. Fall back to a screenshot only if no DOM access exists, and flag the degraded coverage. Always include a **coverage note** (what was sampled vs. not).
 2. **Identify all visible elements**: Enumerate every distinct visual element on screen. Do not interpret purpose yet — observe first.
 3. **Tag by category**:
@@ -152,11 +152,11 @@ Pass this output to Token Extractor.
 ## Sub-Agent: Token Extractor
 
 **Load additionally:**
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/token-architecture.md`
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/color-theory.md`
-- `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/typography.md`
+- `${PLUGIN_ROOT}/skills/shared/knowledge/token-architecture.md`
+- `${PLUGIN_ROOT}/skills/shared/knowledge/color-theory.md`
+- `${PLUGIN_ROOT}/skills/shared/knowledge/typography.md`
 
-**Optional L3 query:** `Grep pattern="token\|variable\|naming" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for naming convention backing.
+**Optional L3 query:** `Grep pattern="token\|variable\|naming" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for naming convention backing.
 
 ### Ask first
 
@@ -167,12 +167,12 @@ Pass this output to Token Extractor.
 
 1. **Receive Visual Parser output** (or re-read the artifact if running standalone).
 2. **Color extraction**:
-   - From Figma: Read fill and stroke values from nodes via the configured Figma adapter (see `${CODEX_PLUGIN_ROOT}/skills/shared/figma-adapter.md`). Collect unique color values.
+   - From Figma: Read fill and stroke values from nodes via the configured Figma adapter (see `${PLUGIN_ROOT}/skills/shared/figma-adapter.md`). Collect unique color values.
    - From image/screenshot: Quantize the image to identify dominant colors (10–20 representative samples). Group by apparent role (background, surface, text, accent, semantic).
    - Map observed colors to a **3-tier structure** from `token-architecture.md`: which are primitives (raw hues), which function as semantic tokens (purpose-bound), which appear scoped to a specific component.
    - Check for color scale completeness using `color-theory.md` — does an 11-step neutral exist? A brand scale? Semantic colors (success/warning/error/info)?
 3. **Typography extraction**:
-   - Identify all distinct font family + weight combinations in use. Check each family against the inventories in `${CODEX_PLUGIN_ROOT}/skills/shared/font-availability.md`; families that are neither installed nor Figma-available get annotated inline.
+   - Identify all distinct font family + weight combinations in use. Check each family against the inventories in `${PLUGIN_ROOT}/skills/shared/font-availability.md`; families that are neither installed nor Figma-available get annotated inline.
    - Collect font size values. Sort ascending. Identify the scale pattern — is it modular (consistent ratio) or ad-hoc? Reference `typography.md` scale ratios (1.125, 1.2, 1.25, 1.333) for identification.
    - Note line heights and letter spacing per size if determinable.
    - Map to semantic roles: which size = body, which = heading-sm, heading-md, etc.?
@@ -239,9 +239,9 @@ Pass this output to Component Cataloger.
 
 ## Sub-Agent: Component Cataloger
 
-**Load additionally:** `${CODEX_PLUGIN_ROOT}/skills/shared/knowledge/component-patterns.md`
+**Load additionally:** `${PLUGIN_ROOT}/skills/shared/knowledge/component-patterns.md`
 
-**Optional L3 query:** `Grep pattern="<component keyword>" path="${CODEX_PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for composition or hierarchy principle anchors.
+**Optional L3 query:** `Grep pattern="<component keyword>" path="${PLUGIN_ROOT}/skills/shared/data/design-principles.csv"` for composition or hierarchy principle anchors.
 
 ### Ask first
 

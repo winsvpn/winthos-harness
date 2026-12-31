@@ -23,8 +23,8 @@ Charts require actual dated observations, source, sample size, comparable defini
 ## Optional helper
 
 ```sh
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" outcome PROJECT --input outcome-input.json
-python3 "${CODEX_PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" report PROJECT --kind session --output outcome-review
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" outcome PROJECT --input outcome-input.json
+python3 "${PLUGIN_ROOT}/skills/chrome-extension-builder/scripts/intelligence.py" report PROJECT --kind session --output outcome-review
 ```
 
 Kinds: session/project/feedback/scheduled. Emits JSON/Markdown from existing records, refuses overwrite unless authorized `--force`. Inputs/names follow live help, project-relative. It does not run tests, inspect hosts, or activate jobs.

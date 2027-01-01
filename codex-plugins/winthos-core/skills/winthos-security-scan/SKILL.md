@@ -63,6 +63,10 @@ events are observed, use the manual commands below and report hook coverage as U
 | cursor | Installer registration is generated; real registration and delivery UNVERIFIED | NOT_COVERED; run L2 manually |
 | opencode | NOT_COVERED: no hook plugin is emitted | NOT_COVERED; run L2 manually |
 
+The stop hook asks for one more round only when it found a new possible secret. What could not be
+checked goes to the error output. A user who wants a review after every changed file sets
+`WINTHOS_REVIEW_EVERY_CHANGE=1`.
+
 Historical ZCode flat-skill delivery did not register these hooks. Current real ZCode registration is
 UNVERIFIED, so do not claim hook-driven L1 or L2 coverage for that delivery.
 

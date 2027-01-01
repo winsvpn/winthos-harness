@@ -1,10 +1,10 @@
 {
-  "build_id": "8f31c69660ff0c45",
-  "bundle_version": "0.2.138",
+  "build_id": "eb6e80ed886c37d4",
+  "bundle_version": "0.2.139",
   "content_excludes": [
     "WINTHOS_TRACK.json"
   ],
-  "content_sha256": "f2db436cb0327085d837c687a0786fd3b38e16e0337c0bb9691fbf864012f73d",
+  "content_sha256": "ff7340c32b87ac6c9ae106516d8f996d34cbaea99d458b685abc5e36597c3fc4",
   "domain": "winthos-sec-defense",
   "host": "claude",
   "schema": "winthos-track-marker/1",

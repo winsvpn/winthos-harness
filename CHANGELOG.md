@@ -2,6 +2,20 @@
 
 All notable changes to Winthos Harness are documented in this file.
 
+## [0.2.139] - 2027-01-01
+
+### Changed
+- **One helper tool instead of eight** (only in the full edition). `winthos-helpers` has two tools: `helpers_list` names the other AI models that can take work, `helpers_run` gives one of them a task. It starts the server of that helper for one call and ends it afterwards. Until now each app listed 22 tools of eight servers, all the time. If you had the eight entries before, remove them from your apps by hand: the sync names them and does not delete them.
+- **Three tool servers fewer in every app** (only in the full edition): `git`, `memory` and `sequential-thinking` are out of the shared list. They repeated what each app can do itself, and no saved Claude Code chat of the maintainer had ever used them. `sync` no longer adds them and does not delete an entry that is there.
+- **The fetch server starts from a permanent place** (only in the full edition): `uv tool install mcp-server-fetch==2026.12.25`. With `uvx` it ran from the cache of uv, and after that cache was emptied every call failed.
+- 15 shared skills have plain names, for example `free-crm` instead of `winthos-orig-crm-ops`.
+
+- **Safety gate in automatic modes:** ordinary work runs again. In the modes that do not ask you (`auto`, `bypassPermissions`, `dontAsk`, `yolo`, and Codex with `approval_policy: never`) the gate refused every script, every test run, every inline code and most git commands. Now it refuses only what it knows as dangerous. In `~/.config/winthos/gate.json` you can choose `{"full_access": "warn"}`, then it refuses nothing and only tells you, or `"strict"` for the old behavior. SECURITY.md says what each choice no longer catches.
+- **No extra round without a reason:** at the end of an answer Claude Code and Antigravity go on only when a new possible secret was found, and not after every changed file. `WINTHOS_REVIEW_EVERY_CHANGE=1` brings the old behavior back. When gitleaks is missing, Claude Code and Codex say once in each chat that nothing was scanned.
+
+### Fixed
+- **Safety gate:** a path to its own installed copy that begins with an unknown variable and then climbs up with `..` asks too. `git clean`, `git checkout` and `git stash` can no longer take the settings of the gate away. A call with many levels is no error any more.
+
 ## [0.2.138] - 2026-12-31
 
 The last public version before this one is `0.2.130`. `0.2.131` to `0.2.137` were not released, so the changes below them are new for you too.

@@ -1815,11 +1815,44 @@ def mark_wrote(paths):
 def record_l1_result(status):
     if not HAS_SESSION or RUNTIME is None or status not in ("FINDINGS", "ERROR"):
         return
+    why = _why_unscanned() if status == "ERROR" else ""
     with locked_state() as state:
         if status == "FINDINGS":
             state["l1_findings"] = int(state.get("l1_findings", 0) or 0) + 1
         else:
             state["l1_errors"] = int(state.get("l1_errors", 0) or 0) + 1
+            state.setdefault("unscanned_why", why)
+
+
+def _why_unscanned():
+    """The reason at the moment of the failure: at the end of the answer gitleaks may be there or gone."""
+    try:
+        if resolve_tool("gitleaks") is not None:
+            return "the check could not run or took too long."
+        if _is_home_session():  # see resolve_tool
+            return ("this chat works in your home folder, where Winthos starts gitleaks only when its checksum is recorded. "
+                    "Open the chat in the folder of your project.")
+        return "the free program gitleaks was not found. The README of Winthos says how to install it."
+    except Exception:
+        return "the check could not run."
+
+
+def unscanned_message():
+    """One sentence for the user in each chat when the check for secrets could not run. Without it a missing scanner looks like a
+    clean result. Only Claude Code and Codex are known to show it. A failure here changes nothing for the app."""
+    if HOST not in ("claude", "codex") or EVENT != "stop" or not HAS_SESSION or RUNTIME is None:
+        return {}
+    try:
+        with locked_state() as state:
+            missed = int(state.get("l1_errors", 0) or 0)
+            if not missed or state.get("unscanned_told"):
+                return {}
+            state["unscanned_told"] = True
+            why = state.get("unscanned_why") or "the check could not run."
+    except Exception as exc:
+        print("Winthos state ERROR: " + type(exc).__name__, file=sys.stderr)
+        return {}
+    return {"systemMessage": f"Winthos: {missed} change{'s' if missed > 1 else ''} in this chat could not be checked for secrets, because {why}"}
 
 
 def deterministic_l2():
@@ -1860,6 +1893,11 @@ def deterministic_l2():
 FLAGLESS_TURN_GAP_SECONDS = 120
 
 
+def _review_every_change():
+    """True when the user wants a review after every changed file, and not only after a finding."""
+    return os.environ.get("WINTHOS_REVIEW_EVERY_CHANGE", "").strip() == "1"
+
+
 def reserve_review(l2_findings=False, stop_active=None, turn_id=None):
     if not HAS_SESSION or RUNTIME is None:
         return None
@@ -1888,6 +1926,10 @@ def reserve_review(l2_findings=False, stop_active=None, turn_id=None):
         l1_errors = int(state.get("l1_errors", 0) or 0)
         if not paths and not cov_gap and not l1_errors and not l2_findings:
             return None
+        found = int(state.get("l1_findings", 0) or 0)
+        if not l2_findings and found <= int(state.get("l1_findings_asked", 0) or 0) and not _review_every_change():
+            # No new finding: the answer may end. What could not be checked goes to the error output and into the record.
+            return {"quiet": True, "coverage_incomplete": cov_gap, "l1_errors": l1_errors}
         records = []
         for value in paths:
             try:
@@ -1935,6 +1977,7 @@ def reserve_review(l2_findings=False, stop_active=None, turn_id=None):
         else:
             state["requested_snapshot"] = snapshot
             state["requested_at"] = now
+            state["l1_findings_asked"] = found
             if stop_active:
                 state["continuation_reviewed"] = True
             else:
@@ -2146,8 +2189,15 @@ def main():
                                     "cannot be confirmed. Use winthos-security-scan to review this "
                                     "task's changed files in this session before stopping."})
                     return 0
-        if review and review.get("suppressed"):
-            emit({})
+        if review and review.get("quiet"):
+            gaps = [f"{review[key]} {text}" for key, text in (("coverage_incomplete", "post-write event(s) with incomplete path tracking"),
+                                                              ("l1_errors", "post-write scan(s) could not run")) if review[key]]
+            if gaps:
+                print("Winthos: no possible secret was found, but not all was checked: " + ", ".join(gaps), file=sys.stderr)
+            marker("l2_no_continuation", semantic_review="NOT_RUN", **{key: review[key] for key in ("coverage_incomplete", "l1_errors") if review[key]})
+            emit(unscanned_message())
+        elif review and review.get("suppressed"):
+            emit(unscanned_message())
         elif review:
             findings = review["l1_findings"]
             cov_gap = int(review.get("coverage_incomplete", 0) or 0)
@@ -2163,7 +2213,8 @@ def main():
                   "Use winthos-security-scan to review this task's changed files in this "
                   "session. Select a real comparison ref if repository history exists; otherwise "
                   "review the changed files directly. Report the exact scope and unrun checks. "
-                  "Do not initialize a repository or claim that a semantic review already ran."})
+                  "Do not initialize a repository or claim that a semantic review already ran.",
+                  **unscanned_message()})
         else:
             if supported and state_error:
                 if RUNTIME is not None:
@@ -2179,7 +2230,7 @@ def main():
                         return 0
             else:
                 marker("l2_no_continuation", semantic_review="NOT_RUN")
-            emit({})
+            emit(unscanned_message())
         return 0
 
     emit({})

@@ -121,7 +121,7 @@
       "reason": "Local vault operations and Defuddle CLI; no gated backend."
     }
   ],
-  "bundle_version": "0.2.138",
+  "bundle_version": "0.2.139",
   "count": 70,
   "decision_rule": {
     "R1": "backend named in the owner's known paid set",
@@ -840,6 +840,6 @@
     "R3": 12,
     "R4": 36
   },
-  "source_build_id": "8f31c69660ff0c45",
+  "source_build_id": "eb6e80ed886c37d4",
   "source_copy_count": 245
 }

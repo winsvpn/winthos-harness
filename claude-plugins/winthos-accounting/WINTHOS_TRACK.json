@@ -1,10 +1,10 @@
 {
-  "build_id": "8f31c69660ff0c45",
-  "bundle_version": "0.2.138",
+  "build_id": "eb6e80ed886c37d4",
+  "bundle_version": "0.2.139",
   "content_excludes": [
     "WINTHOS_TRACK.json"
   ],
-  "content_sha256": "c6ae7fe18cf230f20ff268fe558860d53e77dca2cb1dd0308b25f43195bebedf",
+  "content_sha256": "8e9909c0a4d492c6910e182ef0e4ac98a2f2375207da604388c3afa40cde5aa7",
   "domain": "winthos-accounting",
   "host": "claude",
   "schema": "winthos-track-marker/1",

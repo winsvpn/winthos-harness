@@ -10,7 +10,7 @@ schema. Antigravity uses force_ask/block and Codex uses block in full-access mod
 are UNVERIFIED until A13 records their literal, and this gate emits no decision for them,
 leaving those domains UNSUPPORTED.
 """
-GATE_BUILD_ID = "8f31c69660ff0c45"
+GATE_BUILD_ID = "eb6e80ed886c37d4"
 import base64
 import fnmatch
 import functools
@@ -199,6 +199,53 @@ _GUI_AUTOMATION_RE = re.compile(
 )
 
 
+def _known_danger_re(names):
+    return re.compile(r"(?<![\w.-])(?:" + "|".join(sorted(map(re.escape, names))) + r")(?![\w-])", re.I)
+
+
+_SLASH_IS_A_SIGN = frozenset({"awk", "gawk", "mawk", "nawk", "sort", "gsort", "column", "paste", "join", "xargs", "curl", "vite", "next", "hugo", "adb"})
+_KNOWN_ATTACK_RE = _known_danger_re(OFFENSIVE_TOOLS | {"nuclei"})
+_KNOWN_CLOUD_RE = re.compile(
+    r"(?<![\w.-])(?:(?:gcloud|kubectl|doctl|awscli|aws-cli|azure-cli)(?![\w-])|(?:aws|az)(?:\.exe|\.cmd)?['\")}]*(?:\s+\S|;|\Z))", re.I)
+
+
+def _names_a_danger(command):
+    """True when the text names a program that the gate knows as dangerous, also in pieces such as st""rix. With "stop" and "warn" the
+    gate refuses or warns only then: a loop, a variable or a script that it cannot read is ordinary work."""
+    joined = re.sub(r"[\\`^]\r?\n", "", command)  # a command that goes on in the next line. The text as it stands is searched too
+    for text in (command, joined, re.sub(r"[\"'\\^`]", "", command), re.sub(r"[\"'\\^`]", "", joined), re.sub(r"\$'((?:[^'\\]|\\.)*)'", lambda m: _plain_escapes(m[1]), command)):
+        if _KNOWN_ATTACK_RE.search(text) or _KNOWN_CLOUD_RE.search(text) or _GUI_AUTOMATION_RE.search(text) or _CREDENTIAL_GIT_RE.search(text):
+            return True
+    return False
+
+
+_CREDENTIAL_GIT_RE = re.compile(r"\bgit\b[^;&|\n]*?\bcredential(?:-\w+)*\s[^;&|\n]*?\b(?:fill|get)\b", re.I)
+
+
+def _plain_escapes(text):
+    try:
+        return text.encode("latin-1", "backslashreplace").decode("unicode_escape")
+    except (UnicodeDecodeError, ValueError):
+        return text
+
+
+def _git_starts_a_danger(args):
+    """True for git -c core.pager='strix -t x' log, git config alias.x '!kubectl delete ns x' and git credential fill. A message is only text."""
+    at = 0
+    while at < len(args) and args[at].startswith("-"):
+        at += 2 if args[at] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env") else 1
+    if at < len(args) and args[at].startswith("credential"):
+        return True  # it prints a saved password
+    for at, arg in enumerate(args):
+        if at and args[at - 1] in ("-m", "--message", "-am", "-F", "--file", "--grep", "--author", "-S", "-G") or arg.startswith(("--message=", "--grep=", "--author=")):
+            continue
+        for text in (arg if " " in arg or arg.startswith("!") else "", arg.partition("=")[2], arg[2:] if re.match(r"-[a-zA-Z]", arg) else ""):
+            first = re.match(r"[!\s'\"]*(?:[^\s'\"]*/)?([\w-]+)", text)
+            if first and first[1].lower() in OFFENSIVE_TOOLS | CLOUD_TOOLS | {"nuclei"}:
+                return True
+    return False
+
+
 def _sensitive_control_program(program):
     if not isinstance(program, str):
         return False
@@ -220,6 +267,10 @@ def _sensitive_control_program(program):
             return True
     return False
 CLOUD_TOOLS = frozenset({"aws", "gcloud", "az", "kubectl", "doctl"})
+# export GIT_PAGER='strix -t x'; git log: the program is named in a setting that a later command reads.
+_DANGER_IN_SETTING_RE = re.compile(
+    r"\b(?:GIT_[A-Z_]+|EDITOR|VISUAL|PAGER|MANPAGER|BROWSER|LESSOPEN)=['\"]?[!|\s]*(?:[^\s'\"]*/)?(?:"
+    + "|".join(sorted(map(re.escape, OFFENSIVE_TOOLS | CLOUD_TOOLS | {"nuclei"}))) + r")(?![\w-])")
 MEDIATED_CLOUD_ALIASES = frozenset({
     "aws", "awscli", "aws-cli",
     "gcloud", "google-cloud-sdk", "cloud-sdk",
@@ -700,7 +751,9 @@ def _is_self_protect_target(path):
         # The way there is not known, for example $X/.claude/plugins/cache/x. Then the names behind it decide.
         plain = "/" + (_windows_plain(path.strip().strip("'\"")) if WINDOWS else path.strip().strip("'\"")).lower()
         at = plain.rfind("/" + "/".join(folders[0]))
-        resolved = ("rel", tuple(s for s in posixpath.normpath(plain[at:]).split("/") if s)) if at >= 0 else None
+        if at >= 0 and ".." in plain[at:].split("/"):
+            return True  # it can climb above this place, and nobody knows what is there
+        resolved = ("rel", tuple(s for s in plain[at:].split("/") if s and s != ".")) if at >= 0 else None
     if resolved is None:
         return False
     kind, segs = resolved
@@ -714,7 +767,7 @@ def _is_self_protect_target(path):
 def _self_protect_operand_forms(args):
     """Every argv token, the value after "=", and each remainder of a short-option cluster."""
     for a in args:
-        if not isinstance(a, str) or not a:
+        if not isinstance(a, str) or not a or _KNOWN_DANGERS_ONLY and a == "=~":
             continue
         yield a
         if "=" in a:
@@ -724,7 +777,46 @@ def _self_protect_operand_forms(args):
                 yield a[k:]
 
 
+def _shows_only_names(prog, args):
+    """find ~ -name "*.xcodeproj", du -sh ~, tree ~ and rg --files ~ print names and sizes, but no content of a key."""
+    if prog in ("du", "tree"):
+        return True
+    if prog == "find":
+        return _self_protect_program_is_readonly(prog, args)
+    if prog in ("fd", "fdfind"):
+        return not any(a.startswith(("-x", "-X", "--exec")) for a in args)
+    return prog in ("rg", "ripgrep") and "--files" in args
+
+
+_GIT_CHANGES_FILES = frozenset({
+    "am", "apply", "bisect", "checkout", "checkout-index", "cherry-pick", "clean", "merge", "pull", "read-tree", "rebase", "reset",
+    "restore", "revert", "sparse-checkout", "stash", "switch",
+})
+
+
+def _git_changes_protected_place(args, cwd, env):
+    """True for "cd ~/.config && git clean -fdx": the folder is no word of the command, and a protected place lies below it."""
+    place, at = cwd, 0
+    while at < len(args) and args[at].startswith("-"):
+        head, sep, value = args[at].partition("=")
+        if not sep and head in ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env"):
+            value, at = " ".join(args[at + 1:at + 2]), at + 1
+        if head in ("-C", "--work-tree") and value:
+            place = _join_base_and_rel(place, value) if place and _is_non_anchored_rel(value) else value
+        at += 1
+    if at >= len(args) or args[at] not in _GIT_CHANGES_FILES:
+        return False
+    place = (env or {}).get("GIT_WORK_TREE") or place
+    resolved = _self_protect_home_relative(place) if place else None
+    if not resolved:
+        return False
+    folders, _ = _self_protect_own_copy(os.path.dirname(os.path.abspath(__file__)), _home())
+    return _is_self_protect_target(place) or any(t[:len(resolved[1])] == resolved[1] for t in SELF_PROTECT_DIRS + folders)
+
+
 def _self_protect_program_is_readonly(prog, args):
+    if _KNOWN_DANGERS_ONLY and prog in ("open", "code", "cursor", "mdfind", "ncdu", "tmutil"):
+        return True  # open ~ and code ~ only show the folder
     if prog == "find":
         return not any(a in SELF_PROTECT_FIND_ACTIONS or a.startswith("-fprint") for a in args)
     if prog == "git":
@@ -794,6 +886,69 @@ def _owner_sensitive_config_path():
         if override:
             return override, False
     return default, True
+
+
+# What the gate does in a mode that cannot ask (auto, bypassPermissions, dontAsk, yolo, or approval_policy never). The user
+# chooses it in ~/.config/winthos/gate.json, for example {"full_access": "warn"}.
+#   stop    what would be a question in another mode is refused. Ordinary scripts run. This is the default.
+#   warn    nothing is refused. The user gets a message where "stop" would refuse.
+#   strict  as until 0.2.138: every script file and every inline code is refused too, because the gate cannot read it.
+# A file that cannot be trusted or read counts as "stop", never as "warn".
+FULL_ACCESS_POLICIES = ("stop", "warn", "strict")
+_WARN_ONLY = False  # set by main(), so that an error of the gate stops nothing either
+_KNOWN_DANGERS_ONLY = False  # set by main() for "stop" and "warn": what the gate cannot read is no danger there, only what it knows by name
+
+
+def _full_access_policy():
+    """(policy, what is wrong with the file, or "")."""
+    if os.environ.get("WINTHOS_GATE_TEST_STRICT", "").strip() == "1":
+        return "strict", ""  # for the tests; a value that got here by chance can only make the gate stricter
+    path = os.path.join(os.path.expanduser("~"), ".config", "winthos", "gate.json")
+    try:
+        config = _read_owner_sensitive_config(path, True)
+    except GateSensitiveConfigError as exc:
+        return "stop", str(exc)
+    if config is None:
+        return "stop", ""
+    if list(config) != ["full_access"] or config["full_access"] not in FULL_ACCESS_POLICIES:
+        return "stop", f"{path} may hold only \"full_access\" with one of these values: {', '.join(FULL_ACCESS_POLICIES)}"
+    if config["full_access"] == "warn" and not WINDOWS and _others_can_change(path):  # Windows: _windows_file looks at the folder too
+        return "stop", f"another account can change {path} or a folder above it"
+    return config["full_access"], ""
+
+
+def _others_can_change(path):
+    """True when another account can write this file of the user or put another one in its place, up to the home folder."""
+    home = os.path.realpath(os.path.expanduser("~"))
+    while True:
+        try:
+            st = os.lstat(path)
+            if st.st_uid not in (0, os.geteuid()) or _unsafe_write_bits(st, path) or sys.platform == "darwin" and _mac_list_allows(path):
+                return True
+        except OSError:
+            return True
+        if os.path.realpath(path) == home or os.path.dirname(path) == path:
+            return False
+        path = os.path.dirname(path)
+
+
+def _mac_list_allows(path):
+    """True when the access list of macOS gives somebody more than the mode shows. The usual line "everyone deny delete" gives nothing."""
+    import ctypes
+    c = ctypes.CDLL(None, use_errno=True)
+    c.acl_get_link_np.restype = c.acl_to_text.restype = ctypes.c_void_p
+    c.acl_get_link_np.argtypes, c.acl_to_text.argtypes, c.acl_free.argtypes = [ctypes.c_char_p, ctypes.c_int], [ctypes.c_void_p, ctypes.c_void_p], [ctypes.c_void_p]
+    found = c.acl_get_link_np(os.fsencode(path), 0x100)  # ACL_TYPE_EXTENDED
+    if not found:
+        if ctypes.get_errno() in (0, 2):  # there is no list
+            return False
+        raise OSError(ctypes.get_errno(), "access list")
+    text = c.acl_to_text(found, None)
+    try:
+        return not text or b":allow" in ctypes.string_at(text)
+    finally:
+        c.acl_free(text)
+        c.acl_free(found)
 
 
 def _accounts_all_listed():
@@ -940,8 +1095,12 @@ def _read_owner_sensitive_config(path, missing_ok):
 def _owner_config_object(raw, path):
     if len(raw) > _OWNER_SENSITIVE_CONFIG_MAX_BYTES:
         raise GateSensitiveConfigError(f"sensitive-path config is too large: {path}")
+    def once(pairs):
+        if len({key for key, _ in pairs}) != len(pairs):
+            raise ValueError("a key stands there twice")
+        return dict(pairs)
     try:
-        parsed = json.loads(raw.decode("utf-8"))
+        parsed = json.loads(raw.decode("utf-8"), object_pairs_hook=once if os.path.basename(path) == "gate.json" else None)
     except (ValueError, RecursionError) as exc:
         raise GateSensitiveConfigError(
             f"sensitive-path config is not valid UTF-8 JSON: {path}: {type(exc).__name__}"
@@ -1794,7 +1953,7 @@ def has_sensitive_wildcard_path(text):
     if not text or not any(ch in text for ch in "*?["):
         return False
     for raw_tok in re.split(r"[\s\"';&|()<>]+", text):
-        if not raw_tok:
+        if not any(ch in raw_tok for ch in "*?["):
             continue
         parts = [raw_tok]
         if "=" in raw_tok:
@@ -2350,7 +2509,7 @@ def _is_non_anchored_rel(path_val):
     stripped = path_val.strip()
     if not stripped or _TILDE_USER_PREFIX_RE.match(stripped) or WINDOWS and re.match(r"[A-Za-z]:(?:[\\/]|\Z)|\\", stripped):
         return False
-    return not stripped.startswith(("/", "$HOME/", "${HOME}/"))
+    return not stripped.startswith(("/", "$HOME/", "${HOME}/")) and not (_KNOWN_DANGERS_ONLY and stripped in ("$HOME", "${HOME}"))
 
 
 def _relative_operand_variants(arg):
@@ -2894,6 +3053,8 @@ def _shell_derived_sensitive_candidates(command, initial_cwd="", depth=0, initia
             # "/" is often the delimiter of cut and tr, and they can only print. ./cut is another program.
             if unwrapped[0] not in ("cut", "tr", "/usr/bin/cut", "/usr/bin/tr") and not _self_protect_program_is_readonly(prog, args):
                 for op in _self_protect_operand_forms(operands):
+                    if _KNOWN_DANGERS_ONLY and op == "/" and prog in _SLASH_IS_A_SIGN:
+                        continue  # awk -F/, sort -t/, vite --base=/
                     if _is_self_protect_target(op) or (
                         seg_cwd and _is_non_anchored_rel(op)
                         and _is_self_protect_target(_join_base_and_rel(seg_cwd, op))
@@ -3007,6 +3168,9 @@ def _shell_derived_sensitive_candidates(command, initial_cwd="", depth=0, initia
                     cur_cwd = dest
                 continue
             if prog == "git":
+                trees = [word.split("=", 1)[1] for word in exp_argv if word.startswith("GIT_WORK_TREE=")]
+                if _KNOWN_DANGERS_ONLY and _git_changes_protected_place(args, seg_cwd, {"GIT_WORK_TREE": trees[0]} if trees else env_bindings):
+                    derived.append(SELF_PROTECT_SENTINEL)
                 try:
                     git_cmds = _git_config_shell_commands(args, env_bindings=env_bindings)
                 except ValueError:
@@ -3023,7 +3187,7 @@ def _shell_derived_sensitive_candidates(command, initial_cwd="", depth=0, initia
                 for a in rel_args:
                     for rel_v in _relative_operand_variants(a):
                         derived.append(_join_base_and_rel(seg_cwd, rel_v))
-            if _is_recursive_walker_invocation(prog, args):
+            if _is_recursive_walker_invocation(prog, args) and not (_KNOWN_DANGERS_ONLY and _shows_only_names(prog, args) and "xargs" not in command):
                 operands = _extract_walker_operands(prog, args)
                 if not operands and (prog in ("rg", "ripgrep", "ag", "ack", "find", "fd", "fdfind", "du", "tree")
                                      or WINDOWS and prog == "ls") and seg_cwd:
@@ -3301,7 +3465,7 @@ def _extract_inputs_with_env(payload):
             if isinstance(elem, dict):
                 _extract_mapping_fields(elem, ldepth)
             elif isinstance(elem, list):
-                if ldepth > 6:
+                if ldepth > (24 if _KNOWN_DANGERS_ONLY else 6):
                     raise ValueError("tool input nesting exceeds six levels")
                 _extract_list_mappings(elem, ldepth + 1)
 
@@ -3309,7 +3473,7 @@ def _extract_inputs_with_env(payload):
         nonlocal has_explicit_target, session_cwd
         if not isinstance(mapping, dict):
             return
-        if depth > 6:
+        if depth > (24 if _KNOWN_DANGERS_ONLY else 6):
             raise ValueError("tool input nesting exceeds six levels")
         if not session_cwd and isinstance(mapping.get("cwd"), str) and mapping["cwd"].strip():
             session_cwd = _normalize_extracted_path(mapping["cwd"].strip()) or mapping["cwd"].strip()
@@ -7642,7 +7806,10 @@ def classified_argv(argv, depth=0, kind="offensive", env_bindings=None, check_op
         return True
     name = executable_name(argv)
     arguments = argv[1:]
-    if kind == "offensive" and name in APPROVAL_REQUIRED_DELEGATES:
+    if _KNOWN_DANGERS_ONLY and name == "git":
+        if kind == "offensive" and _git_starts_a_danger(arguments):
+            return True
+    elif kind == "offensive" and name in APPROVAL_REQUIRED_DELEGATES:
         # These programs execute commands outside the modeled shell grammar.
         return True
     if name in {"enable", "mapfile", "readarray", "bind"}:
@@ -11771,9 +11938,11 @@ def is_gated(tool, shell_command, guard_text=None, env_bindings=None, start_fold
             offensive_text = _without_quiet_git(getattr(shell_command, "raw", shell_command), start_folders, shell)
             if shell != "posix" or WINDOWS and _WINDOWS_HOST == "zcode":
                 offensive_text = _windows_command(offensive_text, shell)[0]
-        if classified_shell(offensive_text, kind="offensive", env_bindings=env_bindings):
+        if classified_shell(offensive_text, kind="offensive", env_bindings=env_bindings) and (not _KNOWN_DANGERS_ONLY or _names_a_danger(shell_command)):
             return True, True
-        if classified_shell(shell_command, kind="cloud", env_bindings=env_bindings):
+        if classified_shell(shell_command, kind="cloud", env_bindings=env_bindings) and (not _KNOWN_DANGERS_ONLY or _names_a_danger(shell_command)):
+            return True, True
+        if _KNOWN_DANGERS_ONLY and _DANGER_IN_SETTING_RE.search(shell_command):
             return True, True
     if is_sensitive_guard(normalized_guard):
         return True, True
@@ -11799,18 +11968,32 @@ def is_gated(tool, shell_command, guard_text=None, env_bindings=None, start_fold
     return False, False
 
 
+def _only_warn(host, text):
+    """A message for the user and no decision: the call goes on as if there were no gate."""
+    if host in ("claude", "qoder"):
+        print(json.dumps({"systemMessage": text}))
+        return 0
+    print(text, file=sys.stderr)
+    print("{}")
+    return 0
+
+
 def main(host):
-    global _FULL_ACCESS_INLINE_CODE, _WINDOWS_HOST
-    _WINDOWS_HOST = host
-    _apply_owner_sensitive_config()
+    global _FULL_ACCESS_INLINE_CODE, _KNOWN_DANGERS_ONLY, _WARN_ONLY, _WINDOWS_HOST
+    _WINDOWS_HOST, _WARN_ONLY, _KNOWN_DANGERS_ONLY = host, False, False
     payload = read_input()
-    tool, shell_command, guard_text, payload_env = _extract_inputs_with_env(payload)
     full_access = is_full_access(payload)
-    _FULL_ACCESS_INLINE_CODE = full_access
+    policy, wrong = _full_access_policy() if full_access else ("", "")
+    _WARN_ONLY, _KNOWN_DANGERS_ONLY = policy == "warn", policy in ("stop", "warn")
+    if wrong:
+        print("Winthos gate setting is not used: " + wrong, file=sys.stderr)
+    _apply_owner_sensitive_config()
+    tool, shell_command, guard_text, payload_env = _extract_inputs_with_env(payload)
+    _FULL_ACCESS_INLINE_CODE = policy == "strict"
     try:
         gated, live = is_gated(tool, shell_command, guard_text, env_bindings=payload_env,
                                start_folders=_payload_folders(payload))
-        if not gated and full_access and _opaque_full_access_script(shell_command, env_bindings=payload_env):
+        if not gated and policy == "strict" and _opaque_full_access_script(shell_command, env_bindings=payload_env):
             gated, live = True, True
     finally:
         _FULL_ACCESS_INLINE_CODE = False
@@ -11820,6 +12003,9 @@ def main(host):
     if full_access and not live:
         print("{}")
         return 0
+    if _WARN_ONLY:
+        return _only_warn(host, "Winthos warning: this call can reach a key or a protected place, start another program, or "
+                                "run an offensive or live tool. It was not stopped, because your setting is \"warn\".")
     reason = ("Winthos: this call needs a yes from you. It can reach a key or a protected place, start another "
               "program, or run an offensive or live tool. This session has full access and cannot ask you, so the "
               "call is refused. Start it again in a mode that asks.")
@@ -11974,6 +12160,8 @@ def _run_cli(argv=None, alarm_seconds=8):
             print(msg, file=sys.stderr)
         except BaseException:
             pass
+        if _WARN_ONLY:
+            return _only_warn(host, "Winthos warning: the gate could not check this call. It was not stopped, because your setting is \"warn\".")
         return emit_gate_error(host, type(exc).__name__)
     if hasattr(signal, "alarm"):
         signal.alarm(0)

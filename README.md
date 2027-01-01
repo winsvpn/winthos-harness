@@ -1,6 +1,6 @@
 # Winthos Harness
 
-Version: `0.2.138`
+Version: `0.2.139`
 
 Winthos Harness is a cross-IDE capability router, deterministic plugin/skill compiler, digest-bound installer, and pre-tool security gate. It separates read-only packaged data and upstream source payloads from writable engine workspaces and runtime state.
 
@@ -135,7 +135,7 @@ codex plugin add winthos-core@winthos-oss
 
 ### Other apps
 
-The release page on GitHub has `winthos-harness-0.2.138-full.zip` and `SHA256SUMS`. The zip has one folder of plugins for each app below `trees/oss/`. Installing them in other apps than Claude Code and Codex is not tested for this release: follow the plugin documentation of that app.
+The release page on GitHub has `winthos-harness-0.2.139-full.zip` and `SHA256SUMS`. The zip has one folder of plugins for each app below `trees/oss/`. Installing them in other apps than Claude Code and Codex is not tested for this release: follow the plugin documentation of that app.
 
 ### Windows 11
 
@@ -158,9 +158,21 @@ codex plugin add winthos-core@winthos-oss
 
 Do step 2 and 3 again for each new version, and leave the folder where it is.
 
+### The safety gate in automatic modes
+
+When your app asks you before each step, the gate asks too. In a mode that does not ask, such as `auto` or `bypassPermissions`, it refuses what it knows as dangerous, for example reading a key or starting a hacking tool. Scripts, tests and git run. To change that, write one line into `~/.config/winthos/gate.json`:
+
+| Line | What happens in these modes |
+|---|---|
+| `{"full_access": "stop"}` | The default, also without the file |
+| `{"full_access": "warn"}` | Nothing is refused. You only get a message |
+| `{"full_access": "strict"}` | Every script is refused too |
+
+`SECURITY.md` says what each choice does not catch.
+
 ### The check for secrets
 
-It needs the free program [gitleaks](https://github.com/gitleaks/gitleaks). Without it Winthos says that nothing was scanned.
+It needs the free program [gitleaks](https://github.com/gitleaks/gitleaks). Without it nothing is scanned. Claude Code and Codex then show you one message in each chat, the other apps show nothing.
 
 | System | Command |
 |---|---|
